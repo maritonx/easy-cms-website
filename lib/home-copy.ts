@@ -131,7 +131,7 @@ export const HOME_COPY: Record<Locale, HomeCopy> = {
       start: 'Get started',
       studio: 'Try in your browser',
       star: 'Star on GitHub',
-      meta: ['MIT licensed', 'Next.js · Nuxt · Standalone', 'Admin in English & ไทย'],
+      meta: ['MIT licensed', 'Next.js · Nuxt · Standalone', 'Admin in English & ไทย', 'CRM & booking templates'],
     },
     stack: {
       label: 'Runs with',
@@ -211,8 +211,8 @@ export const HOME_COPY: Record<Locale, HomeCopy> = {
           ['api', 'REST, GraphQL and a typed API', 'REST for any client, `cms.find()` typed from your config in server code.', 'rest-api'],
         ]],
         ['Logic', 'What runs when something happens', [
-          ['clock', 'Jobs, webhooks and email', 'A queue in your own database with retries and schedules. Nothing else to host.', 'jobs'],
-          ['bolt', 'Actions that run your code', 'Buttons on a document, a row or many rows that run server code you write.', 'actions'],
+          ['clock', 'Jobs, tasks and workflows', 'A queue in your own database: retries, schedules, and workflows that wait for days and resume after a crash.', 'workflows'],
+          ['bolt', 'States and actions', 'State machines with guarded transitions, and buttons that run server code you write.', 'state-machines'],
           ['spark', 'AI and agents', 'Claude, GPT or Gemini for alt text and translation; an MCP server for agents (preview).', 'ai'],
         ]],
       ],
@@ -322,7 +322,7 @@ export const HOME_COPY: Record<Locale, HomeCopy> = {
       start: 'เริ่มใช้งาน',
       studio: 'ลองในเบราว์เซอร์',
       star: 'ให้ดาวบน GitHub',
-      meta: ['MIT license', 'Next.js · Nuxt · Standalone', 'Admin ภาษาไทยและอังกฤษ'],
+      meta: ['MIT license', 'Next.js · Nuxt · Standalone', 'Admin ภาษาไทยและอังกฤษ', 'เทมเพลต CRM และระบบจอง'],
     },
     stack: {
       label: 'ใช้ได้กับ',
@@ -402,8 +402,8 @@ export const HOME_COPY: Record<Locale, HomeCopy> = {
           ['api', 'REST, GraphQL และ API ที่มี type', 'REST สำหรับ client ใดก็ได้ และ `cms.find()` ที่มี type จาก config ในโค้ดฝั่ง server', 'rest-api'],
         ]],
         ['Logic', 'อะไรทำงานเมื่อมีเหตุการณ์', [
-          ['clock', 'งานเบื้องหลัง webhook และอีเมล', 'คิวงานในฐานข้อมูลของคุณ ลองใหม่และตั้งเวลาได้ ไม่ต้อง host อะไรเพิ่ม', 'jobs'],
-          ['bolt', 'Action ที่รันโค้ดของคุณ', 'ปุ่มบนเอกสาร แถวเดียว หรือหลายแถว ที่รันโค้ดฝั่ง server ที่คุณเขียน', 'actions'],
+          ['clock', 'งานเบื้องหลัง task และ workflow', 'คิวงานในฐานข้อมูลของคุณ ลองใหม่และตั้งเวลาได้ และ workflow ที่รอได้หลายวัน ทำต่อได้แม้ server ล่ม', 'workflows'],
+          ['bolt', 'State และ action', 'State machine ที่มีเงื่อนไขก่อนเปลี่ยนสถานะ และปุ่มที่รันโค้ดฝั่ง server ที่คุณเขียน', 'state-machines'],
           ['spark', 'AI และ agent', 'Claude, GPT หรือ Gemini เขียน alt text และแปลภาษา พร้อม MCP server สำหรับ agent (preview)', 'ai'],
         ]],
       ],
