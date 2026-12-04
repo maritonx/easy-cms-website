@@ -203,7 +203,7 @@ export const HOME_COPY: Record<Locale, HomeCopy> = {
         ['People', 'Who signs in and what they may do', [
           ['key', 'Sign-in for staff and members', 'Passwords, Google, Microsoft, GitHub or any OpenID Connect provider, set in code or the admin.', 'auth'],
           ['shield', 'Roles down to fields', 'Tick what each role may read, create, change and delete, field by field, with an audit log.', 'roles'],
-          ['layout', 'An admin your clients use', 'Generated from the config, in English and Thai, light and dark. Nothing to design.', 'admin'],
+          ['layout', 'An admin your clients use', 'Generated from the config, in English and Thai, light and dark. Add your brand, or a list view or form of your own, when you want to.', 'admin'],
         ]],
         ['Data', 'Where it lives and how you read it', [
           ['db', 'Your database, real tables', 'SQLite, Turso or Postgres. Schema changes become migrations you commit and review.', 'databases'],
@@ -394,7 +394,7 @@ export const HOME_COPY: Record<Locale, HomeCopy> = {
         ['ผู้ใช้', 'ใครล็อกอินได้ และทำอะไรได้บ้าง', [
           ['key', 'ล็อกอินสำหรับทีมงานและสมาชิก', 'รหัสผ่าน Google, Microsoft, GitHub หรือ OpenID Connect เจ้าไหนก็ได้ ตั้งในโค้ดหรือใน admin', 'auth'],
           ['shield', 'บทบาทลงถึง field', 'ติ๊กว่าแต่ละบทบาทอ่าน สร้าง แก้ และลบอะไรได้ ทีละ field พร้อม audit log', 'roles'],
-          ['layout', 'หน้า admin ที่ลูกค้าใช้ได้', 'สร้างจาก config ทั้งภาษาไทยและอังกฤษ โหมดสว่างและมืด ไม่ต้องออกแบบเอง', 'admin'],
+          ['layout', 'หน้า admin ที่ลูกค้าใช้ได้', 'สร้างจาก config ทั้งภาษาไทยและอังกฤษ โหมดสว่างและมืด ใส่แบรนด์ หรือหน้ารายการและฟอร์มของคุณเองได้เมื่อต้องการ', 'admin'],
         ]],
         ['ข้อมูล', 'เก็บที่ไหน และอ่านอย่างไร', [
           ['db', 'ฐานข้อมูลของคุณ ตารางจริง', 'SQLite, Turso หรือ Postgres การเปลี่ยน schema กลายเป็น migration ที่ commit และ review ได้', 'databases'],
