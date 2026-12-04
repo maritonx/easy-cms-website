@@ -166,7 +166,7 @@ export const HOME_COPY: Record<Locale, HomeCopy> = {
         ['integrations', 'Integrations your clients connect', 'Claude, GPT, Gemini, LINE, Facebook, Telegram and Resend, keys encrypted in your database.', '✓ Anthropic connected'],
         ['preview', 'Live preview', 'The real page sits beside the form and changes as people type.', '● Updating as you type'],
         ['roles', 'Roles down to fields', 'Tick what each role may read, create, change and delete.', '✓ Field rules saved'],
-        ['audit', 'Audit log', 'Who changed what and when, signed so tampering shows.', '✓ Chain verified'],
+        ['audit', 'Audit log', 'Who changed what and when, signed so tampering shows.', '✓ Signatures verified'],
         ['backups', 'Backups', 'Scheduled to S3 or Google Drive, restored in a click.', '✓ Backup finished'],
       ],
       language: 'Admin language',
