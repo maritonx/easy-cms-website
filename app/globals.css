@@ -69,6 +69,9 @@ h1, h2, h3, h4 { font-family: var(--font-display); text-wrap: balance; margin: 0
 p { margin: 0; }
 code, kbd, pre { font-family: var(--font-mono); }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.skip-link { position: fixed; top: 12px; left: 12px; z-index: 100; padding: 10px 16px; border-radius: 8px; background: var(--accent); color: var(--accent-ink); font-weight: 600; transform: translateY(-200%); }
+.skip-link:focus-visible { transform: none; }
+main:focus { outline: none; }
 
 .wrap { max-width: var(--wrap); margin-inline: auto; padding-inline: 24px; }
 @media (max-width: 640px) { .wrap { padding-inline: 16px; } }
@@ -306,8 +309,17 @@ code, kbd, pre { font-family: var(--font-mono); }
 .page-head h1 { font-size: clamp(40px, 5.5vw, 64px); font-weight: 750; letter-spacing: -0.03em; }
 .page-head p { font-size: 18px; color: var(--muted); max-width: 58ch; }
 .filters { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
-.filters button { font: 500 13.5px var(--font-body); color: var(--muted); background: var(--surface); border: 1px solid var(--line); border-radius: 99px; min-height: 44px; padding: 0 16px; cursor: pointer; }
-.filters button[aria-pressed="true"] { color: var(--accent-ink); background: var(--accent); border-color: var(--accent); }
+.filters a { display: inline-flex; align-items: center; font: 500 13.5px var(--font-body); color: var(--muted); background: var(--surface); border: 1px solid var(--line); border-radius: 99px; min-height: 44px; padding: 0 16px; }
+.filters a:hover { color: var(--fg); border-color: var(--line-strong); }
+.filters a[aria-current="page"] { color: var(--accent-ink); background: var(--accent); border-color: var(--accent); }
+/* Pages of the blog: newer on the left, older on the right, where the reader is in the middle. */
+.pager { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 12px; padding-top: 32px; border-top: 1px solid var(--line); }
+.pager a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border: 1px solid var(--line); border-radius: 99px; background: var(--surface); color: var(--fg); font-weight: 500; }
+.pager a:hover { border-color: var(--accent); color: var(--accent); }
+.pager a[rel="prev"] { justify-self: start; }
+.pager a[rel="next"] { justify-self: end; }
+.pager-at { font: 400 13px var(--font-mono); color: var(--muted); white-space: nowrap; }
+@media (max-width: 520px) { .pager { grid-template-columns: 1fr 1fr; } .pager-at { grid-row: 1; grid-column: 1 / -1; justify-self: center; } }
 
 /* ---------- blog ---------- */
 .blog-body { padding-block: 48px 40px; display: grid; gap: 28px; }
@@ -330,6 +342,28 @@ code, kbd, pre { font-family: var(--font-mono); }
 .back-link { font: 400 13px var(--font-mono); color: var(--muted); justify-self: start; }
 .back-link:hover { color: var(--accent); }
 .article .prose { max-width: 680px; margin-inline: auto; }
+/* Headings link to themselves; the "#" shows on hover and keyboard focus. */
+.article .prose a.anchor { text-decoration: none; }
+.article .prose a.anchor::after { content: '#'; margin-left: 0.3em; color: var(--muted); opacity: 0; transition: opacity 0.15s; }
+.article .prose a.anchor:hover::after, .article .prose a.anchor:focus-visible::after { opacity: 1; }
+/* Code and tables wider than the column fade at the edge still hidden, until scrolled there. */
+.article .prose :is(pre, .table-wrap)[data-scrolls]:not([data-at-end]):not(:focus-visible) { mask-image: linear-gradient(to right, #000 calc(100% - 48px), transparent); }
+.article .prose :is(pre, .table-wrap):focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.article .prose img[width] { height: auto; }
+.article .prose > * + figure[data-rehype-pretty-code-figure] { margin-top: 20px; }
+@media (hover: none) { .prose figure .copy-btn { opacity: 1; } }
+.post-toc { max-width: 680px; margin: 0 auto 40px; padding: 16px 20px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); font-size: 15px; }
+.post-toc p { margin: 0 0 10px; font: 500 12px var(--font-mono); text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); }
+.post-toc ol { margin: 0; padding-left: 20px; display: grid; gap: 6px; }
+.post-toc li::marker { color: var(--muted); }
+.post-toc a { color: var(--fg); }
+.post-toc a:hover { color: var(--accent); }
+/* On phones the Contact button stays a small circle over articles, and their end clears it. */
+@media (max-width: 640px) {
+  body:has(.article) .cw-button { padding: 0; width: 52px; justify-content: center; gap: 0; }
+  body:has(.article) .cw-label { max-width: 0; opacity: 0; }
+  .article { padding-bottom: 88px; }
+}
 .more-posts { display: grid; gap: 24px; padding-block: 48px 72px; border-top: 1px solid var(--line); }
 .more-posts h2 { font-size: 24px; font-weight: 700; letter-spacing: -0.01em; }
 

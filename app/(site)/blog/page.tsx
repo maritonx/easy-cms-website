@@ -1,14 +1,12 @@
 import type { Metadata } from 'next'
-import { BlogIndex } from '@/components/blog/blog-index'
-import { BLOG_COPY } from '@/lib/blog-copy'
+import { BlogIndex, blogMetadata, blogQuery } from '@/components/blog/blog-index'
 
 export const dynamic = 'force-dynamic'
 
-export const metadata: Metadata = {
-  ...BLOG_COPY.en.meta,
-  alternates: { canonical: '/blog', languages: { en: '/blog', th: '/th/blog', 'x-default': '/blog' } },
+export async function generateMetadata({ searchParams }: PageProps<'/blog'>): Promise<Metadata> {
+  return blogMetadata('en', blogQuery(await searchParams))
 }
 
-export default function Blog() {
-  return <BlogIndex locale="en" />
+export default async function Blog({ searchParams }: PageProps<'/blog'>) {
+  return <BlogIndex locale="en" query={blogQuery(await searchParams)} />
 }

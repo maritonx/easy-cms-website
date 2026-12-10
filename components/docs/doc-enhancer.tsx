@@ -5,13 +5,14 @@ import { copyText, type PackageManager, setPackageManager, usePackageManager } f
 
 /**
  * Turns server-rendered `.code-group` blocks into tabs (package-manager groups follow the
- * reader's choice everywhere) and adds a copy button to every code block.
+ * reader's choice everywhere) and adds a copy button to every code block. Blog posts use it too,
+ * with `root` set to their article.
  */
-export function DocEnhancer({ html }: { html: string }) {
+export function DocEnhancer({ html, root: rootSelector = '.doc .prose' }: { html: string; root?: string }) {
   const pm = usePackageManager()
 
   useEffect(() => {
-    const root = document.querySelector('.doc .prose')
+    const root = document.querySelector(rootSelector)
     if (!root) return
     const cleanups: (() => void)[] = []
 
@@ -61,7 +62,7 @@ export function DocEnhancer({ html }: { html: string }) {
       cleanups.push(() => button.removeEventListener('click', onClick))
     })
     return () => cleanups.forEach((fn) => fn())
-  }, [html])
+  }, [html, rootSelector])
 
   // Package-manager groups show the reader's package manager.
   useEffect(() => {
