@@ -1,3 +1,4 @@
+import { EasyView } from '@easy-cms/next/analytics'
 import { jsonLdScript, seoMeta } from '@easy-cms/plugin-seo'
 import type { Metadata } from 'next'
 import { notFound, permanentRedirect, redirect } from 'next/navigation'
@@ -77,6 +78,8 @@ export async function PostPage({ slug, locale, token }: { slug: string; locale: 
     <>
       {!preview && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdScript(seoFor(post).jsonLd) }} />}
       <PostView post={post} locale={locale} preview={preview} />
+      {/* A view of the post, counted by @easy-cms/plugin-analytics (not in the admin's preview). */}
+      {!preview && <EasyView collection="posts" id={post.id} />}
     </>
   )
 }

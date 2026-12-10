@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import { GITHUB_URL } from '@/lib/site'
 
-const UPDATED = { en: '23 November 2026', th: '23 พฤศจิกายน 2569' }
+const UPDATED = { en: '10 December 2026', th: '10 ธันวาคม 2569' }
 
 /** The privacy policy of easycms.dev: what the site and its admin keep, and why. */
 export function Privacy({ locale }: { locale: 'en' | 'th' }) {
@@ -29,6 +29,12 @@ export function Privacy({ locale }: { locale: 'en' | 'th' }) {
             <li>
               นับจำนวนผู้เข้าชมด้วย Umami Cloud ซึ่งไม่ใช้คุกกี้และไม่เก็บข้อมูลที่ระบุตัวบุคคล เช่น หน้าที่เปิด
               เว็บที่ส่งต่อมา ประเทศ และประเภทอุปกรณ์
+            </li>
+            <li>
+              Easy CMS ของเว็บนับยอดวิวเองโดยไม่ใช้คุกกี้เช่นกัน: บทความหรือหน้าที่เปิด เว็บที่ส่งต่อมา (เฉพาะชื่อโดเมน)
+              ประเภทอุปกรณ์ เบราว์เซอร์ ระบบปฏิบัติการ และประเทศเมื่อทราบ เพื่อนับผู้อ่านวันละครั้ง IP address
+              และเบราว์เซอร์ถูกแปลงเป็นค่า hash ร่วมกับค่าสุ่มที่ทิ้งไปเมื่อจบแต่ละวัน ตัว IP address ไม่ถูกเก็บ
+              และค่า hash ย้อนกลับเป็นตัวคุณไม่ได้เมื่อค่าสุ่มของวันนั้นหายไป
             </li>
             <li>
               เมื่อคุณยินยอม เว็บใช้ Google Tag Manager และ Google Analytics ซึ่งใช้คุกกี้เพื่อวัดการใช้งาน (และเพื่อการตลาด
@@ -106,6 +112,13 @@ export function Privacy({ locale }: { locale: 'en' | 'th' }) {
           <li>
             Visits are counted with Umami Cloud, which uses no cookies and keeps nothing that identifies
             you: the pages opened, the referring site, the country and the kind of device.
+          </li>
+          <li>
+            The site&rsquo;s Easy CMS also counts views itself, without cookies: the post or page opened, the
+            referring site (its host name only), the kind of device, the browser, the operating system and
+            the country when known. To count a reader once a day, the IP address and browser are hashed
+            with a random value thrown away at the end of each day. The IP address isn&rsquo;t stored, and
+            the hash can&rsquo;t be traced back to you once that day&rsquo;s value is gone.
           </li>
           <li>
             If you agree, the site uses Google Tag Manager and Google Analytics, which set cookies to measure how
