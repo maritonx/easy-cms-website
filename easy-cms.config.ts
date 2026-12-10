@@ -10,6 +10,7 @@ import { notifyPlugin } from '@easy-cms/plugin-notify'
 import { seoPlugin } from '@easy-cms/plugin-seo'
 import { socialPlugin } from '@easy-cms/plugin-social'
 import { vercelBlobStorage } from '@easy-cms/storage-vercel-blob'
+import { VIEWS_MIN } from './lib/posts'
 
 /**
  * The public address: absolute links in the sitemap, share tags and llms.txt. The Vercel address
@@ -249,7 +250,8 @@ export default defineConfig({
     analyticsPlugin({
       defaults: { gtm: process.env.GTM_ID || undefined },
       // Days start in Bangkok, in the admin and for the daily salt: set before the first views.
-      views: { collections: ['posts'], timeZone: 'Asia/Bangkok' },
+      // Fewer views than VIEWS_MIN aren't shown on the site, nor answered by the API.
+      views: { collections: ['posts'], timeZone: 'Asia/Bangkok', publicMin: VIEWS_MIN },
     }),
     // Telegram messages to admins when a form is sent or something fails (Settings → Integrations).
     notifyPlugin(),

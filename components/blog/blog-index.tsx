@@ -1,6 +1,6 @@
 import Link from 'next/link'
 import { PostCard, PostCover } from '@/components/post-card'
-import { readingTime } from '@/lib/posts'
+import { postViews, readingTime } from '@/lib/posts'
 import { BLOG_COPY, categoryLabel } from '@/lib/blog-copy'
 import { getPosts, type Locale, postHref } from '@/lib/cms'
 import { formatDate } from '@/lib/site'
@@ -21,6 +21,7 @@ export async function BlogIndex({ locale }: { locale: Locale }) {
   const posts = await getPosts(50, locale)
   const featured = posts.find((p) => p.featured) ?? posts[0]
   const rest = posts.filter((p) => p !== featured)
+  const featuredViews = featured ? postViews(featured, locale) : null
 
   return (
     <>
@@ -43,6 +44,7 @@ export async function BlogIndex({ locale }: { locale: Locale }) {
                 <span className="cat">{categoryLabel(featured.category, locale)}</span>
                 <span>{formatDate(featured.publishedAt, locale)}</span>
                 <span>· {t.minRead(readingTime(featured))}</span>
+                {featuredViews && <span>· {t.views(featuredViews)}</span>}
               </div>
               <h2>{featured.title}</h2>
               {featured.excerpt && <p>{featured.excerpt}</p>}
