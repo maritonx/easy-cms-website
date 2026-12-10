@@ -1,10 +1,13 @@
 import { EasyView } from '@easy-cms/next/analytics'
 import { jsonLdScript, seoMeta } from '@easy-cms/plugin-seo'
 import type { Metadata } from 'next'
+import Link from 'next/link'
 import { notFound, permanentRedirect, redirect } from 'next/navigation'
 import { PostView } from '@/components/blog/post-view'
+import { PostCard } from '@/components/post-card'
+import { BLOG_COPY } from '@/lib/blog-copy'
 import config from '@/easy-cms.config'
-import { cms, getPost, type Locale, type Post, postHref, postLanguage } from '@/lib/cms'
+import { cms, getPost, getPosts, type Locale, type Post, postHref, postLanguage } from '@/lib/cms'
 import { POST_COVERS } from '@/lib/post-covers'
 
 /** Title, description, share tags, canonical link and BlogPosting JSON-LD from the SEO fields. */
@@ -80,6 +83,37 @@ export async function PostPage({ slug, locale, token }: { slug: string; locale: 
       <PostView post={post} locale={locale} preview={preview} />
       {/* A view of the post, counted by @easy-cms/plugin-analytics (not in the admin's preview). */}
       {!preview && <EasyView collection="posts" id={post.id} />}
+      {!preview && <MorePosts post={post} locale={locale} />}
     </>
+  )
+}
+
+/**
+ * After the article: three other posts in its language, those in its category first, so a reader
+ * who finished has somewhere to go besides the back link at the top.
+ */
+async function MorePosts({ post, locale }: { post: Post; locale: Locale }) {
+  const t = BLOG_COPY[locale]
+  const others = (await getPosts(20, locale)).filter((p) => p.id !== post.id)
+  const picked = [
+    ...others.filter((p) => p.category === post.category),
+    ...others.filter((p) => p.category !== post.category),
+  ].slice(0, 3)
+  return (
+    <section className="wrap more-posts" aria-labelledby="more-posts">
+      {picked.length > 0 && (
+        <>
+          <h2 id="more-posts">{t.morePosts}</h2>
+          <div className="post-grid">
+            {picked.map((p) => (
+              <PostCard key={p.id} post={p} />
+            ))}
+          </div>
+        </>
+      )}
+      <Link className="back-link" href={locale === 'th' ? '/th/blog' : '/blog'}>
+        {t.back}
+      </Link>
+    </section>
   )
 }

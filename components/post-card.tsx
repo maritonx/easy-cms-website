@@ -1,8 +1,7 @@
 import Link from 'next/link'
-import { BLOG_COPY, categoryLabel } from '@/lib/blog-copy'
+import { PostMeta } from '@/components/blog/post-meta'
+import { BLOG_COPY } from '@/lib/blog-copy'
 import { mediaURL, type Post, postHref, postLanguage } from '@/lib/cms'
-import { postViews, readingTime } from '@/lib/posts'
-import { formatDate } from '@/lib/site'
 import { ArrowIcon } from './icons'
 
 /** The cover: the uploaded image, or the post's short code-like text on ruled lines. */
@@ -15,7 +14,8 @@ export function PostCover({ post, large }: { post: Post; large?: boolean }) {
         // eslint-disable-next-line @next/next/no-img-element -- uploads are served by Easy CMS
         <img src={image} alt="" />
       ) : (
-        <span style={large ? { fontSize: 44 } : undefined}>{post.coverText || post.category}</span>
+        // Decoration: a card's link is named by its title, not by "/about/team".
+        <span aria-hidden="true" style={large ? { fontSize: 44 } : undefined}>{post.coverText || post.category}</span>
       )}
     </div>
   )
@@ -24,21 +24,16 @@ export function PostCover({ post, large }: { post: Post; large?: boolean }) {
 /** A post on a list, in the post's own language. */
 export function PostCard({ post }: { post: Post }) {
   const locale = postLanguage(post)
-  const views = postViews(post, locale)
   return (
     <Link className="post-card" href={postHref(post)} lang={locale}>
       <PostCover post={post} />
       <div className="body">
-        <div className="meta">
-          <span className="cat">{categoryLabel(post.category, locale)}</span>
-          <span>{formatDate(post.publishedAt, locale)}</span>
-          {views && <span>· {BLOG_COPY[locale].views(views)}</span>}
-        </div>
+        <PostMeta post={post} locale={locale} />
         <h3>{post.title}</h3>
         {post.excerpt && <p>{post.excerpt}</p>}
       </div>
       <span className="read">
-        {BLOG_COPY[locale].read(readingTime(post))} <ArrowIcon />
+        {BLOG_COPY[locale].readPost} <ArrowIcon />
       </span>
     </Link>
   )

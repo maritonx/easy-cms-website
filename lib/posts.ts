@@ -21,11 +21,10 @@ export function readingTime(post: Pick<Post, 'body' | 'language'>) {
 export const VIEWS_MIN = 10
 
 /**
- * A post's views, 1.2K style, or null below VIEWS_MIN. The plugin copies the count into the post's
- * `views` field every ten minutes; the field isn't in the config's types, as the plugin adds it.
+ * A post's views, or null below VIEWS_MIN. The plugin copies the count into the post's `views`
+ * field every ten minutes; the field isn't in the config's types, as the plugin adds it.
  */
-export function postViews(post: Post, locale: Locale): string | null {
+export function postViews(post: Post): number | null {
   const views = (post as { views?: unknown }).views
-  if (typeof views !== 'number' || views < VIEWS_MIN) return null
-  return new Intl.NumberFormat(locale, { notation: 'compact', maximumFractionDigits: 1 }).format(views)
+  return typeof views === 'number' && views >= VIEWS_MIN ? views : null
 }
