@@ -1,5 +1,5 @@
 import 'server-only'
-import type { CollectionDocument } from '@easy-cms/core'
+import type { CollectionDocument, Where } from '@easy-cms/core'
 import { getEasyCMS } from '@easy-cms/next'
 import config from '@/easy-cms.config'
 import { postLanguage } from './posts'
@@ -25,6 +25,57 @@ export async function getPosts(limit = 50, language?: Locale) {
 }
 
 export { postLanguage } from './posts'
+
+/** The categories of posts, in the order the blog's filter shows them. */
+export const POST_CATEGORIES = ['Release', 'Guide', 'Engineering', 'Community'] as const
+export type PostCategory = (typeof POST_CATEGORIES)[number]
+
+/** Cards per page of /blog, under the featured post: six rows of three. */
+export const BLOG_PAGE_SIZE = 18
+
+/**
+ * What one page of /blog shows: the featured post (the newest one marked featured, else the
+ * newest) on the first page when it is in the chosen category, the page's other posts, how many
+ * pages there are, and the categories that have posts in this language.
+ */
+export async function getBlogPage({
+  language,
+  category,
+  page,
+}: {
+  language: Locale
+  category: PostCategory | null
+  page: number
+}) {
+  const db = await cms()
+  const inLanguage = { language: { equals: language } }
+  const newest = async (where: Where) =>
+    (await db.find('posts', { where, sort: '-publishedAt', limit: 1, depth: 1, count: false })).docs[0]
+  const top = (await newest({ ...inLanguage, featured: { equals: true } })) ?? (await newest(inLanguage))
+  const [list, ...counts] = await Promise.all([
+    db.find('posts', {
+      where: {
+        ...inLanguage,
+        ...(category ? { category: { equals: category } } : {}),
+        ...(top ? { id: { not_equals: top.id } } : {}),
+      },
+      sort: '-publishedAt',
+      limit: BLOG_PAGE_SIZE,
+      page,
+      depth: 1,
+    }),
+    ...POST_CATEGORIES.map((c) =>
+      db.find('posts', { where: { ...inLanguage, category: { equals: c } }, limit: 1, count: false }),
+    ),
+  ])
+  const featured = top && page === 1 && (!category || top.category === category) ? top : null
+  return {
+    featured,
+    posts: list.docs,
+    totalPages: Math.max(1, list.totalPages),
+    categories: POST_CATEGORIES.filter((_, i) => counts[i].docs.length > 0),
+  }
+}
 
 /** Where a post is read: /blog/<slug>, or /th/blog/<slug> for a Thai post. */
 export const postHref = (post: Post) => `${postLanguage(post) === 'th' ? '/th' : ''}/blog/${post.slug}`
