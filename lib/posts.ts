@@ -13,3 +13,18 @@ export function readingTime(post: Pick<Post, 'body' | 'language'>) {
   const words = postLanguage(post) === 'th' ? text.length / 6 : text.split(/\s+/).length
   return Math.max(2, Math.round(words / 220))
 }
+
+/**
+ * Below this many views a post shows none: a new post doesn't say "3 views". The plugin's
+ * `views.publicMin` (easy-cms.config.ts) is the same, so `GET /api/cms/analytics/views` agrees.
+ */
+export const VIEWS_MIN = 10
+
+/**
+ * A post's views, or null below VIEWS_MIN. The plugin copies the count into the post's `views`
+ * field every ten minutes; the field isn't in the config's types, as the plugin adds it.
+ */
+export function postViews(post: Post): number | null {
+  const views = (post as { views?: unknown }).views
+  return typeof views === 'number' && views >= VIEWS_MIN ? views : null
+}

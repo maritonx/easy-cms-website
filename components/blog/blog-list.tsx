@@ -1,36 +1,58 @@
 'use client'
 
-import { useState } from 'react'
+import { useSearchParams } from 'next/navigation'
 
 const FILTERS = ['all', 'Release', 'Guide', 'Engineering', 'Community'] as const
 
-/** Category chips over server-rendered cards; each card carries its category. */
+type Card = { category: string; node: React.ReactNode }
+
+/**
+ * Category chips over the featured post and the server-rendered cards. The chosen category is in
+ * the address (`?category=guide`), so going back from a post or sharing the link keeps it; the
+ * featured post hides too when it is in another category.
+ */
 export function BlogList({
+  featured,
   cards,
   labels,
   label,
 }: {
-  cards: { id: string | number; category: string; node: React.ReactNode }[]
+  featured: Card
+  cards: (Card & { id: string | number })[]
   labels: Record<(typeof FILTERS)[number], string>
   label: string
 }) {
-  const [filter, setFilter] = useState<string>('all')
-  const present = new Set(cards.map((c) => c.category))
-  const shown = cards.filter((c) => filter === 'all' || c.category === filter)
+  const param = useSearchParams().get('category')
+  const filter = FILTERS.find((value) => value !== 'all' && value.toLowerCase() === param) ?? 'all'
+  const present = new Set([featured.category, ...cards.map((c) => c.category)])
+  const matches = (c: Card) => filter === 'all' || c.category === filter
+  const choices = FILTERS.filter((value) => value === 'all' || present.has(value))
+
+  function choose(value: (typeof FILTERS)[number]) {
+    const params = new URLSearchParams(window.location.search)
+    if (value === 'all') params.delete('category')
+    else params.set('category', value.toLowerCase())
+    const query = params.toString()
+    window.history.replaceState(null, '', `${window.location.pathname}${query ? `?${query}` : ''}`)
+  }
+
   return (
     <>
       <div className="filters" role="group" aria-label={label}>
-        {FILTERS.filter((value) => value === 'all' || present.has(value)).map((value) => (
-          <button key={value} aria-pressed={filter === value} onClick={() => setFilter(value)}>
+        {choices.map((value) => (
+          <button key={value} type="button" aria-pressed={filter === value} onClick={() => choose(value)}>
             {labels[value]}
           </button>
         ))}
       </div>
-      <div className="post-grid">
-        {shown.map((c) => (
-          <div key={c.id} style={{ display: 'grid' }}>{c.node}</div>
-        ))}
-      </div>
+      {matches(featured) && featured.node}
+      {cards.some(matches) && (
+        <div className="post-grid">
+          {cards.filter(matches).map((c) => (
+            <div key={c.id} style={{ display: 'grid' }}>{c.node}</div>
+          ))}
+        </div>
+      )}
     </>
   )
 }

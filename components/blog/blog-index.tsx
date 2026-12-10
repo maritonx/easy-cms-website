@@ -1,10 +1,9 @@
 import Link from 'next/link'
 import { PostCard, PostCover } from '@/components/post-card'
-import { readingTime } from '@/lib/posts'
-import { BLOG_COPY, categoryLabel } from '@/lib/blog-copy'
+import { BLOG_COPY } from '@/lib/blog-copy'
 import { getPosts, type Locale, postHref } from '@/lib/cms'
-import { formatDate } from '@/lib/site'
 import { BlogList } from './blog-list'
+import { PostMeta } from './post-meta'
 
 function initials(name: string) {
   return name
@@ -36,33 +35,32 @@ export async function BlogIndex({ locale }: { locale: Locale }) {
       </div>
       <div className="wrap blog-body">
         {featured ? (
-          <Link className="featured" href={postHref(featured)}>
-            <PostCover post={featured} large />
-            <div className="featured-copy">
-              <div className="meta">
-                <span className="cat">{categoryLabel(featured.category, locale)}</span>
-                <span>{formatDate(featured.publishedAt, locale)}</span>
-                <span>· {t.minRead(readingTime(featured))}</span>
-              </div>
-              <h2>{featured.title}</h2>
-              {featured.excerpt && <p>{featured.excerpt}</p>}
-              {featured.author && (
-                <div className="author">
-                  <span className="avatar">{initials(featured.author)}</span>
-                  <span>{featured.author}<small>{t.maintainer}</small></span>
-                </div>
-              )}
-            </div>
-          </Link>
-        ) : (
-          <p className="empty">{t.empty}</p>
-        )}
-        {rest.length > 0 && (
           <BlogList
             label={t.filters}
             labels={t.categories}
+            featured={{
+              category: featured.category,
+              node: (
+                <Link className="featured" href={postHref(featured)}>
+                  <PostCover post={featured} large />
+                  <div className="featured-copy">
+                    <PostMeta post={featured} locale={locale} />
+                    <h2>{featured.title}</h2>
+                    {featured.excerpt && <p>{featured.excerpt}</p>}
+                    {featured.author && (
+                      <div className="author">
+                        <span className="avatar" aria-hidden="true">{initials(featured.author)}</span>
+                        <span>{featured.author}<small>{t.maintainer}</small></span>
+                      </div>
+                    )}
+                  </div>
+                </Link>
+              ),
+            }}
             cards={rest.map((post) => ({ id: post.id, category: post.category, node: <PostCard post={post} /> }))}
           />
+        ) : (
+          <p className="empty">{t.empty}</p>
         )}
       </div>
     </>
