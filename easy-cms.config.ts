@@ -243,7 +243,14 @@ export default defineConfig({
     }),
     // Google Tag Manager with the consent banner (Settings → Analytics & consent): the container
     // is set there, or GTM_ID until it is. Umami still counts every visit, without cookies.
-    analyticsPlugin({ defaults: { gtm: process.env.GTM_ID || undefined } }),
+    // Views of posts (components/blog/post-page.tsx) and the Audience page for the whole site,
+    // docs included, also without cookies: Analytics in the admin. Unique visitors need the
+    // visitor's IP, which Caddy passes on (trustProxy in app/api/cms).
+    analyticsPlugin({
+      defaults: { gtm: process.env.GTM_ID || undefined },
+      // Days start in Bangkok, in the admin and for the daily salt: set before the first views.
+      views: { collections: ['posts'], timeZone: 'Asia/Bangkok' },
+    }),
     // Telegram messages to admins when a form is sent or something fails (Settings → Integrations).
     notifyPlugin(),
     // AI providers for the admin's AI features (Settings → Integrations, AI).
