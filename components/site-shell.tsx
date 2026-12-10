@@ -60,8 +60,13 @@ export function SiteShell({ lang, children }: { lang: 'en' | 'th'; children: Rea
         />
       </head>
       <body>
+        <a className="skip-link" href="#content">
+          {lang === 'th' ? 'ข้ามไปยังเนื้อหา' : 'Skip to content'}
+        </a>
         <SiteHeader />
-        <main>{children}</main>
+        <main id="content" tabIndex={-1}>
+          {children}
+        </main>
         <SiteFooter lang={lang} />
         <ContactWidget />
         {/* Tag Manager and the consent banner (@easy-cms/plugin-analytics). */}

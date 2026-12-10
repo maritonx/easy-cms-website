@@ -69,6 +69,9 @@ h1, h2, h3, h4 { font-family: var(--font-display); text-wrap: balance; margin: 0
 p { margin: 0; }
 code, kbd, pre { font-family: var(--font-mono); }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.skip-link { position: fixed; top: 12px; left: 12px; z-index: 100; padding: 10px 16px; border-radius: 8px; background: var(--accent); color: var(--accent-ink); font-weight: 600; transform: translateY(-200%); }
+.skip-link:focus-visible { transform: none; }
+main:focus { outline: none; }
 
 .wrap { max-width: var(--wrap); margin-inline: auto; padding-inline: 24px; }
 @media (max-width: 640px) { .wrap { padding-inline: 16px; } }
@@ -330,6 +333,28 @@ code, kbd, pre { font-family: var(--font-mono); }
 .back-link { font: 400 13px var(--font-mono); color: var(--muted); justify-self: start; }
 .back-link:hover { color: var(--accent); }
 .article .prose { max-width: 680px; margin-inline: auto; }
+/* Headings link to themselves; the "#" shows on hover and keyboard focus. */
+.article .prose a.anchor { text-decoration: none; }
+.article .prose a.anchor::after { content: '#'; margin-left: 0.3em; color: var(--muted); opacity: 0; transition: opacity 0.15s; }
+.article .prose a.anchor:hover::after, .article .prose a.anchor:focus-visible::after { opacity: 1; }
+/* Code and tables wider than the column fade at the edge still hidden, until scrolled there. */
+.article .prose :is(pre, .table-wrap)[data-scrolls]:not([data-at-end]):not(:focus-visible) { mask-image: linear-gradient(to right, #000 calc(100% - 48px), transparent); }
+.article .prose :is(pre, .table-wrap):focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.article .prose img[width] { height: auto; }
+.article .prose > * + figure[data-rehype-pretty-code-figure] { margin-top: 20px; }
+@media (hover: none) { .prose figure .copy-btn { opacity: 1; } }
+.post-toc { max-width: 680px; margin: 0 auto 40px; padding: 16px 20px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); font-size: 15px; }
+.post-toc p { margin: 0 0 10px; font: 500 12px var(--font-mono); text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); }
+.post-toc ol { margin: 0; padding-left: 20px; display: grid; gap: 6px; }
+.post-toc li::marker { color: var(--muted); }
+.post-toc a { color: var(--fg); }
+.post-toc a:hover { color: var(--accent); }
+/* On phones the Contact button stays a small circle over articles, and their end clears it. */
+@media (max-width: 640px) {
+  body:has(.article) .cw-button { padding: 0; width: 52px; justify-content: center; gap: 0; }
+  body:has(.article) .cw-label { max-width: 0; opacity: 0; }
+  .article { padding-bottom: 88px; }
+}
 .more-posts { display: grid; gap: 24px; padding-block: 48px 72px; border-top: 1px solid var(--line); }
 .more-posts h2 { font-size: 24px; font-weight: 700; letter-spacing: -0.01em; }
 

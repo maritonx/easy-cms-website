@@ -6,6 +6,7 @@ import { notFound, permanentRedirect, redirect } from 'next/navigation'
 import { PostView } from '@/components/blog/post-view'
 import { PostCard } from '@/components/post-card'
 import { BLOG_COPY } from '@/lib/blog-copy'
+import { renderPost } from '@/lib/post-render'
 import config from '@/easy-cms.config'
 import { cms, getPost, getPosts, type Locale, type Post, postHref, postLanguage } from '@/lib/cms'
 import { POST_COVERS } from '@/lib/post-covers'
@@ -76,11 +77,12 @@ export async function PostPage({ slug, locale, token }: { slug: string; locale: 
     if (preview) redirect(`${postHref(post)}?${PREVIEW_PARAM}=${encodeURIComponent(token ?? '')}`)
     permanentRedirect(postHref(post))
   }
+  const rendered = await renderPost(post, locale)
 
   return (
     <>
       {!preview && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdScript(seoFor(post).jsonLd) }} />}
-      <PostView post={post} locale={locale} preview={preview} />
+      <PostView post={post} locale={locale} preview={preview} rendered={rendered} />
       {/* A view of the post, counted by @easy-cms/plugin-analytics (not in the admin's preview). */}
       {!preview && <EasyView collection="posts" id={post.id} />}
       {!preview && <MorePosts post={post} locale={locale} />}
