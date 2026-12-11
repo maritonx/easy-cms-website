@@ -47,6 +47,24 @@ export function CopyIcon(props: IconProps) {
   )
 }
 
+/** Back to the top, under a post's table of contents. */
+export function ArrowUpIcon(props: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true" {...stroke} {...props}>
+      <path d="M12 19V5M6 11l6-6 6 6" />
+    </svg>
+  )
+}
+
+/** Opens and closes a post's table of contents on narrow screens. */
+export function ChevronDownIcon(props: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true" {...stroke} {...props}>
+      <path d="M6 9l6 6 6-6" />
+    </svg>
+  )
+}
+
 /** Minutes to read, on a post's meta line. */
 export function ClockIcon(props: IconProps) {
   return (
