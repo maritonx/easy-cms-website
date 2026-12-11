@@ -3,7 +3,7 @@ title: "AI alt text, SEO and translation in a Nuxt or Next.js CMS, set up from t
 slug: ai-setup-from-the-admin
 language: en
 category: Guide
-publishedAt: 2027-02-18
+publishedAt: 2026-11-25
 coverText: "Settings → AI"
 excerpt: "Connect Claude from the admin's Integrations page, then write alt text, translate a Thai post into English and fill the SEO fields. One line of code, once."
 ---

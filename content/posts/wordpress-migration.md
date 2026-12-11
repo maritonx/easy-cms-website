@@ -3,7 +3,7 @@ title: "Moving off WordPress with an import script you can re-run until launch d
 slug: wordpress-migration
 language: en
 category: Guide
-publishedAt: 2026-12-21
+publishedAt: 2026-11-10
 coverText: "wp → easy-cms"
 excerpt: "An idempotent WordPress import over the REST API: posts, categories, images, rich text and 301s from old URLs, safe to run again and again."
 ---

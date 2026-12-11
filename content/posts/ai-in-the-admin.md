@@ -3,7 +3,7 @@ title: "AI in a CMS admin: four providers over plain fetch, a daily limit, and t
 slug: ai-in-the-admin
 language: en
 category: Engineering
-publishedAt: 2027-02-15
+publishedAt: 2026-11-23
 coverText: "cms.ai"
 excerpt: "How I added AI to an embedded CMS admin: four providers over plain fetch, no endpoint that takes a prompt, a daily limit per person, and translation that keeps the bold."
 ---

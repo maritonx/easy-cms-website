@@ -3,7 +3,7 @@ title: "ใส่ AI ในหน้าแอดมินของ CMS: ผู�
 slug: ai-in-the-admin-th
 language: th
 category: Engineering
-publishedAt: 2027-02-15
+publishedAt: 2026-11-23
 coverText: "cms.ai"
 excerpt: "เล่าการเพิ่ม AI ในหน้าแอดมินของ CMS: ผู้ให้บริการสี่เจ้าด้วย fetch ธรรมดา, ไม่มี endpoint ที่รับ prompt, โควตาต่อคนต่อวัน และการแปลที่ตัวหนายังอยู่ที่เดิม"
 ---

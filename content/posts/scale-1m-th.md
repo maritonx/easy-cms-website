@@ -3,7 +3,7 @@ title: "CMS ของผมที่ล้านเอกสาร: วัดอ
 slug: scale-1m-th
 language: th
 category: Engineering
-publishedAt: 2027-02-01
+publishedAt: 2026-12-04
 coverText: "1,000,000"
 excerpt: "load test ทุกคืนด้วยบทความ 1,000,000 รายการและ editor 200 คนบอกว่า CMS ที่ฝังในแอป Node.js บน Postgres เสียเวลาไปที่ไหน แก้ด้วย cursor, trigram index, HTTP caching และ outbox โดยไม่เพิ่ม Redis"
 ---

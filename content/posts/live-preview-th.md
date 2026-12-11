@@ -3,7 +3,7 @@ title: "ทำ live preview แบบไม่ต้องบันทึกใ�
 slug: live-preview-th
 language: th
 category: Guide
-publishedAt: 2026-12-07
+publishedAt: 2026-11-09
 coverText: "postMessage"
 excerpt: "ให้ editor เห็นหน้าเว็บจริงข้างฟอร์ม อัปเดตตามที่พิมพ์ก่อนบันทึก วิธีตั้งค่าใน Nuxt และ Next.js และกลไก postMessage ที่อยู่ข้างหลัง"
 ---

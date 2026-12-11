@@ -3,7 +3,7 @@ title: "Easy CMS is not just a CMS: the climb to a backend people and AI agents 
 slug: more-than-a-cms
 language: en
 category: Engineering
-publishedAt: 2026-11-14
+publishedAt: 2026-12-01
 coverText: "6 levels"
 excerpt: "Easy CMS started as a headless CMS inside a Nuxt app. It is becoming a whole TypeScript backend, in six levels with a public roadmap, where a level only counts as done when CI tests it."
 ---

@@ -3,7 +3,7 @@ title: "ใช้ Postgres (และ SQLite) เป็นคิวงาน: �
 slug: postgres-job-queue-th
 language: th
 category: Engineering
-publishedAt: 2026-11-16
+publishedAt: 2026-11-30
 coverText: "UPDATE … WHERE"
 excerpt: "Easy CMS รันงานตั้งเวลา retry และ backup ครั้งเดียวแม้มีหลาย instance ด้วย UPDATE แบบมีเงื่อนไขคำสั่งเดียว ไม่ต้องมี Redis"
 ---

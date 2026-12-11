@@ -3,7 +3,7 @@ title: "ต่อ CMS เข้า Hono, Astro หรือ SvelteKit ด้ว�
 slug: one-request-handler-th
 language: th
 category: Guide
-publishedAt: 2027-01-25
+publishedAt: 2026-11-16
 coverText: "(Request) => Response"
 excerpt: "CMS ที่เป็น (Request) => Promise<Response> ต่อเข้า framework ไหนก็ได้ที่ให้ Request มา พร้อมโค้ด Hono, Astro, SvelteKit และเรื่อง singleton ตอน HMR"
 ---

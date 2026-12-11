@@ -3,7 +3,7 @@ title: "Postgres (and SQLite) as a job queue: why our embedded CMS skips Redis"
 slug: postgres-job-queue
 language: en
 category: Engineering
-publishedAt: 2026-11-16
+publishedAt: 2026-11-30
 coverText: "UPDATE … WHERE"
 excerpt: "How Easy CMS runs scheduled publishing, retries and backups once across several instances, with one conditional UPDATE and no Redis."
 ---

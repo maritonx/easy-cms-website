@@ -3,7 +3,7 @@ title: "ทดสอบ Getting Started แบบคนนอก: Verdaccio ก�
 slug: testing-getting-started-th
 language: th
 category: Engineering
-publishedAt: 2026-11-30
+publishedAt: 2026-12-07
 coverText: "npm · pnpm · bun"
 excerpt: "CI ที่ใช้ workspace link บอกไม่ได้ว่าคนอื่นจะได้อะไรจาก npm แต่ registry ในเครื่อง, package manager สี่ตัว และ container ใหม่เอี่ยมบอกได้"
 ---

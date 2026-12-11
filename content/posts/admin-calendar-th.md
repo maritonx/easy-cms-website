@@ -3,7 +3,7 @@ title: "ปฏิทินในหน้าแอดมินของ CMS: เ
 slug: admin-calendar-th
 language: th
 category: Engineering
-publishedAt: 2027-02-08
+publishedAt: 2026-11-04
 coverText: "admin.calendar"
 excerpt: "เล่าการเพิ่มปฏิทินเนื้อหาให้ CMS ที่ฝังในแอป Node.js ตั้งแต่การเลือก FullCalendar 6, การแสดงทุกวันที่ตามเขตเวลาของเว็บโดยไม่ลง plugin, การลากที่ไม่ข้ามขั้นตอนฉบับร่าง, Undo และทางเลือกแทนการลากสำหรับคนใช้คีย์บอร์ด"
 ---

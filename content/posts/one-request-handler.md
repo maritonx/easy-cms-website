@@ -3,7 +3,7 @@ title: "Mount a CMS in Hono, Astro or SvelteKit with one Web Request handler"
 slug: one-request-handler
 language: en
 category: Guide
-publishedAt: 2027-01-25
+publishedAt: 2026-11-16
 coverText: "(Request) => Response"
 excerpt: "A CMS that speaks (Request) => Promise<Response> fits any framework that hands you a Request. Hono, Astro and SvelteKit code, plus the HMR singleton."
 ---

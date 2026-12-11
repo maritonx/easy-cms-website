@@ -3,7 +3,7 @@ title: "A calendar in a CMS admin: time zones without a plugin, drafts, and a ke
 slug: admin-calendar
 language: en
 category: Engineering
-publishedAt: 2027-02-08
+publishedAt: 2026-11-04
 coverText: "admin.calendar"
 excerpt: "How I added a content calendar to an embedded Node.js CMS: FullCalendar 6, every date in the site's time zone with no plugin, dragging that respects drafts, Undo, and a keyboard alternative to dragging."
 ---
