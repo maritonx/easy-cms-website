@@ -186,7 +186,7 @@ The fourth attempt came at 12:19:17, 13 seconds after it was due. Retries run wi
 
 The full schedule is: now, 1 s, 5 s, then 1 minute, 5 minutes, 30 minutes, 2 hours, 6 hours and 12 hours. Nine attempts over about 21 hours. Only timeouts (10 seconds), network errors, `429` and `5xx` are retried.
 
-A network error is recorded as Node's own message. I tried it on 1.64.2 with the receiver stopped: the row and the warning said only `fetch failed`. 1.64.2 adds the cause to the errors Easy CMS logs, but a delivery's error is the attempt's own message, so the reason underneath (connection refused, a DNS failure) isn't shown. When you see `fetch failed`, check that the receiver is up and that the CMS can reach it.
+A network error is recorded with its cause from 1.64.3. I stopped the receiver and published a post. On 1.64.2 the row and the warning said only `fetch failed`, with no reason. On 1.64.3 both say `fetch failed → ECONNREFUSED`: the part after the arrow is the cause Node reports, here a refused connection, so the receiver isn't running or the CMS can't reach that port.
 
 ## 5. Stopping the CMS between retries
 
