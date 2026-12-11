@@ -9,7 +9,9 @@ excerpt: "What happens to an Easy CMS webhook when the receiver is down, or the 
 ---
 A webhook is a promise: "when content changes, I'll tell you." The hard part isn't the POST. It's keeping the promise when the receiver is down, when the CMS restarts between two attempts, or when the process dies a millisecond after the save.
 
-I ran each of those on Easy CMS 1.61.3, with a small receiver on my laptop that I could make fail on purpose. Everything below comes from that run. One case loses a webhook with the default settings. I'll show it, and the one config line that fixes it.
+I ran each of those on Easy CMS 1.61.3, with a small receiver on my laptop that I could make fail on purpose. Everything below comes from that run. Before posting, I ran every case again on 1.64.2, the current version, and got the same results, down to the log lines and the database rows; only the ids and the times differ. The dashboard is the one screen that changed: it shows the version.
+
+One case loses a webhook with the default settings. I'll show it, and the one config line that fixes it.
 
 This is about delivery. How the background work is claimed across several instances is in [Postgres as a job queue](/blog/postgres-job-queue); I won't repeat it here.
 
@@ -183,6 +185,8 @@ The fourth attempt came at 12:19:17, 13 seconds after it was due. Retries run wi
 ```
 
 The full schedule is: now, 1 s, 5 s, then 1 minute, 5 minutes, 30 minutes, 2 hours, 6 hours and 12 hours. Nine attempts over about 21 hours. Only timeouts (10 seconds), network errors, `429` and `5xx` are retried.
+
+A network error is recorded as Node's own message. I tried it on 1.64.2 with the receiver stopped: the row and the warning said only `fetch failed`. 1.64.2 adds the cause to the errors Easy CMS logs, but a delivery's error is the attempt's own message, so the reason underneath (connection refused, a DNS failure) isn't shown. When you see `fetch failed`, check that the receiver is up and that the CMS can reach it.
 
 ## 5. Stopping the CMS between retries
 

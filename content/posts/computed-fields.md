@@ -11,7 +11,7 @@ A quote has rows: a price, a quantity, and a line total. Under the rows sits a d
 
 Before 1.58.0, Easy CMS gave you two recipes for this, and both were yours to get right. A `beforeChange` hook worked the total out on save, if you remembered both the create path and the update path. An `afterRead` hook worked it out on read, so you couldn't filter by it. And the editor only saw the new total after pressing Save.
 
-Since 1.58.0 the field says how it is worked out, and the CMS does the rest. This post is what I got when I ran it on 1.61.2: the config, five saved quotes, a formula change, a formula that throws, and the parts that are still on you.
+Since 1.58.0 the field says how it is worked out, and the CMS does the rest. This post is what I got when I ran it on 1.61.2: the config, five saved quotes, a formula change, a formula that throws, and the parts that are still on you. Before posting, I ran every step again on 1.64.2, the current version. Every output came out the same. One step next to them got easier: running `easy-cms migrate` on a database your scripts also use in development. That's in the section on migrations.
 
 ## The config
 
@@ -168,7 +168,7 @@ quote 2 saved: 8000 → 8560
 
 Now one quote follows the new formula and four follow the old one. A report that adds up totals would mix them. Quote 5 (9600 before VAT, 10272 after) is missing from "over ฿10,000" even though it now belongs there.
 
-There is no way for the CMS to notice this on its own. A formula is a function, and the database has no record of which function wrote each value. The ADR planned a boot warning when `deps` change. In 1.61.2 I found none, and a change like this one, where only the arithmetic changes, wouldn't trigger it anyway.
+There is no way for the CMS to notice this on its own. A formula is a function, and the database has no record of which function wrote each value. The ADR planned a boot warning when `deps` change. In 1.61.2 I found none, 1.64.2 has none either, and a change like this one, where only the arithmetic changes, wouldn't trigger it anyway.
 
 The fix is a command:
 
@@ -210,6 +210,18 @@ Review it, commit it, then run `easy-cms migrate` where you deploy.
 New stored computed field(s) itemCount of quotes: after `easy-cms migrate`, run `easy-cms recompute quotes` to fill them in existing documents.
 ```
 
+Then `easy-cms migrate`. On 1.64.2 that was all: `Applied 1 migration(s).`, and the new column was there.
+
+On 1.61.2 the same steps stopped at `migrate`. I checked on a fresh 1.61.2 install, with the database set up by migrations from the start:
+
+```
+$ npx easy-cms migrate
+This database was set up by development schema push, so migrations cannot be applied to it.
+    → run migrations against a fresh database, or reset the development database
+```
+
+My script that creates the quotes loads the config through the Local API, so it starts the CMS in development, without `NODE_ENV=production`. On 1.61.2 that start recorded a development schema push, even with nothing to push, and from then on `migrate` refused the database. Since 1.64.1, a development start leaves a database set up by migrations alone when the config matches them. When it doesn't, it warns before it pushes. So run `migrate:create` and `migrate` before you start anything in development with the new field.
+
 Until the recompute, the new column was empty in all five rows. That hint only appears when a migration adds a column. A changed formula adds none, so nothing reminds you. Put `recompute` in the same pull request as the formula change, and in the deploy notes.
 
 ## A formula that throws
@@ -247,7 +259,7 @@ What I didn't find a test for: a formula that throws in the middle of a `recompu
 ## Limits
 
 - **Within one document only.** `deps` name fields of the same document, its groups and its rows. "Total of all of a customer's orders" isn't a computed field; do it with `afterChange` and a job, or a workflow.
-- **A changed formula needs `recompute`, run by you.** No hash of the formula is stored, and 1.61.2 doesn't warn at boot.
+- **A changed formula needs `recompute`, run by you.** No hash of the formula is stored, and 1.64.2 still doesn't warn at boot.
 - **Drafts.** `recompute` writes the published rows. A pending draft gets the new values the next time it's saved.
 - **No hooks or webhooks on recompute.** Anything you keep in sync from hooks or webhooks has to be refreshed separately.
 - **Values you send are dropped silently.** Good for round trips, and confusing for an import script that sets `total`.
