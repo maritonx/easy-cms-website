@@ -7,7 +7,7 @@ import { DocEnhancer } from '@/components/docs/doc-enhancer'
 import { BLOG_COPY } from '@/lib/blog-copy'
 import type { Locale, Post } from '@/lib/cms'
 import type { RenderedPost } from '@/lib/post-render'
-import { ArrowUpIcon } from '../icons'
+import { ArrowUpIcon, ChevronDownIcon } from '../icons'
 import { PostMeta } from './post-meta'
 
 /** A post's HTML, for the live preview; wide tables scroll in a box of their own. */
@@ -121,6 +121,8 @@ export function PostView({
   useScrollCues(html)
   const toc = current && current.toc.length >= 4 ? current.toc : null
   const active = useActiveHeading(toc ? toc.map((item) => item.id) : [])
+  // Narrow screens fold the table of contents, so the text starts on the first screen.
+  const [tocOpen, setTocOpen] = useState(false)
   return (
     <article className={toc ? 'wrap article has-toc' : 'wrap article'}>
       <header className="article-head">
@@ -135,9 +137,14 @@ export function PostView({
         {post.excerpt && <p className="excerpt">{post.excerpt}</p>}
       </header>
       {toc && (
-        <nav className="post-toc" aria-label={t.onThisPage}>
+        <nav className={tocOpen ? 'post-toc open' : 'post-toc'} aria-label={t.onThisPage}>
           <p aria-hidden="true">{t.onThisPage}</p>
-          <ol>
+          <button type="button" className="toc-toggle" aria-expanded={tocOpen} aria-controls="post-toc-list" onClick={() => setTocOpen((open) => !open)}>
+            <span>{t.onThisPage}</span>{' '}
+            <span className="toc-count">{t.sections(toc.length)}</span>
+            <ChevronDownIcon />
+          </button>
+          <ol id="post-toc-list">
             {toc.map((item) => (
               <li key={item.id}>
                 <a href={`#${item.id}`} aria-current={item.id === active ? 'location' : undefined}>

@@ -356,10 +356,32 @@ main:focus { outline: none; }
 @media (hover: none) { .prose figure .copy-btn { opacity: 1; } }
 .post-toc { max-width: 680px; margin: 0 auto 40px; padding: 16px 20px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); font-size: 15px; }
 .post-toc p { margin: 0 0 10px; font: 500 12px var(--font-mono); text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); }
-.post-toc ol { margin: 0; padding-left: 20px; display: grid; gap: 6px; }
-.post-toc li::marker { color: var(--muted); }
+/* Headings carry their own numbers when they have any, so the list adds none. */
+.post-toc ol { margin: 0; padding: 0; list-style: none; display: grid; }
 .post-toc a { color: var(--fg); }
 .post-toc a:hover { color: var(--accent); }
+.toc-toggle { display: none; }
+/*
+ * Narrow screens: the table of contents is one folded row, "On this page · 9 sections", so the text
+ * starts on the first screen; open, each section is a row tall enough to tap.
+ */
+@media (max-width: 1099px) {
+  .post-toc { padding: 0 16px; }
+  .post-toc > p { display: none; }
+  .toc-toggle {
+    display: flex; align-items: center; gap: 10px; width: 100%; min-height: 48px; padding: 0; border: 0; background: none;
+    color: var(--fg); font: inherit; text-align: left; cursor: pointer;
+  }
+  .toc-toggle > span:first-child { font: 500 12px var(--font-mono); text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); }
+  .toc-count { color: var(--muted); font-size: 14px; }
+  .toc-toggle svg { width: 18px; height: 18px; margin-left: auto; color: var(--muted); transition: transform 0.2s; }
+  .post-toc.open .toc-toggle svg { transform: rotate(180deg); }
+  .toc-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+  .post-toc:not(.open) ol { display: none; }
+  .post-toc ol { padding-bottom: 8px; border-top: 1px solid var(--line); }
+  .post-toc li + li { border-top: 1px solid var(--line); }
+  .post-toc li a { display: block; padding: 10px 0; line-height: 1.45; }
+}
 /* Only beside the article: on phones the box sits near the top, and the Contact button has the corner. */
 .post-toc .to-top { display: none; }
 /*
@@ -371,8 +393,9 @@ main:focus { outline: none; }
   .article.has-toc { display: grid; grid-template-columns: minmax(0, 720px) 248px; column-gap: 64px; justify-content: center; align-items: start; }
   .article.has-toc > .article-head, .article.has-toc > .prose { grid-column: 1; max-width: none; margin-inline: 0; }
   .article.has-toc > .post-toc {
+    /* Its end stays clear of the Contact button in the corner (52px, 20px from the bottom). */
     grid-column: 2; grid-row: 1 / span 2; position: sticky; top: calc(var(--header-h) + 32px);
-    max-width: none; max-height: calc(100dvh - var(--header-h) - 64px); overflow-y: auto; overscroll-behavior: contain;
+    max-width: none; max-height: calc(100dvh - var(--header-h) - 120px); overflow-y: auto; overscroll-behavior: contain;
     margin: 0; padding: 4px 0 4px; border: 0; border-radius: 0; background: none; font-size: 14px;
   }
   .article.has-toc > .post-toc p { margin-bottom: 12px; }
