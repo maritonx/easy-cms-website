@@ -7,6 +7,7 @@ import { DocEnhancer } from '@/components/docs/doc-enhancer'
 import { BLOG_COPY } from '@/lib/blog-copy'
 import type { Locale, Post } from '@/lib/cms'
 import type { RenderedPost } from '@/lib/post-render'
+import { ArrowUpIcon } from '../icons'
 import { PostMeta } from './post-meta'
 
 /** A post's HTML, for the live preview; wide tables scroll in a box of their own. */
@@ -117,6 +118,11 @@ export function PostView({
               </li>
             ))}
           </ol>
+          {/* "#top" is the top of the page in every browser, without an element to point at. */}
+          <a className="to-top" href="#top">
+            <ArrowUpIcon />
+            {t.backToTop}
+          </a>
         </nav>
       )}
       <div className="prose" dangerouslySetInnerHTML={{ __html: html }} />
