@@ -263,4 +263,4 @@ What I didn't find a test for: a formula that throws in the middle of a `recompu
 - After changing a stored formula, run `npx easy-cms recompute <collection>`. It's safe to repeat and keeps `updatedAt`.
 - Don't let `compute` throw on odd data. It blocks saves of that document and stops the recompute.
 
-Computed fields are documented in the [computed fields guide](https://easycms.dev/guide/computed-fields). The decision record is ADR-0075 in the repository.
+Computed fields are documented in the [computed fields guide](/docs/computed-fields). The decision record is ADR-0075 in the repository.

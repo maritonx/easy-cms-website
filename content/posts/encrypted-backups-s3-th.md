@@ -71,7 +71,7 @@ docker run -d --name rustfs-backup -p 9000:9000 \
   rustfs/rustfs:1.0.0
 ```
 
-แล้วสร้าง bucket ชื่อ `my-site-backups` ด้วย `PUT` ที่เซ็นแล้ว สำหรับเว็บจริงให้ใช้ bucket แบบ **private** ที่ R2, B2, S3 หรือ Wasabi กับกุญแจที่อ่าน เขียน และลบได้แค่ใน bucket นั้น [ตารางในคู่มือ](https://easycms.dev/guide/backups#s3-compatible) บอก endpoint และ region ของแต่ละเจ้า
+แล้วสร้าง bucket ชื่อ `my-site-backups` ด้วย `PUT` ที่เซ็นแล้ว สำหรับเว็บจริงให้ใช้ bucket แบบ **private** ที่ R2, B2, S3 หรือ Wasabi กับกุญแจที่อ่าน เขียน และลบได้แค่ใน bucket นั้น [ตารางในคู่มือ](/th/docs/backups#s3-compatible) บอก endpoint และ region ของแต่ละเจ้า
 
 ## 5. เชื่อม bucket ในหน้า admin
 
@@ -117,7 +117,7 @@ $ # ใน bucket:
     8183 easy-cms-2026-12-08-1116.db.gz.enc
 ```
 
-ถ้า bucket ล่ม CMS จะลองใหม่หลัง 1, 5 และ 30 นาทีจากไฟล์บน server แล้วค่อยบอกว่าสำเนานั้นล้มเหลว [plugin notify](https://easycms.dev/guide/notifications) แจ้งคุณได้เมื่อเกิดเรื่องนี้
+ถ้า bucket ล่ม CMS จะลองใหม่หลัง 1, 5 และ 30 นาทีจากไฟล์บน server แล้วค่อยบอกว่าสำเนานั้นล้มเหลว [plugin notify](/th/docs/notifications) แจ้งคุณได้เมื่อเกิดเรื่องนี้
 
 ## 8. ในไฟล์มีอะไร
 

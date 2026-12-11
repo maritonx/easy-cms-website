@@ -374,7 +374,7 @@ On the page, still disable the pay button while a checkout is running. The clien
 
 ## 9. Customer accounts
 
-The plugin also sets up [site members](https://easycms.dev/guide/members) with the role `customer`: visitors can sign up on the site, and they never get into the admin.
+The plugin also sets up [site members](/docs/members) with the role `customer`: visitors can sign up on the site, and they never get into the admin.
 
 A new guest put the M shirt in a cart, then signed up:
 

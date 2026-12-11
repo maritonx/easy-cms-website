@@ -71,7 +71,7 @@ docker run -d --name rustfs-backup -p 9000:9000 \
   rustfs/rustfs:1.0.0
 ```
 
-and made a bucket called `my-site-backups` with a signed `PUT`. For a real site, use a **private** bucket at R2, B2, S3 or Wasabi, with a key that can only read, write and delete in that bucket. The [guide's table](https://easycms.dev/guide/backups#s3-compatible) lists the endpoint and region for each.
+and made a bucket called `my-site-backups` with a signed `PUT`. For a real site, use a **private** bucket at R2, B2, S3 or Wasabi, with a key that can only read, write and delete in that bucket. The [guide's table](/docs/backups#s3-compatible) lists the endpoint and region for each.
 
 ## 5. Connect the bucket in the admin
 
@@ -117,7 +117,7 @@ $ # in the bucket:
     8183 easy-cms-2026-12-08-1116.db.gz.enc
 ```
 
-If the bucket is down, the CMS tries again after 1, 5 and 30 minutes from the file on the server, then marks the copy as failed. The [notify plugin](https://easycms.dev/guide/notifications) can tell you when that happens.
+If the bucket is down, the CMS tries again after 1, 5 and 30 minutes from the file on the server, then marks the copy as failed. The [notify plugin](/docs/notifications) can tell you when that happens.
 
 ## 8. What's in the file
 

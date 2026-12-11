@@ -9,7 +9,7 @@ excerpt: "What happens when Easy CMS can't do what you need? I built a small rep
 ---
 Every CMS has a point where it can't do what you need. The question is what happens then. You can file an issue and wait, bend the content model until it hurts, or write the part yourself.
 
-Easy CMS bets on the last one. The guide has a page called [Escape hatches](https://easycms.dev/guide/escape-hatches): every place where your own TypeScript takes over, in the same project, with the same users, roles and data. I wanted to know how that feels in practice. So I built a small, realistic site, hit real limits, and used one hatch for each.
+Easy CMS bets on the last one. The guide has a page called [Escape hatches](/docs/escape-hatches): every place where your own TypeScript takes over, in the same project, with the same users, roles and data. I wanted to know how that feels in practice. So I built a small, realistic site, hit real limits, and used one hatch for each.
 
 The site is a phone and laptop repair shop. It has tickets, two technicians and an owner. I ran it all on Easy CMS 1.61.6 with SQLite on my laptop. The outputs below come from that run, including the parts that went wrong. After 1.62.0 and 1.63.0 came out, I upgraded the same shop to 1.63.0 and looked at its screens again: the hook, the access rule and the admin page behave the same. Then 1.64.1 changed three things this article shows: a clash on a unique field is now a `400` instead of a `500`, a failed query's error now says why, and starting the development server no longer blocks `migrate`. I rebuilt the shop on 1.64.1 and reran those parts. Where the answer changed, you'll see both.
 

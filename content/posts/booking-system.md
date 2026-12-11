@@ -9,7 +9,7 @@ excerpt: "The back office of a salon or clinic built step by step in one Easy CM
 ---
 A salon or a small clinic needs a few things from its back office. A list of services with their length and price. The staff, and what each of them does. Bookings that customers make from the website, which the front desk confirms. And one rule that matters more than all the rest: **one person can't be in two chairs at once.**
 
-Easy CMS has a guide, [Build a booking system](https://easycms.dev/guide/build-a-booking-system), that builds this back office from an empty config in seven steps. I followed it on Easy CMS 1.61.3 (the calendar screenshots are from 1.61.4, see section 5), then tried to book the same stylist twice. It let me. This post is the guide's path, the check I added, what happened when twenty requests arrived at the same moment, and what a real clinic would still want.
+Easy CMS has a guide, [Build a booking system](/docs/build-a-booking-system), that builds this back office from an empty config in seven steps. I followed it on Easy CMS 1.61.3 (the calendar screenshots are from 1.61.4, see section 5), then tried to book the same stylist twice. It let me. This post is the guide's path, the check I added, what happened when twenty requests arrived at the same moment, and what a real clinic would still want.
 
 Everything below I ran on 8 December 2026 on my laptop. The outputs are copied from that run.
 

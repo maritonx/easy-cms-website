@@ -383,10 +383,10 @@ Still, check for a `2xx`, not for one number. I'd keep email confirmation on: wi
 
 ## What this doesn't cover
 
-- **Members' own documents.** A wishlist or a saved recipe that only its owner sees is a `read` rule that returns `{ owner: { equals: user.id } }`; the [access control guide](https://easycms.dev/guide/access-control) has the pattern.
-- **Signing in with Google or another provider** (not run). Members are matched by email; a member who signs in with a provider while their sign-up is still unconfirmed gets it confirmed and the password from the sign-up is removed. See the [single sign-on guide](https://easycms.dev/guide/sso).
+- **Members' own documents.** A wishlist or a saved recipe that only its owner sees is a `read` rule that returns `{ owner: { equals: user.id } }`; the [access control guide](/docs/access-control) has the pattern.
+- **Signing in with Google or another provider** (not run). Members are matched by email; a member who signs in with a provider while their sign-up is still unconfirmed gets it confirmed and the password from the sign-up is removed. See the [single sign-on guide](/docs/sso).
 - **Turnstile** (not run). One setting, `signUp.turnstile`, and the token request then returns the site key.
-- **A real email provider.** Everything here went to the server log. The [email guide](https://easycms.dev/guide/email) covers SMTP and the providers.
+- **A real email provider.** Everything here went to the server log. The [email guide](/docs/email) covers SMTP and the providers.
 - **Many sites.** With the multi-tenant plugin, members don't belong to a tenant: one account works on every tenant's site.
 - **`admin.siteURL` and the admin's member pages** (not run). With it set, the admin's confirm and reset pages show a "Go to the website" button.
 

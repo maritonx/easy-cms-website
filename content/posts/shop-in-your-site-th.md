@@ -376,7 +376,7 @@ $ sqlite3 cms.db "select id, status, cart, \"order\", error from ecms_transactio
 
 ## 9. บัญชีลูกค้า
 
-plugin ตั้งค่า [สมาชิกของเว็บ](https://easycms.dev/guide/members) ด้วย role `customer` ให้ด้วย ผู้เข้าชมสมัครสมาชิกบนเว็บได้ และเข้าแอดมินไม่ได้เลย
+plugin ตั้งค่า [สมาชิกของเว็บ](/th/docs/members) ด้วย role `customer` ให้ด้วย ผู้เข้าชมสมัครสมาชิกบนเว็บได้ และเข้าแอดมินไม่ได้เลย
 
 แขกคนใหม่ใส่เสื้อไซซ์ M ลงตะกร้า แล้วสมัครสมาชิก:
 

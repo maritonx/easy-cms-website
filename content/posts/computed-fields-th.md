@@ -263,4 +263,4 @@ exit 1
 - แก้สูตร stored แล้วให้รัน `npx easy-cms recompute <collection>` รันซ้ำได้ปลอดภัย และคง `updatedAt` ไว้
 - อย่าให้ `compute` throw กับข้อมูลแปลกๆ มันจะทำให้บันทึกเอกสารนั้นไม่ได้ และหยุด recompute
 
-computed field มีอธิบายไว้ใน[คู่มือ computed fields](https://easycms.dev/guide/computed-fields) และเหตุผลของการตัดสินใจอยู่ใน ADR-0075 ใน repository
+computed field มีอธิบายไว้ใน[คู่มือ computed fields](/th/docs/computed-fields) และเหตุผลของการตัดสินใจอยู่ใน ADR-0075 ใน repository
