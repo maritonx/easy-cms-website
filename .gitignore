@@ -54,3 +54,6 @@ uploads/
 # Search index, written by pnpm build (pagefind)
 /public/pagefind/
 /public/pagefind-th/
+
+# Views read from Umami (pnpm umami:export), for easy-cms analytics:import
+/umami*.csv
