@@ -2,7 +2,7 @@
 import { useLivePreview } from '@easy-cms/next/live-preview'
 import { renderRichText } from '@easy-cms/richtext'
 import Link from 'next/link'
-import { useEffect, useState } from 'react'
+import { type MouseEvent, useEffect, useState } from 'react'
 import { DocEnhancer } from '@/components/docs/doc-enhancer'
 import { BLOG_COPY } from '@/lib/blog-copy'
 import type { Locale, Post } from '@/lib/cms'
@@ -44,8 +44,10 @@ function useScrollCues(html: string) {
 }
 
 /**
- * The section the reader is in, for the table of contents beside the article on wide screens:
- * the highest of its headings in the band under the site header, kept until another enters it.
+ * The section the reader is in, for the table of contents beside the article on wide screens: the
+ * last heading that has passed a line just under the site header, measured on every scroll frame,
+ * so a long jump (a fast wheel, a link, the keyboard) never leaves no section marked. Above the
+ * first heading, none is.
  */
 function useActiveHeading(ids: string[]) {
   const [active, setActive] = useState<string | undefined>(undefined)
@@ -56,17 +58,43 @@ function useActiveHeading(ids: string[]) {
       .map((id) => document.getElementById(id))
       .filter((h): h is HTMLElement => h !== null)
     if (headings.length === 0) return
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries.filter((e) => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)
-        if (visible[0]) setActive(visible[0].target.id)
-      },
-      { rootMargin: '-88px 0px -70% 0px' },
-    )
-    headings.forEach((h) => observer.observe(h))
-    return () => observer.disconnect()
+    // The header's height and the scroll padding (88px), and a little more.
+    const line = 120
+    let frame = 0
+    const update = () => {
+      frame = 0
+      let current: HTMLElement | undefined
+      for (const heading of headings) {
+        if (heading.getBoundingClientRect().top > line) break
+        current = heading
+      }
+      setActive(current?.id)
+    }
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update)
+    }
+    update()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('resize', onScroll)
+    return () => {
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('resize', onScroll)
+      cancelAnimationFrame(frame)
+    }
   }, [key])
   return active
+}
+
+/**
+ * Back to the title: scrolls the window to the top itself (smoothly, unless the reader asked for
+ * less motion) and moves focus to the title, so the keyboard carries on from there. The address
+ * keeps no "#top"; without JavaScript the link still goes to the top.
+ */
+function backToTop(event: MouseEvent<HTMLAnchorElement>) {
+  event.preventDefault()
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' })
+  document.querySelector<HTMLElement>('.article-head h1')?.focus({ preventScroll: true })
 }
 
 /**
@@ -103,7 +131,7 @@ export function PostView({
         )}
         <Link className="back-link" href={locale === 'th' ? '/th/blog' : '/blog'}>{t.back}</Link>
         <PostMeta post={post} locale={locale} author />
-        <h1>{post.title}</h1>
+        <h1 tabIndex={-1}>{post.title}</h1>
         {post.excerpt && <p className="excerpt">{post.excerpt}</p>}
       </header>
       {toc && (
@@ -118,8 +146,7 @@ export function PostView({
               </li>
             ))}
           </ol>
-          {/* "#top" is the top of the page in every browser, without an element to point at. */}
-          <a className="to-top" href="#top">
+          <a className="to-top" href="#top" onClick={backToTop}>
             <ArrowUpIcon />
             {t.backToTop}
           </a>

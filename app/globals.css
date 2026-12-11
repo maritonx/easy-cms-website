@@ -339,6 +339,8 @@ main:focus { outline: none; }
 .preview-note { padding: 10px 14px; border: 1px solid color-mix(in srgb, var(--warn) 40%, var(--line)); border-radius: 10px; background: color-mix(in srgb, var(--warn) 7%, var(--surface)); color: var(--fg); font-size: 14px; }
 .article-head h1 { font-size: clamp(36px, 5vw, 56px); font-weight: 750; letter-spacing: -0.03em; }
 .article-head .excerpt { font-size: 19px; color: var(--muted); }
+/* Back to top moves focus to the title; it's not a control, so it shows no ring. */
+.article-head h1:focus { outline: none; }
 .back-link { font: 400 13px var(--font-mono); color: var(--muted); justify-self: start; }
 .back-link:hover { color: var(--accent); }
 .article .prose { max-width: 680px; margin-inline: auto; }
