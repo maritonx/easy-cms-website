@@ -3,7 +3,7 @@ title: "สร้าง CMS แบบ Payload ที่อยู่ในแอ�
 slug: payload-style-cms-nuxt-th
 language: th
 category: Engineering
-publishedAt: 2026-10-26
+publishedAt: 2026-11-06
 coverText: "inside your app"
 excerpt: "Easy CMS คือ headless CMS แบบ code-first ที่ฝังอยู่ในแอป Nuxt และ Next.js กำหนดเนื้อหาด้วย TypeScript มี admin ที่ /admin ไม่ต้องมี server แยก"
 ---

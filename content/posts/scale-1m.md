@@ -3,7 +3,7 @@ title: "Our CMS at a million documents: what we measured, what we fixed, what is
 slug: scale-1m
 language: en
 category: Engineering
-publishedAt: 2027-02-01
+publishedAt: 2026-12-04
 coverText: "1,000,000"
 excerpt: "A nightly load test with 1,000,000 posts and 200 editors showed where an embedded Node.js CMS on Postgres spends its time. Cursors, trigram indexes, HTTP caching and an outbox, without adding Redis."
 ---

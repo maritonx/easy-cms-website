@@ -3,7 +3,7 @@ title: "Roles down to single fields, row-level access, and API keys that never o
 slug: field-level-access
 language: en
 category: Guide
-publishedAt: 2027-03-22
+publishedAt: 2026-12-02
 coverText: "access.read"
 excerpt: "How Easy CMS decides who may do what. Access rules in TypeScript that return a where, roles ticked in the admin, owners and a Mine filter, and API keys that are always narrower than their user, checked in one place for every way in."
 ---

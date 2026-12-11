@@ -3,7 +3,7 @@ title: "Make a Nuxt or Next.js site readable by AI: llms.txt, robots.txt, Markdo
 slug: ai-readable-site
 language: en
 category: Guide
-publishedAt: 2026-11-23
+publishedAt: 2026-11-11
 coverText: "llms.txt"
 excerpt: "Crawler rules by group, llms.txt as a table of contents, a Markdown URL per page and IndexNow on publish, with the reasons behind each choice."
 ---

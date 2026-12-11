@@ -3,7 +3,7 @@ title: "Live preview without saving in Nuxt and Next.js, and how it works"
 slug: live-preview
 language: en
 category: Guide
-publishedAt: 2026-12-07
+publishedAt: 2026-11-09
 coverText: "postMessage"
 excerpt: "Show editors the real page next to the form, updated as they type, before saving. Setup in Nuxt and Next.js, then the postMessage mechanics."
 ---

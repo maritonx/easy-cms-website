@@ -3,7 +3,7 @@ title: "Testing your Getting Started like a stranger: Verdaccio and a clean Ubun
 slug: testing-getting-started
 language: en
 category: Engineering
-publishedAt: 2026-11-30
+publishedAt: 2026-12-07
 coverText: "npm · pnpm · bun"
 excerpt: "CI with workspace links can't tell you what a stranger gets from npm. A local registry, four package managers and a fresh container can."
 ---

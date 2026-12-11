@@ -3,7 +3,7 @@ title: "alt text, SEO และแปลภาษาด้วย AI ในเว
 slug: ai-setup-from-the-admin-th
 language: th
 category: Guide
-publishedAt: 2027-02-18
+publishedAt: 2026-11-25
 coverText: "Settings → AI"
 excerpt: "เชื่อม Claude จากหน้าการเชื่อมต่อในแอดมิน แล้วเขียน alt text, แปลบทความไทยเป็นอังกฤษ และเติมช่อง SEO แก้โค้ดบรรทัดเดียว ครั้งเดียว"
 ---

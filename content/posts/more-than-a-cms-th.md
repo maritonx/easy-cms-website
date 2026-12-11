@@ -3,7 +3,7 @@ title: "Easy CMS ไม่ใช่แค่ CMS: เส้นทางสู่
 slug: more-than-a-cms-th
 language: th
 category: Engineering
-publishedAt: 2026-11-14
+publishedAt: 2026-12-01
 coverText: "6 levels"
 excerpt: "Easy CMS เริ่มจาก headless CMS ที่อยู่ในแอป Nuxt วันนี้กำลังเป็น backend TypeScript ทั้งก้อน แบ่งเป็นหกระดับบน roadmap สาธารณะ และระดับหนึ่งจะนับว่าครบก็ต่อเมื่อ CI ทดสอบแล้วเท่านั้น"
 ---

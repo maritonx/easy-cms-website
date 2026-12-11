@@ -3,7 +3,7 @@ title: "สิทธิ์ลงถึงระดับ field, สิทธิ�
 slug: field-level-access-th
 language: th
 category: Guide
-publishedAt: 2027-03-22
+publishedAt: 2026-12-02
 coverText: "access.read"
 excerpt: "Easy CMS ตัดสินว่าใครทำอะไรได้อย่างไร ตั้งแต่กฎ access ใน TypeScript ที่คืน where ได้ บทบาทที่ติ๊กในหน้าแอดมิน เจ้าของเอกสารกับตัวกรอง \"ของฉัน\" ไปจนถึง API key ที่แคบกว่าเจ้าของเสมอ และทุกช่องทางตรวจที่จุดเดียวกัน"
 ---

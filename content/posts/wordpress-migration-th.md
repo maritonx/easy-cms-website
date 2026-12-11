@@ -3,7 +3,7 @@ title: "ย้ายเว็บ WordPress ด้วยสคริปต์ท�
 slug: wordpress-migration-th
 language: th
 category: Guide
-publishedAt: 2026-12-21
+publishedAt: 2026-11-10
 coverText: "wp → easy-cms"
 excerpt: "สคริปต์ import จาก WordPress REST API ที่รันซ้ำได้ ย้ายบทความ หมวดหมู่ รูป และทำ 301 จาก URL เดิม รวมถึง slug ภาษาไทย"
 ---

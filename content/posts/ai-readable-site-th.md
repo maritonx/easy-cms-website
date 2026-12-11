@@ -3,7 +3,7 @@ title: "ทำเว็บ Nuxt หรือ Next.js ให้ AI อ่าน�
 slug: ai-readable-site-th
 language: th
 category: Guide
-publishedAt: 2026-11-23
+publishedAt: 2026-11-11
 coverText: "llms.txt"
 excerpt: "แยกกฎ crawler ของ AI เป็นกลุ่ม, llms.txt ที่เป็นสารบัญ, URL แบบ Markdown ของทุกหน้า และ IndexNow ตอน publish พร้อมเหตุผลของแต่ละข้อ"
 ---
