@@ -90,6 +90,27 @@ The server's `.env`:
 | `TURNSTILE_SITE_KEY`, `TURNSTILE_SECRET_KEY` | Cloudflare Turnstile on the contact form |
 | `EASY_CMS_BACKUP_KEY` | optional: encrypts backups |
 
+### Cloudflare
+
+DNS is on Cloudflare. The site works with the records `easycms.dev` and `www` either "DNS only"
+or "Proxied"; Proxied gives the Audience page readers' countries (`CF-IPCountry`). The
+Caddyfile trusts Cloudflare's addresses for the visitor's IP (`CF-Connecting-IP`), sends the app
+only that address in `X-Forwarded-For` (Easy CMS takes the last one), and drops `CF-IPCountry`
+from anyone else. Keep its lists in step with https://www.cloudflare.com/ips.
+
+Proxied needs, in Cloudflare:
+
+- SSL/TLS: **Full (strict)**; Caddy's certificates are valid ones.
+- **Always Use HTTPS off**: Caddy redirects to HTTPS itself, but not Let's Encrypt's HTTP-01
+  checks on port 80, which renew the certificates.
+- Network → **IP Geolocation** on.
+- `studio` and `sandbox` stay DNS only; `DEPLOY_HOST` is the server's IP, as SSH doesn't go
+  through the proxy.
+
+Behind it, requests are at most 100 MB and answered within 125 seconds, and `robots.txt`
+(`s-maxage` of a year) stays in Cloudflare's cache until purged. To go back, set the records to
+DNS only.
+
 ### Studio
 
 Studio (`studio.easycms.dev`, its sandbox at `sandbox.easycms.dev`) is built in the Easy CMS
