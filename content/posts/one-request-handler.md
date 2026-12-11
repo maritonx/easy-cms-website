@@ -252,7 +252,7 @@ Two trade-offs come with this. A change to a hook's code alone needs a restart, 
 - **Keep the admin package external.** The admin's files are read from `@easy-cms/admin` on disk. In test builds, both `@astrojs/node` and `@sveltejs/adapter-node` left `@easy-cms/*` as imports and the admin loaded. If your build bundles it, mark it external or pass `appDir` to `adminHandlerFor`.
 - **Migrations.** In development the schema follows the config. With `NODE_ENV=production` nothing changes by itself: create migrations with `npx easy-cms migrate:create`, run `npx easy-cms migrate` where you deploy, and the server refuses to start while migrations are pending.
 
-If you're on Nuxt or Next.js, use the packages: they are the tested path. If your frontend is a static site or a separate app, the standalone server may fit better than mounting anything. [TODO: your story — whether you've used this in a real Astro or SvelteKit project, 1 line]
+If you're on Nuxt or Next.js, use the packages: they are the tested path. If your frontend is a static site or a separate app, the standalone server may fit better than mounting anything.
 
 If you try this in a framework that isn't here, I'd like to hear how it went, including where it broke.
 

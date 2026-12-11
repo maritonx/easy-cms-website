@@ -13,8 +13,6 @@ excerpt: "CI ที่ใช้ workspace link บอกไม่ได้ว่
 
 ใน monorepo ตัว CI จะ install ทั้ง workspace แพ็กเกจชี้หากันผ่าน `workspace:^` link, pnpm store อุ่นอยู่แล้ว, `.npmrc` กับ `package.json` ของ repo เองก็มีผลอยู่ ทั้งหมดนี้คือของที่คนนอกไม่มีเลย CI ที่เขียวบอกเราได้ว่าโค้ดทำงาน แต่ไม่ได้บอกว่า `npm create your-thing@latest` จะเกิดอะไรขึ้นบนเครื่องคนอื่น กับ package manager ของเขา โดยดึงจาก registry จริง
 
-[TODO: เรื่องของคุณ — ครั้งแรกที่การติดตั้งใหม่พังให้ใครสักคน (หรือตัวคุณเอง) ทั้งที่ CI ยังเขียวอยู่]
-
 บทความนี้เล่าว่า [Easy CMS](https://github.com/maritonx/easy-cms) ซึ่งเป็น CMS ที่ติดตั้งลงในแอป Nuxt หรือ Next.js ([บทความแรกของซีรีส์](/th/blog/payload-style-cms-nuxt-th) แนะนำตัวมันไว้แล้ว) ทดสอบเส้นทางนี้ยังไง หน้า Getting Started ของมันมีคำสั่งเดียวคือ `npm create easy-cms@latest`
 
 ถ้าคุณดูแลแพ็กเกจ npm หรือ template ของตัวเองที่มีคำสั่ง `npm create` หรือ `npx` ให้คนรันเป็นอย่างแรก เนื้อหาส่วนใหญ่ข้างล่างใช้ได้กับโปรเจกต์คุณด้วย ไม่ต้องใช้ Easy CMS เลยก็ได้
@@ -174,8 +172,6 @@ container ใหม่เอี่ยมทำให้เห็นของท�
 10. **ส่ง error ไปไว้ตรงที่คนจะเห็น** annotation ใน PR ดีกว่า log ที่ต้อง login ถึงจะเปิดได้
 
 Script พวกนี้สั้นและเป็น MIT: [`smoke/`](https://github.com/maritonx/easy-cms/tree/main/smoke) และ [`canary/run.sh`](https://github.com/maritonx/easy-cms/blob/main/canary/run.sh) ส่วนไหนมีประโยชน์ก็หยิบไปใช้ได้เลย
-
-[TODO: เรื่องของคุณ — หนึ่งบรรทัดว่าจะเพิ่มอะไรใน canary ต่อ หรือปัญหาที่คนอ่านเจอแต่ระบบนี้ยังจับไม่ได้]
 
 ---
 

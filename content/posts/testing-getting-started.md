@@ -13,8 +13,6 @@ And those two minutes are the part your CI is worst at testing.
 
 In a monorepo, CI installs the workspace. Packages point at each other through `workspace:^` links, the pnpm store is warm, and the repo's own `.npmrc` and `package.json` are in scope. Everything a stranger never has. A green CI run tells you the code works. It doesn't tell you what `npm create your-thing@latest` does on someone else's laptop, with their package manager, from the registry.
 
-[TODO: your story — the first time a fresh install broke for someone, or for you, while CI was green]
-
 This post is how [Easy CMS](https://github.com/maritonx/easy-cms), a CMS that installs into a Nuxt or Next.js app ([the first post in this series](/blog/payload-style-cms-nuxt) introduces it), tests that path. Its Getting Started is one command: `npm create easy-cms@latest`.
 
 ## Two tests, two different questions
@@ -172,8 +170,6 @@ None of this is specific to Easy CMS. If your project has an `npm create` or `np
 10. **Put failures where people look.** A PR annotation beats a log behind a login.
 
 The scripts are small and MIT-licensed: [`smoke/`](https://github.com/maritonx/easy-cms/tree/main/smoke) and [`canary/run.sh`](https://github.com/maritonx/easy-cms/blob/main/canary/run.sh). Copy what's useful.
-
-[TODO: your story — one line on what you'd add to the canary next, or a gotcha readers hit that this misses]
 
 ---
 

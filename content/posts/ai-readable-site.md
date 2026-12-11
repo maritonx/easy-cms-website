@@ -202,8 +202,6 @@ One trade-off I accepted: the 5-second queue lives in memory. On serverless, if 
 
 llms.txt is a proposal, not a standard every assistant reads. I can't tell you which ones use it today, or whether any of this changes where you rank. What I can say: each file costs one route, and none exposes anything a visitor couldn't already read.
 
-[TODO: your story — one line on what you saw (e.g. which crawlers fetched /llms.txt or .md pages) after turning this on for a real site, or delete this line]
-
 If you want the reference, the [AI search guide](/docs/ai-search) has the Nuxt and Next.js versions of every route, and `examples/next-blog` and `examples/nuxt-blog` in the repository run them all.
 
 ---

@@ -215,8 +215,6 @@ The other half is up to you. If your site sends `X-Frame-Options: DENY` or `fram
 - **Treat preview URLs as share links.** Anyone holding one can read that draft until it expires.
 - **It's a preview, not a page editor.** Editors type in the form and watch the page. They can't click a heading on the page to edit it.
 
-[TODO: your story — one line on what an editor said or did the first time they used live preview, if it happened]
-
 The pattern behind it (load the frame once, debounce, a ready handshake, an explicit `targetOrigin`, and a preview built through the normal read path) works without Easy CMS. If you build your own, the handshake and the stale-response check are the two parts I'd keep.
 
 The full examples are in [`examples/nuxt-blog`](https://github.com/maritonx/easy-cms/tree/main/examples/nuxt-blog) and [`examples/next-blog`](https://github.com/maritonx/easy-cms/tree/main/examples/next-blog), and the guide is at [Live preview](/docs/live-preview).
