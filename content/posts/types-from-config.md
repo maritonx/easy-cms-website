@@ -9,8 +9,6 @@ excerpt: "How const generics, mapped types and conditional types turn a CMS conf
 ---
 Most typed CMS setups have two sources of truth. There is the schema, which the CMS reads, and there is a generated `types.ts`, which your editor reads. A command keeps them in sync, as long as someone remembers to run it. When nobody does, the types describe last week's content model and the compiler happily approves code that breaks at runtime.
 
-[TODO: your story — one line about a stale generated types file you ran into, or delete this line]
-
 In Easy CMS, the CMS I build for Nuxt and Next.js (introduced in [the first post in this series](/blog/payload-style-cms-nuxt)), the schema is already TypeScript: an `easy-cms.config.ts` file. So the types can come straight from the config, with no generated file in between. This post walks through how that works at the type level, in simplified but faithful code, and what it costs. The techniques carry over to any library that takes a config object: form builders, routers, API clients.
 
 ## What you get

@@ -252,7 +252,7 @@ export function sharedEasyCMS(config, options) {
 - **อย่า bundle package admin** ไฟล์ของ admin ถูกอ่านจาก `@easy-cms/admin` บน disk ตอนผม build ทดสอบ ทั้ง `@astrojs/node` และ `@sveltejs/adapter-node` ปล่อย `@easy-cms/*` ไว้เป็น import และ admin โหลดขึ้นมาได้ ถ้า build ของคุณ bundle มันเข้าไป ให้ mark เป็น external หรือส่ง `appDir` ให้ `adminHandlerFor`
 - **Migration** ตอน development schema จะเปลี่ยนตาม config เอง แต่เมื่อ `NODE_ENV=production` จะไม่มีอะไรเปลี่ยนเองเลย ให้สร้าง migration ด้วย `npx easy-cms migrate:create` แล้วรัน `npx easy-cms migrate` ในที่ที่ deploy และ server จะไม่ยอม start ถ้ายังมี migration ค้างอยู่
 
-ถ้าใช้ Nuxt หรือ Next.js อยู่ ให้ใช้ package ไปเลย เพราะเป็นทางที่ผ่านการทดสอบแล้ว ถ้า frontend เป็น static site หรือเป็นแอปแยกต่างหาก standalone server อาจเหมาะกว่าการ mount อะไรเข้าไป [TODO: เรื่องของคุณ — เคยใช้วิธีนี้ในโปรเจกต์ Astro หรือ SvelteKit จริงหรือยัง, 1 บรรทัด]
+ถ้าใช้ Nuxt หรือ Next.js อยู่ ให้ใช้ package ไปเลย เพราะเป็นทางที่ผ่านการทดสอบแล้ว ถ้า frontend เป็น static site หรือเป็นแอปแยกต่างหาก standalone server อาจเหมาะกว่าการ mount อะไรเข้าไป
 
 ถ้าใครลองวิธีนี้กับ framework ที่ไม่มีในบทความ อยากรู้ว่าเป็นยังไงบ้าง รวมถึงพังตรงไหนด้วย
 

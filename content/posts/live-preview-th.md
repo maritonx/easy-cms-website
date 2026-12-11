@@ -217,8 +217,6 @@ admin ส่ง Content Security Policy มาด้วย และหน้า
 - **มอง URL preview เป็นลิงก์แชร์** ใครถือลิงก์ไว้ก็อ่าน draft นั้นได้จนกว่าจะหมดอายุ
 - **นี่คือ preview ไม่ใช่ page editor** editor พิมพ์ในฟอร์มแล้วดูหน้าเว็บ จะคลิกหัวข้อบนหน้าเว็บเพื่อแก้ตรงนั้นไม่ได้
 
-[TODO: เรื่องของคุณ — หนึ่งบรรทัดว่า editor พูดหรือทำอะไรตอนใช้ live preview ครั้งแรก ถ้ามีเหตุการณ์นั้นจริง]
-
 pattern เบื้องหลังทั้งหมด (โหลด frame ครั้งเดียว, debounce, ready handshake, ระบุ `targetOrigin` ชัดเจน และสร้าง preview ผ่านเส้นทางการอ่านปกติ) ใช้ได้โดยไม่ต้องมี Easy CMS ถ้าคุณทำเอง สองส่วนที่ผมจะเก็บไว้แน่ๆ คือ handshake กับการเช็ก response ที่ตกยุค
 
 example ฉบับเต็มอยู่ที่ [`examples/nuxt-blog`](https://github.com/maritonx/easy-cms/tree/main/examples/nuxt-blog) และ [`examples/next-blog`](https://github.com/maritonx/easy-cms/tree/main/examples/next-blog) ส่วนคู่มืออยู่ที่ [ตัวอย่างสด (live preview)](/th/docs/live-preview)

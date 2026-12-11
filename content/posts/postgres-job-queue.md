@@ -161,8 +161,6 @@ The tests check exactly this. Two instances on one database call the runner at t
 
 A queue in your own tables is easy to forget, and on serverless the usual failure isn't a race. It's a cron nobody set up. Settings → Jobs (1.4.0) shows each job's schedule, last run, duration, result and next run, plus the queue of scheduled publishes. Admins can pause and resume a job, and change the schedule of jobs marked `adminSchedule`. Since 1.4.1, the page warns when nothing has run jobs for 10 minutes. That warning will probably catch more real problems than the claim code.
 
-[TODO: your story — one line on whether you've seen the missing-cron case on a real Vercel deploy, or remove]
-
 ## When you want a real queue
 
 This design is right for a CMS-sized workload. It's the wrong tool if you need:

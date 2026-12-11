@@ -305,8 +305,6 @@ Serverless works too, but it needs more pieces:
 
 On Vercel's Hobby plan, cron jobs run at most once a day, so a post scheduled for 9:00 can go out hours late unless something else calls the endpoint. Edge runtimes aren't supported at all.
 
-[TODO: your story — which host you'd pick for a small Nuxt blog and why, 1 line]
-
 ## What I'd tell you before you start
 
 - **Editors can't change the content model.** Fields are code, so adding one means a developer, a migration and a deploy. That's the point of a code-first CMS, but it's a real cost for a team that wants to add fields itself.
