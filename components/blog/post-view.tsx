@@ -2,7 +2,7 @@
 import { useLivePreview } from '@easy-cms/next/live-preview'
 import { renderRichText } from '@easy-cms/richtext'
 import Link from 'next/link'
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import { DocEnhancer } from '@/components/docs/doc-enhancer'
 import { BLOG_COPY } from '@/lib/blog-copy'
 import type { Locale, Post } from '@/lib/cms'
@@ -43,6 +43,32 @@ function useScrollCues(html: string) {
 }
 
 /**
+ * The section the reader is in, for the table of contents beside the article on wide screens:
+ * the highest of its headings in the band under the site header, kept until another enters it.
+ */
+function useActiveHeading(ids: string[]) {
+  const [active, setActive] = useState<string | undefined>(undefined)
+  const key = ids.join(' ')
+  useEffect(() => {
+    const headings = key
+      .split(' ')
+      .map((id) => document.getElementById(id))
+      .filter((h): h is HTMLElement => h !== null)
+    if (headings.length === 0) return
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries.filter((e) => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)
+        if (visible[0]) setActive(visible[0].target.id)
+      },
+      { rootMargin: '-88px 0px -70% 0px' },
+    )
+    headings.forEach((h) => observer.observe(h))
+    return () => observer.disconnect()
+  }, [key])
+  return active
+}
+
+/**
  * The article. Readers get `rendered`: highlighted code, heading anchors and, from four sections,
  * a table of contents. In the admin's live preview it follows the form as you type, unsaved, in
  * plain HTML once the first change arrives; `preview` (opened with a preview token) says readers
@@ -64,8 +90,10 @@ export function PostView({
   const current = rendered && post === initial ? rendered : null
   const html = current ? current.html : postHtml(post.body)
   useScrollCues(html)
+  const toc = current && current.toc.length >= 4 ? current.toc : null
+  const active = useActiveHeading(toc ? toc.map((item) => item.id) : [])
   return (
-    <article className="wrap article">
+    <article className={toc ? 'wrap article has-toc' : 'wrap article'}>
       <header className="article-head">
         {preview && (
           <p className="preview-note" role="status">
@@ -77,13 +105,15 @@ export function PostView({
         <h1>{post.title}</h1>
         {post.excerpt && <p className="excerpt">{post.excerpt}</p>}
       </header>
-      {current && current.toc.length >= 4 && (
+      {toc && (
         <nav className="post-toc" aria-label={t.onThisPage}>
           <p aria-hidden="true">{t.onThisPage}</p>
           <ol>
-            {current.toc.map((item) => (
+            {toc.map((item) => (
               <li key={item.id}>
-                <a href={`#${item.id}`}>{item.text}</a>
+                <a href={`#${item.id}`} aria-current={item.id === active ? 'location' : undefined}>
+                  {item.text}
+                </a>
               </li>
             ))}
           </ol>
