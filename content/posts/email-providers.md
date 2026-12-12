@@ -86,7 +86,7 @@ The test email to ann@verified.test wasn't sent, so nothing changed: Resend: The
 
 Everything after "Resend:" is what the provider answered, so with the real Resend it is Resend's own words. With the sender on the verified domain, the same button switched the site, and the test email arrived as "Easy CMS now sends email with Resend".
 
-When the provider can't be reached at all, the key check said only `fetch failed` before 1.64.3. Now it says why: `fetch failed → connect ECONNREFUSED 127.0.0.1:4399`. The test email behind **Send email with …** still says only "fetch failed", so the key check is the place to look.
+When the provider can't be reached at all, the key check said only `fetch failed` before 1.64.3, and the test email behind **Send email with …** did until 1.64.4. Now both say why: `fetch failed → connect ECONNREFUSED 127.0.0.1:4399`.
 
 A few rules sit around that:
 
