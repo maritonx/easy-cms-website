@@ -11,6 +11,8 @@ CMS ทุกตัวที่มี admin สร้างอัตโนมั
 
 Easy CMS 1.60 เพิ่มการแต่งธีม: ชื่อ, โลโก้ และสี, ฟอนต์, favicon และ stylesheet ของคุณเอง ส่วนที่น่าสนใจไม่ใช่ stylesheet แต่เป็นประโยคใน docs ที่บอกว่าส่วนไหนของ admin ที่คุณพึ่งพาได้ และรายการที่ยาวกว่ามากของสิ่งที่ไม่ได้อยู่ในนั้น
 
+ผมเขียนบทความนี้ครั้งแรกตอน 1.61.1 จากโค้ดและเอกสาร วันที่ 12 ธันวาคม 2026 ผมสร้างธีมข้างล่างบน Easy CMS 1.64.3 แล้วรันจริง ตัวแปร 28 ตัวและ hook 12 ตัวยังเหมือนเดิม มีเพิ่มมาอย่างเดียวคือหน้าจอก่อน login หน้าที่ห้า (`verify-email` ตั้งแต่ 1.61.5) output ข้างล่างมาจากการรันครั้งนั้น
+
 ## สิ่งที่คุณเขียน
 
 ```ts
@@ -43,7 +45,7 @@ admin: {
 }
 ```
 
-นั่นคือ API ทั้งหมด ใช้ได้เหมือนกันบน Nuxt, Next.js และ server แบบ standalone และหน้า login ก็ได้ธีมด้วย
+นั่นคือ API ทั้งหมด ใช้ได้เหมือนกันบน Nuxt, Next.js และ server แบบ standalone และหน้า login ก็ได้ธีมด้วย พอใช้ config นี้ `:root` ของ admin มี `--radius: 6px` ในทุกหน้าที่ผมเปิด รวมถึงหน้า login และ `--font` ขึ้นต้นด้วย `"Brand Sans"` ตามด้วยฟอนต์ของ admin เอง
 
 ## สัญญาในประโยคเดียว
 
@@ -88,7 +90,7 @@ attribute `data-ecms` มีไว้ให้คุณอย่างเดี�
 - **หน้า:** `page-header`, `edit-sidebar`, `auth`
 - **ที่วาง component ของคุณ:** `list-header`, `list-layout`, `edit-header`, `edit-component`
 
-attribute คู่หูสองตัวบอกว่าตอนนี้อยู่ที่ไหน `data-ecms-view` บน `main` บอกว่าเป็นหน้าอะไร (`dashboard`, `list`, `create`, `edit`, `global`, `page`) และบน `auth` บอกว่าเป็นหน้าจอไหนก่อน login (`login`, `setup`, `forgot-password`, `reset-password`) คุณจึงแต่งหน้าประเภทเดียวได้โดยไม่ต้องสนว่า router ตั้งชื่อหน้าอย่างไร:
+attribute คู่หูสองตัวบอกว่าตอนนี้อยู่ที่ไหน `data-ecms-view` บน `main` บอกว่าเป็นหน้าอะไร (`dashboard`, `list`, `create`, `edit`, `global`, `page`) และบน `auth` บอกว่าเป็นหน้าจอไหนก่อน login (`login`, `setup`, `forgot-password`, `reset-password`, `verify-email`) คุณจึงแต่งหน้าประเภทเดียวได้โดยไม่ต้องสนว่า router ตั้งชื่อหน้าอย่างไร:
 
 ```css
 [data-ecms="main"][data-ecms-view="list"] {
@@ -100,6 +102,25 @@ attribute คู่หูสองตัวบอกว่าตอนนี้�
 ```
 
 สัญญาโตขึ้นมาแล้วหนึ่งครั้ง ตามทางที่ตั้งใจไว้ 1.60 ออกมาพร้อม hook แปดตัว 1.61 เพิ่ม `list-header`, `edit-header`, `list-layout` และ `edit-component` สำหรับที่ใหม่ที่ component ของคุณไปวางได้ และ changelog ก็บอกไว้: *New hooks … join the CSS contract* การเพิ่มทำได้ง่าย การลบหรือเปลี่ยนชื่อต่างหากที่ต้องมีบันทึก
+
+แล้วก็โตขึ้นอีกนิดใน 1.61.5 สมาชิกเว็บได้หน้าใน admin สำหรับยืนยันอีเมล `auth` จึงมีค่า `data-ecms-view` ตัวที่ห้า คือ `verify-email` คู่มือระบุค่านี้ไว้แล้ว เทสต์ข้างล่างก็เช่นกัน โดยเทสต์ตรวจ view ในคู่มือกับชื่อ route ใน router ส่วน changelog พูดถึงหน้าใหม่ แต่ไม่ได้พูดถึงค่าใหม่นี้
+
+บน 1.64.3 เมื่อใส่ component ของผมเองไว้ครบทั้งสี่ที่ hook ในแต่ละหน้าเป็นแบบนี้:
+
+```text
+login            auth=login
+verify-email     auth=verify-email
+dashboard        app topbar sidebar nav main=dashboard page-header
+list             app topbar sidebar nav main=list page-header list-header
+?show=cards      … main=list page-header list-header list-layout
+create           … main=create page-header edit-header
+edit             … main=edit page-header edit-header edit-sidebar
+edit, own form   … main=edit page-header edit-component edit-sidebar
+global           … main=global page-header edit-sidebar
+admin page       … main=page page-header
+```
+
+ครบทั้ง 12 ตัว แต่ละตัวอยู่ตรงที่คู่มือบอก
 
 ## โหมดมืดตั้งไว้สองที่
 
@@ -118,7 +139,16 @@ admin มีการตั้งค่าธีมสามแบบ: สว่
 }
 ```
 
-ถ้าตั้งพื้นผิวโหมดมืดไว้แค่กฎแรก ผู้ใช้ที่ระบบปฏิบัติการเป็นโหมดมืดและไม่เคยแตะการตั้งค่า จะได้พื้นผิวสว่างของคุณกับตัวอักษรสีเข้มของโหมดมืด คู่มือบอกไว้สั้นๆ ว่า "change dark colors in both" พร้อมตัวอย่างคู่นี้ ส่วน `:not([data-theme="light"])` ก็สำคัญ ถ้าไม่มี ผู้ใช้ที่เลือกโหมดสว่างบนระบบที่มืดจะได้สีโหมดมืด
+ถ้าตั้งพื้นผิวโหมดมืดไว้แค่กฎแรก คุณอาจเดาว่าผู้ใช้ที่ระบบปฏิบัติการเป็นโหมดมืดและไม่เคยแตะการตั้งค่า จะได้พื้นผิวสว่างของคุณ ผมก็เดาแบบนั้น แต่ไม่ใช่ ผมลองบน 1.64.3 ด้วยพื้นผิวโหมดมืด `#2a1d10` ใน browser บนระบบที่เป็นโหมดมืด:
+
+```text
+only the first rule        system: #141417   picked Dark: #2a1d10   picked Light: #fff
+both rules, as the guide   system: #2a1d10   picked Dark: #2a1d10   picked Light: #fff
+```
+
+`#141417` คือพื้นผิวโหมดมืดของ admin เอง กฎ `:root:not([data-theme="light"])` ของ admin เจาะจงกว่า `:root` เฉยๆ เมื่อตั้งเป็น "ตามระบบ" กฎของ admin จึงชนะ และสีโหมดมืดของคุณไม่ขึ้นเลย มีแค่คนที่เลือก "มืด" ในเมนูเท่านั้นที่เห็นธีมของคุณ คู่มือบอกไว้สั้นๆ ว่า "change dark colors in both" พร้อมตัวอย่างคู่นี้
+
+ส่วน `:not([data-theme="light"])` ก็สำคัญ ผมลองเขียนกฎใน media บน `:root` เฉยๆ แล้วเลือก "สว่าง" บนระบบที่มืดเครื่องเดิม พื้นผิวเป็นสีมืด `#2a1d10` ของผม แต่ `--text` เป็น `#18181b` ของโหมดสว่าง ได้ตัวอักษรสีเข้มบนพื้นสีเข้ม
 
 บางตัวแปรไม่มีค่าโหมดมืดเลย: `--brand`, `--radius` และฟอนต์ เฉดของสีเน้นคำนวณจาก `--brand` ด้วย `color-mix()` แยกกันสำหรับสว่างและมืด สีแบรนด์สีเดียวจึงได้ทั้งสองโหมด
 
@@ -126,21 +156,27 @@ admin มีการตั้งค่าธีมสามแบบ: สว่
 
 `brand.color` คือสีเดียวที่คุณเลือก ปุ่มใช้สีนี้เป็นพื้น และมีตัวอักษรอยู่บน ถ้าเลือกสีเหลืองอ่อน ตัวอักษรสีขาวจะอ่านไม่ออก
 
-admin จึงไม่เชื่อสีนั้นเฉยๆ มันคำนวณ relative luminance ของสีแบบเดียวกับ WCAG ดูว่าตัวอักษรขาวบนสีนั้นได้ contrast ถึง 4.5:1 หรือไม่ ถ้าไม่ถึงก็ใช้ตัวอักษรสีเข้ม ผลลัพธ์อยู่ใน `--accent-text` ซึ่งเป็นหนึ่งในตัวแปรที่เราเก็บไว้เป็นของเรา
+admin จึงไม่เชื่อสีนั้นเฉยๆ มันคำนวณ relative luminance ของสีแบบเดียวกับ WCAG ดูว่าตัวอักษรขาวบนสีนั้นได้ contrast ถึง 4.5:1 หรือไม่ ถ้าไม่ถึงก็ใช้ตัวอักษรสีเข้ม ผลลัพธ์อยู่ใน `--accent-text` ซึ่งเป็นหนึ่งในตัวแปรที่เราเก็บไว้เป็นของเรา กับ `#b45309` ได้ `#ffffff` พอผม restart server แล้วตั้งเป็นสีเหลืองอ่อน `#fde047` ได้ `#18181b`
 
 นี่เป็นการตรวจ contrast อย่างเดียวที่มี ถ้าคุณตั้ง `--surface` เป็นสีเข้มใน stylesheet ของคุณแล้วปล่อย `--text` เป็นสีเข้มไว้ ก็ไม่มีอะไรห้าม admin ตรวจสีเดียวที่มันขอได้ แต่ตรวจ stylesheet ไม่ได้
 
 ## ฟอนต์กับ Content Security Policy
 
-admin ส่ง Content Security Policy ที่เข้มงวด: ฟอนต์มาจาก origin ของตัวเองเท่านั้น ฟอนต์จาก Google Fonts หรือ Bunny ต้องเปิดให้ และเปิดเฉพาะ origin ที่คุณระบุ origin ของ `brand.font.stylesheet` ถูกเพิ่มใน `style-src`, `brand.font.origins` ถูกเพิ่มใน `font-src` และสำหรับ stylesheet ของ Google Fonts จะเพิ่ม `https://fonts.gstatic.com` ให้เอง ทุกค่าถูกตรวจกับรูปแบบ origin ที่เข้มงวดก่อนไปถึง header และมีเทสต์ที่ยืนยันว่าค่าอย่าง `; script-src 'unsafe-inline'` แอบใส่ directive เข้าไปไม่ได้
+admin ส่ง Content Security Policy ที่เข้มงวด: ฟอนต์มาจาก origin ของตัวเองเท่านั้น ฟอนต์จาก Google Fonts หรือ Bunny ต้องเปิดให้ และเปิดเฉพาะ origin ที่คุณระบุ origin ของ `brand.font.stylesheet` ถูกเพิ่มใน `style-src`, `brand.font.origins` ถูกเพิ่มใน `font-src` และสำหรับ stylesheet ของ Google Fonts จะเพิ่ม `https://fonts.gstatic.com` ให้เอง กับ config ข้างบน header มี `style-src 'self' 'unsafe-inline' https://fonts.googleapis.com` และ `font-src 'self' data: https://fonts.gstatic.com` ทุกค่าถูกตรวจกับรูปแบบ origin ที่เข้มงวดก่อนไปถึง header และมีเทสต์ที่ยืนยันว่าค่าอย่าง `; script-src 'unsafe-inline'` แอบใส่ directive เข้าไปไม่ได้ การตรวจ config กันไว้ตั้งแต่ก่อนนั้นอีก: ใส่ค่านั้นใน `brand.font.origins` แล้ว server ไม่ยอม start (*must be an https origin, without a path*)
 
 `brand.font.family` อยู่หน้าฟอนต์ของ admin เอง ซึ่งมีฟอนต์ไทยอยู่ด้วย ฟอนต์แบรนด์ที่มีแต่ตัวละตินจึงยังแสดงข้อความไทยด้วยฟอนต์ไทยของ admin แทนที่จะตกไปใช้ฟอนต์อะไรก็ได้ที่ระบบมี ตัวแปรของส่วนนั้นคือ `--font-base` ใหม่ใน 1.60 คุณจึงเขียน `--font: "Brand Sans", var(--font-base)` ใน stylesheet ของคุณเองได้ด้วย
 
 ## stylesheet ของคุณถูกเสิร์ฟ ไม่ใช่ถูกลิงก์
 
-`admin.css` รับ path ของไฟล์และ export ของ package ไม่รับ URL ถ้าใส่ URL ภายนอกจะไม่ผ่านการตรวจ config: *must be a package export or a file path, not a URL*
+`admin.css` รับ path ของไฟล์และ export ของ package ไม่รับ URL ถ้าใส่ URL ภายนอกจะไม่ผ่านการตรวจ config:
 
-API เสิร์ฟแต่ละไฟล์เอง ที่ `/api/cms/admin/ui/css/0.css` เป็นต้น พร้อม ETag เสิร์ฟเฉพาะไฟล์ที่ระบุใน config จึงใช้เป็นช่องอ่านไฟล์อื่นไม่ได้ และเพราะมาจาก origin ของ admin เอง จึงไม่ต้องแก้ CSP ไฟล์ที่แก้ระหว่าง server รันอยู่จะเห็นผลในการโหลดหน้าครั้งถัดไป
+```text
+Invalid Easy CMS config (1 problem):
+  • admin.css[0]: must be a package export or a file path, not a URL
+    → they are served from your server, e.g. './admin/theme.css'
+```
+
+API เสิร์ฟแต่ละไฟล์เอง ที่ `/api/cms/admin/ui/css/0.css` เป็นต้น พร้อม ETag เสิร์ฟเฉพาะไฟล์ที่ระบุใน config จึงใช้เป็นช่องอ่านไฟล์อื่นไม่ได้ และเพราะมาจาก origin ของ admin เอง จึงไม่ต้องแก้ CSP ไฟล์ที่แก้ระหว่าง server รันอยู่จะเห็นผลในการโหลดหน้าครั้งถัดไป บน 1.64.3 `0.css` ตอบ `200` พร้อม ETag และ request ที่สองที่ส่ง ETag นั้นได้ `304` ส่วน `1.css` ที่ config ไม่ได้ระบุได้ `404` บรรทัดที่ผมเพิ่มในไฟล์ขึ้นมาใน request ถัดไป พร้อม ETag ใหม่
 
 plugin เพิ่ม stylesheet ได้เหมือนกัน ของ plugin โหลดก่อน ของ config โหลดทีหลัง ถ้าเท่ากัน ของคุณชนะ
 
@@ -155,11 +191,17 @@ plugin เพิ่ม stylesheet ได้เหมือนกัน ของ
 - hook ทุกตัวในตารางต้องอยู่ใน component Vue ของ admin และ attribute `data-ecms` ทุกตัวใน component ก็ต้องอยู่ในตาราง hook ใหม่จึงออกไปโดยไม่มีในคู่มือไม่ได้
 - ค่า `data-ecms-view` ในคู่มือต้องเป็นชื่อ route เพราะ attribute นี้เอาค่ามาจากชื่อ route
 
-เทสต์นี้ไม่ใช้ browser และรันเสร็จในราวหนึ่งในสิบวินาที
+เทสต์นี้ไม่ใช้ browser บนโค้ดของ 1.64.3 มันตรวจ 67 ข้อใน 160 มิลลิวินาที ส่วนใหญ่เป็นเวลาโหลดไฟล์
 
 ![ซ้ายคือตารางสองตารางในคู่มือ: ตัวแปร 28 ตัว และ hook 12 ตัวพร้อมค่า data-ecms-view ขวาคือโค้ดของ admin: styles.css ที่มีกฎโหมดสว่างและกฎโหมดมืดสองที่, attribute data-ecms ใน component Vue และชื่อ route ใน router.ts ทั้งสองฝั่งส่งเข้า css-contract.test.ts ตรงกลาง ซึ่งเป็น unit test ไม่ใช้ browser: ตัวแปรทุกตัวอยู่บน :root, สีโหมดมืดตั้งเหมือนกันในทั้งสองกฎ, hook ตรงกันทั้งสองทาง, view เป็นชื่อ route และยังเป็น 28 กับ 12 ด้านล่างคือเทสต์ end-to-end ที่ตรวจ hook ของโครงรวม topbar และ view หกแบบบนหน้าจริง และสิ่งที่ยังไม่ได้ตรวจ: ว่า admin ยังใช้ตัวแปรอยู่](/images/blog/admin-css-contract/diagram-2.th.png)
 
-**การลบแถวก็นับ** เทสต์ตรวจด้วยว่ามีตัวแปร 28 ตัวและ hook 12 ตัว การเอาตัวแปรออกจากคู่มือผิดสัญญาพอๆ กับการเอาออกจาก stylesheet จึงพังเหมือนกัน ส่วนการเพิ่มหนึ่งตัวต้องแก้ตัวเลขในเทสต์ อย่างตั้งใจ
+**การลบแถวก็นับ** เทสต์ตรวจด้วยว่ามีตัวแปร 28 ตัวและ hook 12 ตัว การเอาตัวแปรออกจากคู่มือผิดสัญญาพอๆ กับการเอาออกจาก stylesheet จึงพังเหมือนกัน ผมลบแถว `--mono` ออกจากคู่มือฉบับที่ copy มา:
+
+```text
+AssertionError: expected [ '--brand', '--accent', …(25) ] to have a length of 28 but got 27
+```
+
+ส่วนการเพิ่มหนึ่งตัวต้องแก้ตัวเลขในเทสต์ อย่างตั้งใจ ถ้าเอา `verify-email` ออกจากแถว `auth` ในคู่มือก็พังเหมือนกัน ในข้อที่ตรวจว่า view เป็นชื่อ route
 
 **แก้แค่ docs ก็ยังรันเทสต์** ใน CI ของเรา pull request ที่แก้แค่ docs จะได้ lint อย่างเดียว ตอนนี้คู่มือธีมเป็นข้อยกเว้น เพราะมันคือสัญญา pull request ที่แก้แค่ตารางในคู่มือจึงยังรันเทสต์ทั้งชุด
 
