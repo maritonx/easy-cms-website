@@ -3,7 +3,7 @@ title: "อัปเดตสดในหน้าแอดมินของ CM
 slug: admin-live-updates-th
 language: th
 category: Engineering
-publishedAt: 2027-03-01
+publishedAt: 2027-03-11
 coverText: "saved elsewhere"
 excerpt: "Easy CMS 1.48 ทำให้หน้าแอดมินอัปเดตสด ทำไม updatedAt จำการบันทึกของหน้าตัวเองไม่ได้, รายการที่เปลี่ยนโดยไม่ขยับแถวใต้เคอร์เซอร์, stream เดียวต่อแท็บ และ race ที่ยังเหลืออยู่"
 ---

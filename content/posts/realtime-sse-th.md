@@ -3,7 +3,7 @@ title: "Realtime ใน CMS ที่ฝังในแอป: Server-Sent Event
 slug: realtime-sse-th
 language: th
 category: Engineering
-publishedAt: 2027-02-22
+publishedAt: 2027-03-09
 coverText: "SSE"
 excerpt: "Easy CMS 1.47 ส่งการเปลี่ยนแปลงของ collection ให้แอปผ่าน Server-Sent Events โดยเขียนแถว event ใน transaction เดียวกับการบันทึก, poll เพื่อกระจายข้าม instance, ต่อจากเดิมด้วย Last-Event-ID และแก้บั๊กที่เกือบบอก id ของเอกสารที่ผู้ใช้มองไม่เห็น"
 ---

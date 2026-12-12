@@ -3,7 +3,7 @@ title: "CRM จาก TypeScript ไฟล์เดียว: pipeline ที่
 slug: crm-from-one-file-th
 language: th
 category: Guide
-publishedAt: 2026-12-29
+publishedAt: 2026-12-27
 coverText: "144 lines → a CRM"
 excerpt: "คำสั่งเดียวสร้าง CRM จาก template ของ Easy CMS พร้อมข้อมูลตัวอย่างและผู้ใช้ทุกบทบาท ไล่ดู config 144 บรรทัด, state machine ที่คุม pipeline, บอร์ด, dashboard และกฎที่ผมต้องเพิ่มเองเพื่อให้เซลส์แก้ได้เฉพาะดีลของตัวเอง"
 ---

@@ -3,7 +3,7 @@ title: "ยอดรวมที่ไม่เพี้ยน: computed field �
 slug: computed-fields-th
 language: th
 category: Guide
-publishedAt: 2026-12-29
+publishedAt: 2026-12-26
 coverText: "easy-cms recompute"
 excerpt: "ยอดต่อแถวและยอดรวมของใบเสนอราคาที่ CMS คำนวณให้ทุกครั้งที่บันทึก แสดงสดในหน้า admin และ filter ใน SQL ได้ ผลตอนที่ผมแก้สูตรกับใบเสนอราคาที่บันทึกไว้ห้าใบ ทำไมทางแก้เป็นคำสั่ง ไม่ใช่ migration และสูตรที่ throw ทำอะไรกับการบันทึก"
 ---

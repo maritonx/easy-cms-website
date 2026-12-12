@@ -3,7 +3,7 @@ title: "เลือกผู้ให้บริการอีเมลจา
 slug: email-providers-th
 language: th
 category: Guide
-publishedAt: 2027-03-29
+publishedAt: 2027-02-16
 coverText: "Resend/Postmark/Brevo"
 excerpt: "Easy CMS ให้ admin สลับอีเมลของเว็บจากค่าในโค้ดไปใช้ Resend, Postmark, Brevo หรือ SMTP ได้ หลังอีเมลทดสอบพิสูจน์ว่าส่งได้จริง ใช้ fetch แทน SDK สามตัว เก็บ key แบบเข้ารหัส มี webhook บอกผลการส่ง รายชื่อที่ระงับ และ log ที่เก็บแค่ผู้รับกับหัวเรื่อง ไม่เก็บเนื้อหา"
 ---

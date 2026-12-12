@@ -3,7 +3,7 @@ title: "ภาพหน้าจอใน docs จากคำสั่งเด
 slug: docs-screenshots-th
 language: th
 category: Engineering
-publishedAt: 2027-04-12
+publishedAt: 2027-02-02
 coverText: "120 screenshots"
 excerpt: "ภาพหน้าจอ admin ทุกภาพใน docs ของ Easy CMS มีสี่แบบ คือไทยและอังกฤษ สว่างและมืด สคริปต์ Playwright ตัวเดียวใส่ข้อมูลตัวอย่างลง admin จริงแล้วถ่ายครบ 120 ภาพ ใช้ Anthropic API จำลองให้หน้า AI ออกมาเหมือนเดิมทุกครั้ง และเว็บดึงภาพจาก commit ของ release ล่าสุด"
 ---

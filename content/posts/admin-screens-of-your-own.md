@@ -3,7 +3,7 @@ title: "Screens of your own in a generated admin: a filter, a forecast, a button
 slug: admin-screens-of-your-own
 language: en
 category: Guide
-publishedAt: 2026-12-29
+publishedAt: 2026-12-28
 coverText: "customElements.define"
 excerpt: "Add a quick filter above a list, a forecast view in place of the table, a list action, a button beside Save and a form of your own to the CRM template. Plain Web Components with no build step, and the search, filters, selection, Save and validation stay the admin's."
 ---

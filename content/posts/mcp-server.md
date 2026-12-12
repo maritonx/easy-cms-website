@@ -3,7 +3,7 @@ title: "An MCP server for a CMS: AI agents working under the same roles as peopl
 slug: mcp-server
 language: en
 category: Guide
-publishedAt: 2027-04-19
+publishedAt: 2027-01-21
 coverText: "MCP"
 excerpt: "Easy CMS has an MCP server (still a preview) that gives Claude, Cursor or VS Code one tool per collection and action, only where an API key allows. Drafts stay drafts, every change is in a signed audit log, and a person still has to publish."
 ---

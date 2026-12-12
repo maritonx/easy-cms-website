@@ -3,7 +3,7 @@ title: "Totals that stay right: computed fields, and the command you run after c
 slug: computed-fields
 language: en
 category: Guide
-publishedAt: 2026-12-29
+publishedAt: 2026-12-26
 coverText: "easy-cms recompute"
 excerpt: "A quote's line totals and grand total, worked out by the CMS on every save, shown live in the admin and filterable in SQL. What happened when I changed the formula on five saved quotes, why the fix is a command and not a migration, and what a formula that throws does to a save."
 ---

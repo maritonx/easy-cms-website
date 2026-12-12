@@ -3,7 +3,7 @@ title: "MCP server ของ CMS: ให้ AI agent ทำงานภายใ
 slug: mcp-server-th
 language: th
 category: Guide
-publishedAt: 2027-04-19
+publishedAt: 2027-01-21
 coverText: "MCP"
 excerpt: "Easy CMS มี MCP server (ยังเป็น preview) ที่ให้ Claude, Cursor หรือ VS Code ใช้ tool ได้เฉพาะ collection และการกระทำที่ API key อนุญาต บันทึกเป็นฉบับร่างเสมอ ทุกการแก้ไขอยู่ใน audit log ที่ลงลายเซ็น และยังต้องมีคนกดเผยแพร่"
 ---

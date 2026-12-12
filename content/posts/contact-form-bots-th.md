@@ -3,7 +3,7 @@ title: "ฟอร์มติดต่อที่กันบอท: ด่า�
 slug: contact-form-bots-th
 language: th
 category: Guide
-publishedAt: 2027-04-05
+publishedAt: 2027-03-02
 coverText: "Turnstile"
 excerpt: "form builder ของ Easy CMS ตัดสินอย่างไรว่าข้อมูลที่ส่งมาเป็นของคน (honeypot, token จับเวลาที่เซ็นไว้, rate limit ที่ไม่เก็บ IP และ Cloudflare Turnstile ถ้าเปิด) เก็บอะไรไว้ ลบข้อความเก่าอย่างไร และปุ่มติดต่อบน easycms.dev ที่สร้างจากมัน"
 ---

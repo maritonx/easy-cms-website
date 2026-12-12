@@ -3,7 +3,7 @@ title: "ให้ query ของ CMS มี type จาก config TypeScript �
 slug: types-from-config-th
 language: th
 category: Engineering
-publishedAt: 2027-01-11
+publishedAt: 2027-03-16
 coverText: "no codegen"
 excerpt: "const generics, mapped types และ conditional types เปลี่ยน config ของ CMS ให้เป็นผลลัพธ์ find() และ create() ที่มี type ได้อย่างไร และต้องแลกกับอะไร"
 ---

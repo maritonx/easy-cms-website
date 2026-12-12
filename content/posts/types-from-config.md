@@ -3,7 +3,7 @@ title: "Typing CMS queries from a TypeScript config, with no codegen step"
 slug: types-from-config
 language: en
 category: Engineering
-publishedAt: 2027-01-11
+publishedAt: 2027-03-16
 coverText: "no codegen"
 excerpt: "How const generics, mapped types and conditional types turn a CMS config into typed find() and create() results, and what that costs."
 ---

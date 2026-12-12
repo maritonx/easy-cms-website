@@ -3,7 +3,7 @@ title: "Webhooks that survive a restart: signatures, retries, and an outbox in t
 slug: webhooks-that-survive-restarts
 language: en
 category: Guide
-publishedAt: 2026-12-29
+publishedAt: 2026-12-25
 coverText: "outbox: true"
 excerpt: "What happens to an Easy CMS webhook when the receiver is down, or the CMS is stopped between retries, killed mid-send or killed right after a save. A 38-line receiver that checks the signature and skips duplicates, and the case that loses a webhook unless you turn the outbox on."
 ---

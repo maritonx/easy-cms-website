@@ -3,7 +3,7 @@ title: "หน้าจอของคุณเองใน admin ที่ส�
 slug: admin-screens-of-your-own-th
 language: th
 category: Guide
-publishedAt: 2026-12-29
+publishedAt: 2026-12-28
 coverText: "customElements.define"
 excerpt: "เพิ่มตัวกรองลัดเหนือรายการ, มุมมอง forecast แทนตาราง, list action, ปุ่มข้าง Save และฟอร์มของคุณเองให้ template CRM ด้วย Web Component ธรรมดา ไม่ต้อง build และการค้นหา ตัวกรอง การเลือก Save กับ validation ยังเป็นของ admin ทั้งหมด"
 ---

@@ -3,7 +3,7 @@ title: "CMS server ตัวเดียวบน Node, Bun, Deno และ Clou
 slug: four-runtimes-th
 language: th
 category: Engineering
-publishedAt: 2027-03-08
+publishedAt: 2027-03-04
 coverText: "bun · deno · workers"
 excerpt: "Easy CMS เปลี่ยนจากรันได้แค่ Node มาเป็น Bun, Deno และ Cloudflare Workers ภายในวันเดียว ต้องแก้อะไรบ้าง (crypto, file system, stream, ฐานข้อมูล) อะไรที่ยังต้องใช้ Node.js และ CI matrix ที่ต้องผ่านก่อนจะเรียกว่ารองรับ"
 ---

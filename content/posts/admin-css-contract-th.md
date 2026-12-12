@@ -3,7 +3,7 @@ title: "แต่งธีม admin ที่สร้างอัตโนม�
 slug: admin-css-contract-th
 language: th
 category: Guide
-publishedAt: 2027-06-21
+publishedAt: 2026-12-31
 coverText: "28 vars · 12 hooks"
 excerpt: "Easy CMS ให้คุณแต่ง admin ด้วย stylesheet ของตัวเองได้อย่างไร และทำไมสัญญาครอบคลุมตัวแปร CSS 28 ตัวกับ hook data-ecms 12 ตัว แต่ไม่ครอบคลุมชื่อ class โหมดมืดที่ตั้งสองที่ สีแบรนด์ที่ตัวอักษรยังอ่านออก ฟอนต์กับ CSP และเทสต์ที่รักษาสัญญานี้ไว้"
 ---

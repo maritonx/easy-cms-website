@@ -3,7 +3,7 @@ title: "Email providers chosen in the admin: Resend, Postmark and Brevo over pla
 slug: email-providers
 language: en
 category: Guide
-publishedAt: 2027-03-29
+publishedAt: 2027-02-16
 coverText: "Resend/Postmark/Brevo"
 excerpt: "How an admin switches the site's email from the code's default to Resend, Postmark, Brevo or SMTP after a test email works. Plain fetch instead of three SDKs, encrypted keys, delivery webhooks, a suppression list, and a log that never keeps the content."
 ---
