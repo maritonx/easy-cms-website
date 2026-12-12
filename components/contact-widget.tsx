@@ -129,8 +129,20 @@ export function ContactWidget() {
     setVerified(token !== '')
   }
 
+  // On phones the button covers what's under it: it slides away while the reader scrolls down and
+  // comes back when they scroll up or reach the end of the page.
+  const [tucked, setTucked] = useState(false)
   useEffect(() => {
-    const onScroll = () => setCompact(window.scrollY > 240)
+    let last = window.scrollY
+    const onScroll = () => {
+      const y = window.scrollY
+      setCompact(y > 240)
+      const atEnd = y + window.innerHeight >= document.documentElement.scrollHeight - 80
+      if (Math.abs(y - last) > 8) {
+        setTucked(y > last && y > 240 && !atEnd)
+        last = y
+      } else if (atEnd) setTucked(false)
+    }
     onScroll()
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
@@ -251,7 +263,7 @@ export function ContactWidget() {
     ) : null
 
   return (
-    <div className={`cw${open ? ' is-open' : ''}`}>
+    <div className={`cw${open ? ' is-open' : ''}${tucked && !open ? ' is-tucked' : ''}`}>
       {open && (
         <div className="cw-panel" ref={panel} role="dialog" aria-modal="false" aria-labelledby={`${id}-title`} id={`${id}-panel`}>
           <div className="cw-head">

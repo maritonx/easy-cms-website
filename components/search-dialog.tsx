@@ -135,7 +135,7 @@ export function SearchDialog() {
 
   return (
     <>
-      <button className="search-btn" type="button" onClick={open} aria-label={t.button}>
+      <button className="search-btn" type="button" onClick={open} aria-label={t.button} title={`${t.button} (⌘K)`}>
         <SearchIcon width={15} height={15} />
         <span>{t.button}</span>
         <kbd>⌘K</kbd>

@@ -31,24 +31,6 @@ export const UMAMI = {
   domains: 'easycms.dev',
 }
 
-/** The main menu; Thai pages link to the Thai docs, the rest of the site is in English. */
-export const NAV = {
-  en: [
-    { href: '/docs', label: 'Docs' },
-    { href: '/plugins', label: 'Plugins' },
-    { href: '/roadmap', label: 'Roadmap' },
-    { href: '/blog', label: 'Blog' },
-    { href: '/changelog', label: 'Changelog' },
-  ],
-  th: [
-    { href: '/th/docs', label: 'เอกสาร' },
-    { href: '/th/plugins', label: 'Plugin' },
-    { href: '/th/roadmap', label: 'Roadmap' },
-    { href: '/th/blog', label: 'บล็อก' },
-    { href: '/changelog', label: 'Changelog' },
-  ],
-} as const
-
 /** A page's language from its path: /th and /th/… are Thai. */
 export const localeOf = (pathname: string) => (pathname === '/th' || pathname.startsWith('/th/') ? 'th' : 'en')
 
@@ -73,6 +55,12 @@ export function otherLanguagePath(pathname: string) {
  * "Oct 1, 2026" (or "1 ต.ค. 2569" in Thai) from an ISO date, in UTC so the day doesn't shift with
  * the server's zone.
  */
+/** A date without its year ("Dec 4", "4 ธ.ค."), for a list whose year is clear around it. */
+export function formatDay(iso: string | null | undefined, locale: 'en' | 'th' = 'en') {
+  if (!iso) return ''
+  return new Date(iso).toLocaleDateString(locale === 'th' ? 'th-TH' : 'en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' })
+}
+
 export function formatDate(iso: string | null | undefined, locale: 'en' | 'th' = 'en') {
   if (!iso) return ''
   return new Date(iso).toLocaleDateString(locale === 'th' ? 'th-TH' : 'en-US', {

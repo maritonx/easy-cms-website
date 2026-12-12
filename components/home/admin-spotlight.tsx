@@ -94,7 +94,7 @@ export function AdminSpotlight({
                   aria-hidden={i !== active}
                 >
                   {/* eslint-disable-next-line @next/next/no-img-element -- static screenshots */}
-                  <img src={src(k)} alt={i === active ? t : ''} loading={i === 0 ? 'eager' : 'lazy'} />
+                  <img src={src(k)} alt={i === active ? t : ''} loading="lazy" />
                   <span className="spot-callout" style={{ left: `${f.x}%`, top: `${f.y}%` }}>{callout}</span>
                 </span>
               )
@@ -107,8 +107,9 @@ export function AdminSpotlight({
         <form method="dialog">
           <button className="lightbox-close" aria-label={labels.close}>×</button>
         </form>
+        {/* Below the fold and in a closed dialog: lazy, so neither competes with the hero's image. */}
         {/* eslint-disable-next-line @next/next/no-img-element -- static screenshot */}
-        <img src={src(key)} alt={title} />
+        <img src={src(key)} alt={title} loading="lazy" />
       </dialog>
     </div>
   )

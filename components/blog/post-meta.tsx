@@ -9,15 +9,28 @@ import { ClockIcon, EyeIcon } from '../icons'
  * the author on the post's own page. Icons instead of "·" between them, so a line that wraps
  * doesn't start with a dot; screen readers hear the words ("2 min read", "1.2K views").
  */
-export function PostMeta({ post, locale, author }: { post: Post; locale: Locale; author?: boolean }) {
+export function PostMeta({
+  post,
+  locale,
+  author,
+  category = true,
+  date = true,
+}: {
+  post: Post
+  locale: Locale
+  author?: boolean
+  /** Left out where the list around it already says them. */
+  category?: boolean
+  date?: boolean
+}) {
   const t = BLOG_COPY[locale]
   const minutes = readingTime(post)
   const views = postViews(post)
   const short = views === null ? null : new Intl.NumberFormat(locale, { notation: 'compact', maximumFractionDigits: 1 }).format(views)
   return (
     <div className="meta">
-      <span className="cat">{categoryLabel(post.category, locale)}</span>
-      <span>{formatDate(post.publishedAt, locale)}</span>
+      {category && <span className="cat">{categoryLabel(post.category, locale)}</span>}
+      {date && <span>{formatDate(post.publishedAt, locale)}</span>}
       <span className="stat">
         <ClockIcon />
         <span aria-hidden="true">{t.minShort(minutes)}</span>

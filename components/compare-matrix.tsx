@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import { COMPARED, HOME_COPY, type Locale, type Mark } from '@/lib/home-copy'
+import { ComparePick } from './compare-pick'
 import { ArrowIcon } from './icons'
 
 const MARK_PATHS: Record<Mark, string> = {
@@ -28,6 +29,7 @@ export function CompareMatrix({ locale, link = true }: { locale: Locale; link?: 
   const t = HOME_COPY[locale].compare
   return (
     <>
+      <ComparePick names={COMPARED} label={t.pickLabel}>
       <div className="vs-wrap">
         <table className="vs">
           <caption className="sr-only">{t.caption}</caption>
@@ -50,7 +52,7 @@ export function CompareMatrix({ locale, link = true }: { locale: Locale; link?: 
                   <span>{row.sub}</span>
                 </th>
                 {row.cells.map(([mark, text], i) => (
-                  <td key={COMPARED[i]} data-name={COMPARED[i]} className={i === 0 ? 'us' : undefined}>
+                  <td key={COMPARED[i]} data-name={COMPARED[i]} data-i={i} className={i === 0 ? 'us' : undefined}>
                     <CompareMark mark={mark} label={t.marks[mark]} />
                     <span className="vs-t">{text}</span>
                   </td>
@@ -60,6 +62,7 @@ export function CompareMatrix({ locale, link = true }: { locale: Locale; link?: 
           </tbody>
         </table>
       </div>
+      </ComparePick>
       <div className="vs-foot">
         <p className="vs-tally">
           <b>{t.tally}</b> {t.tallyMore}

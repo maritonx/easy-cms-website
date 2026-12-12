@@ -2,6 +2,11 @@
  * The home page's words in English and Thai. Text in `backticks` is shown as code
  * (components/home/home-page.tsx). Code samples stay in English, apart from their comments.
  */
+import type { AiDuoLabels } from '../components/home/ai-duo'
+import type { AppPickerLabels } from '../components/home/app-picker'
+import type { BackendLabels } from '../components/home/backend-core'
+import type { HeroBuildLabels } from '../components/home/hero-build'
+
 export type Locale = 'en' | 'th'
 
 type Item = readonly [string, string]
@@ -14,11 +19,28 @@ export type CompareRow = { title: string; sub: string; cells: readonly (readonly
 export const COMPARED = ['Easy CMS', 'Payload', 'Strapi', 'Directus', 'WordPress'] as const
 
 export type HomeCopy = {
-  meta: { title: string; description: string }
+  /** The home page's title and description in search results: the words people search with, description under 155 characters. */
+  meta: { title: string; description: string; ogAlt: string }
   docs: string
-  hero: { title: string; accent: string; lede: string; start: string; studio: string; star: string; meta: readonly string[] }
+  hero: {
+    title: string
+    accent: string
+    lede: string
+    start: string
+    studio: string
+    star: string
+    meta: readonly string[]
+    /** The picture: the config built line by line beside the admin it makes. */
+    build: HeroBuildLabels
+  }
   stack: {
     label: string
+    /** The groups the logos are shown in, in the order of STACK_GROUPS. */
+    groups: [frameworks: string, runtimes: string, hosts: string, databases: string, files: string]
+    /** The link beside the label, to the page on choosing a host. */
+    hosts: string
+    pause: string
+    play: string
     /** Under the logos: what each number is. */
     downloads: string
     releases: string
@@ -31,7 +53,12 @@ export type HomeCopy = {
     title: string
     text: string
     steps: readonly [Item, Item, Item]
-    comments: { routes: string; page: string; hero: string }
+    /** Per step: what a marked line gives you, as a title and a line. The lines are matched in home-page.tsx. */
+    notes: readonly [readonly Item[], readonly Item[], readonly Item[]]
+    /** Per step: short tags for what the file gives you. */
+    gets: readonly [readonly string[], readonly string[], readonly string[]]
+    labels: { steps: string; notes: string; lines: string }
+    comments: { routes: string; page: string }
   }
   admin: {
     eyebrow: string
@@ -43,11 +70,22 @@ export type HomeCopy = {
     language: string
     larger: string
     close: string
+    /** The button to Studio under the heading, and the line beside it on what happens there. */
+    try: string
+    tryNote: string
   }
   runtimes: {
     eyebrow: string
     title: string
+    /** The end of the heading, lit. */
+    accent: string
     text: string
+    /** The badge on the config, and how many hosts it reaches. */
+    core: string
+    count: (n: number) => string
+    /** The button that stops and restarts the hosts taking turns. */
+    pause: string
+    play: string
     /** Key, title, what it uses (also the code card's caption), the guide's docs page. */
     options: readonly (readonly [string, string, string, string])[]
     comments: Record<string, string>
@@ -61,6 +99,8 @@ export type HomeCopy = {
     text: string
     /** Group, its line, and its items: icon, title, text, docs page. */
     groups: readonly (readonly [string, string, readonly (readonly [string, string, string, string])[]])[]
+    /** The config in the middle of the cards, and the cards' small demos. */
+    core: BackendLabels
   }
   compare: {
     eyebrow: string
@@ -69,6 +109,8 @@ export type HomeCopy = {
     text: string
     caption: string
     pick: string
+    /** Phones show one other product at a time: the name of that choice. */
+    pickLabel: string
     marks: Record<Mark, string>
     rows: readonly CompareRow[]
     tally: string
@@ -79,13 +121,12 @@ export type HomeCopy = {
   ai: {
     eyebrow: string
     title: string
+    accent: string
     text: string
     worksWith: string
     open: string
-    you: string
-    prompt: string
-    added: string
-    replay: string
+    connect: string
+    duo: AiDuoLabels
   }
   levels: {
     eyebrow: string
@@ -102,16 +143,25 @@ export type HomeCopy = {
     eyebrow: string
     title: string
     text: string
-    /** Value, unit and what was measured: p95 times from the docs' 1M table. */
-    stats: readonly (readonly [string, string, string])[]
+    chart: { title: string; p95: string; p50: string; perSecond: string }
+    /** Request kind, requests/s, p50 and p95 in ms: the fast rows of the docs' 1M table (1.15). */
+    fast: readonly (readonly [string, number, number, number])[]
+    slowTitle: string
+    /** Phones show the first four rows: the button that shows the rest, `{n}` being all of them. */
+    more: string
+    less: string
+    /** The slow rows of the same table, with their p95. */
+    slow: readonly (readonly [string, string])[]
+    slowNote: string
+    /** How the nightly run checks each change, from the docs; **bold** marks the key words. */
+    nightly: { title: string; steps: readonly string[] }
     setup: string
-    limits: string
     link: string
     /** The docs page with the full table, with its heading's anchor in this language. */
     page: string
   }
   faq: { eyebrow: string; title: string; text: string; ask: string; items: readonly Item[] }
-  final: { title: string; text: string; guide: string; source: string }
+  final: { title: string; accent: string; text: string; guide: string; source: string; apps: AppPickerLabels }
   copy: string
   copied: string
 }
@@ -119,22 +169,44 @@ export type HomeCopy = {
 export const HOME_COPY: Record<Locale, HomeCopy> = {
   en: {
     meta: {
-      title: 'Easy CMS: one TypeScript file, a whole backend',
+      title: 'Easy CMS: TypeScript headless CMS for Next.js and Nuxt',
       description:
-        'Define data, access and logic in one TypeScript config. Easy CMS gives you a database, a typed API and REST, sign-in, files, jobs and an admin your clients can use. MIT licensed.',
+        'Open-source headless CMS and backend in one TypeScript file: a database, typed API and REST, sign-in, files, jobs and an admin your clients can use.',
+      ogAlt: 'Easy CMS: one TypeScript file, a whole backend. Headless CMS for Next.js and Nuxt.',
     },
     docs: '/docs',
     hero: {
       title: 'One TypeScript file.',
       accent: 'A whole backend.',
-      lede: 'Define data, access and logic in `easy-cms.config.ts`. You get a database, a typed API and REST, sign-in, files, jobs and an admin at `/admin`.',
+      lede: 'A headless CMS and backend for Next.js, Nuxt or a server of its own. Define data, access and logic in `easy-cms.config.ts` and you get a database, a typed API and REST, sign-in, files, jobs and an admin at `/admin`.',
       start: 'Get started',
       studio: 'Try in your browser',
       star: 'Star on GitHub',
       meta: ['MIT licensed', 'Next.js · Nuxt · Standalone', 'Admin in English & ไทย', 'CRM & booking templates'],
+      build: {
+        live: 'one file',
+        chips: ['Database', 'Typed API · REST', 'Sign-in · SSO', 'Files', 'Jobs'],
+        chipsLabel: 'Show the config up to a line',
+        captions: [
+          ['Database', 'Postgres or SQLite'],
+          ['Collections', 'typed API, REST, admin lists'],
+          ['Sign-in', 'passwords and SSO'],
+          ['Files', 'S3, R2 or the disk'],
+          ['Jobs', 'every few minutes or at a time of day'],
+          ['Admin', 'all of it at /admin'],
+        ],
+        saved: 'saved',
+        line: 'line {n}/{total}',
+        pause: 'Stop the config building',
+        play: 'Build the config again',
+      },
     },
     stack: {
       label: 'Runs with',
+      groups: ['Frameworks', 'Runtimes', 'Hosts', 'Databases', 'Files & backups'],
+      hosts: 'Choosing a host',
+      pause: 'Stop the logos moving',
+      play: 'Move the logos again',
       downloads: 'npm downloads in total',
       releases: 'releases since 1.0 on 17 Oct',
       tests: 'tests on every pull request',
@@ -150,10 +222,30 @@ export const HOME_COPY: Record<Locale, HomeCopy> = {
         ['Mount the admin and API', 'Two route handlers serve `/admin` and `/api/cms`.'],
         ['Read it in a Server Component', '`getEasyCMS()` returns documents typed from your config.'],
       ],
+      notes: [
+        [
+          ['English and Thai', 'Title and body are stored in each language.'],
+          ['Drafts, history, schedule', 'Save a draft, restore an old version, publish later.'],
+          ['Validation', 'Title is required. The admin form and the API both check it.'],
+          ['A slug from the title', 'URL-safe and unique in posts.'],
+          ['SEO fields', 'Title, description and share image, with a search preview.'],
+        ],
+        [
+          ['The admin at /admin', 'Forms, lists and roles, built from your config.'],
+          ['The API at /api/cms', 'REST for every collection, with the same access rules.'],
+          ['Written for you', '`npx create-easy-cms` creates these files and wraps your Next config.'],
+        ],
+        [
+          ['No HTTP', 'The Local API reads in your server code.'],
+          ['Typed with no build step', 'Slugs and field names come from `defineConfig`.'],
+          ['post.title is a string', 'From the field you declared, not a guess.'],
+        ],
+      ],
+      gets: [['/admin forms', 'validation', 'types'], ['/admin', '/api/cms'], ['Local API', 'typed documents']],
+      labels: { steps: 'Setup steps', notes: 'Notes', lines: 'lines' },
       comments: {
         routes: 'your Next config',
         page: 'post.title: string, typed from your config',
-        hero: 'bookings: admin, REST, typed API and jobs from here',
       },
     },
     admin: {
@@ -169,14 +261,21 @@ export const HOME_COPY: Record<Locale, HomeCopy> = {
         ['audit', 'Audit log', 'Who changed what and when, signed so tampering shows.', '✓ Signatures verified'],
         ['backups', 'Backups', 'Scheduled to S3 or Google Drive, restored in a click.', '✓ Backup finished'],
       ],
+      try: 'Try the admin in your browser',
+      tryNote: 'No sign-up. Pick a template, edit its config and the admin follows.',
       language: 'Admin language',
       larger: 'See this screen larger',
       close: 'Close',
     },
     runtimes: {
       eyebrow: 'Multi-runtime',
-      title: 'Pick where it runs.',
-      text: 'The same config runs on a single VPS, on Vercel, at the edge on Cloudflare Workers or across many containers. Choose by the job.',
+      title: 'One config.',
+      accent: 'Every runtime.',
+      text: 'The same file runs on Node.js, Bun or Deno, on Vercel, at the edge on Cloudflare Workers or across many containers. In the config, only the database and the file storage change.',
+      core: 'one config',
+      count: (n) => `${n} runtimes`,
+      pause: 'Stop moving through the runtimes',
+      play: 'Move through the runtimes again',
       options: [
         ['vps', 'A company site on one VPS', 'SQLite and the disk · Node.js or Bun', 'deploy/vps'],
         ['vercel', 'A Next.js app on Vercel', 'Neon or Turso · Vercel Blob', 'deploy/vercel'],
@@ -216,6 +315,24 @@ export const HOME_COPY: Record<Locale, HomeCopy> = {
           ['spark', 'AI and agents', 'Claude, GPT or Gemini for alt text and translation; an MCP server for agents (preview).', 'ai'],
         ]],
       ],
+      core: {
+        hint: 'Pick a line',
+        count: '{n} of {total} on',
+        oneFile: 'one file',
+        linesLabel: 'The config, a line per feature: pick one to see what it turns on',
+        groupsLabel: 'Feature groups',
+        pause: 'Pause the tour',
+        play: 'Play the tour',
+        demo: {
+          email: 'email',
+          password: 'password',
+          signIn: 'Sign in',
+          migration: 'a migration to review',
+          writeAi: 'Write with AI',
+          writtenByAi: 'Written by AI',
+          undo: 'Undo',
+        },
+      },
     },
     compare: {
       eyebrow: 'Compare',
@@ -224,6 +341,7 @@ export const HOME_COPY: Record<Locale, HomeCopy> = {
       text: 'Team features without an enterprise plan, a schema you review in pull requests, and no second server to run. Four things developers ask for, checked against each product’s own site.',
       caption: 'Easy CMS next to Payload, Strapi, Directus and WordPress',
       pick: 'Our pick',
+      pickLabel: 'Compare with',
       marks: { yes: 'Yes', part: 'Partly', no: 'No', unknown: 'Not confirmed' },
       rows: [
         { title: 'SSO, roles and an audit log, free', sub: 'What teams pay for first.', cells: [
@@ -250,14 +368,38 @@ export const HOME_COPY: Record<Locale, HomeCopy> = {
     },
     ai: {
       eyebrow: 'AI-ready',
-      title: 'Your AI assistant can write it.',
-      text: 'The config is typed TypeScript and the docs ship as `llms.txt`, so Claude Code, Cursor or Copilot write collections, access rules and hooks that compile. Agents reach the data through MCP, under the same roles as people.',
+      title: 'Your AI writes it.',
+      accent: 'And works in it.',
+      text: 'The config is typed TypeScript and the docs ship as `llms.txt`, so Claude Code, Cursor or Copilot write collections, access rules and hooks that compile. Through MCP they work with your content too, only as far as their API key allows.',
       worksWith: 'Works with',
       open: 'Open llms.txt',
-      you: 'You',
-      prompt: 'Add a bookings collection: customer, service, start time and status. Front desk can create and change bookings; only admins delete them.',
-      added: '+ 14 lines',
-      replay: 'Replay',
+      connect: 'Connect an assistant',
+      duo: {
+        you: 'You',
+        prompt: 'Add a bookings collection: customer, service, start time and status. Front desk can create and change bookings; only admins delete them.',
+        tabs: [
+          ['Writes the config', 'typed · reads llms.txt'],
+          ['Works the content', 'MCP plugin · experimental'],
+        ],
+        tabsLabel: 'What the assistant does',
+        writing: 'writing',
+        added: '+ 14 lines',
+        connected: 'connected',
+        context: 'context',
+        work: {
+          ask: 'Move Ann’s 2 pm booking to 4 pm.',
+          name: 'ann',
+          customer: '1 customer',
+          booking: '1 booking, today at 14:00',
+          saved: 'saved',
+          same: 'same hooks and access rules as the admin',
+          call: 'tool call',
+          notOffered: 'not offered',
+          blocked: 'The key can’t delete, so the assistant never sees this tool.',
+        },
+        pause: 'Stop the assistant demo',
+        play: 'Play the assistant demo',
+      },
     },
     levels: {
       eyebrow: 'Roadmap',
@@ -274,14 +416,37 @@ export const HOME_COPY: Record<Locale, HomeCopy> = {
       eyebrow: 'Proven in production',
       title: 'Fast at a million documents. Stable since 1.0.',
       text: 'Every night a load test runs Easy CMS against 1,000,000 posts. The times are p95: 95% of requests finish faster.',
-      stats: [
-        ['1,000,000', '', 'posts in one collection'],
-        ['27', 'ms', 'a post by id or slug'],
-        ['37', 'ms', 'the next page by cursor, however deep'],
-        ['79', 'ms', 'Thai text search with a trigram index'],
+      chart: { title: 'p95 at 1,000,000 posts', p95: 'p95', p50: 'p50', perSecond: 'req/s' },
+      fast: [
+        ['By id or slug', 990, 23, 27],
+        ['By id, unchanged (304)', 1165, 19, 25],
+        ['First page of a list', 610, 32, 36],
+        ['Cursor page, deep in the list', 583, 34, 37],
+        ['Filter by hasMany, sort by number', 456, 34, 43],
+        ['Thai like search, trigram index', 347, 58, 79],
+        ['Admin list with drafts', 302, 66, 73],
+        ['Save a draft (with a version)', 231, 84, 104],
       ],
-      setup: 'Easy CMS 1.15 · median of 3 runs · Postgres 17 · GitHub runner, 4 cores · 20 requests at once · 28 Oct 2026',
-      limits: 'Not everything is fast yet: a page picked by number deep in the list takes seconds (use `cursor` instead), and so do queries inside blocks. The full results list them.',
+      slowTitle: 'Not fast yet at this size',
+      more: 'All {n} timings, what is slow and the nightly test',
+      less: 'Show less',
+      slow: [
+        ['Random page among 100,000', '6.8 s'],
+        ['Same, without totals', '7.3 s'],
+        ['Inside blocks', '6.0 s'],
+        ['like search for 1 to 3 digits', '3.4 s'],
+        ['Filter by relationship, sort by date', '1.8 s'],
+      ],
+      slowNote: 'Use `cursor` instead of deep page numbers, and keep queries inside blocks off public pages.',
+      nightly: {
+        title: 'Checked every night',
+        steps: [
+          'Seed **1,000,000 posts** and run 200 editors for two minutes.',
+          'Time **each kind of request** on its own for ten seconds.',
+          'Compare with the last good night: **25% slower fails**.',
+        ],
+      },
+      setup: 'Easy CMS 1.15 · 28 Oct 2026 · median of 3 runs · Postgres 17 · GitHub runner, 4 cores · 20 requests at once',
       link: 'All results and how they are measured',
       page: 'databases#at-1000000-posts',
     },
@@ -300,32 +465,73 @@ export const HOME_COPY: Record<Locale, HomeCopy> = {
       ],
     },
     final: {
-      title: 'Build the backend once. Ship any app on it.',
+      title: 'Build the backend once.',
+      accent: 'Ship any app on it.',
       text: 'Scaffold a project with Easy CMS in about a minute. It is MIT licensed and runs on your own infrastructure.',
       guide: 'Get started',
       source: 'Star on GitHub',
+      // guide/studio.md, "Start from a template".
+      apps: {
+        label: 'Start from an app',
+        all: 'All ten in Studio',
+        tryIt: 'Try it in Studio',
+        apps: {
+          blog: ['Blog', 'Drafts, categories, the SEO plugin.'],
+          company: ['Company website', 'Pages laid out from blocks, a global, the SEO plugin.'],
+          shop: ['Online shop', 'Products, customers, orders with their lines; orders to ship and the month’s sales on the dashboard.'],
+          booking: ['Booking', 'A front desk: today’s queue and requests to confirm on the dashboard, the day’s calendar for the Reception role.'],
+          crm: ['CRM', 'Deals through a pipeline (a state machine on a board), each salesperson’s numbers on the dashboard.'],
+          jobs: ['Job board', 'Positions and applications with access rules, a board by stage where the Recruiter role starts.'],
+          restaurant: ['Restaurant', 'A menu in Thai and English.'],
+          courses: ['Online courses', 'Courses, lessons, instructors, students; students and lessons counted on the dashboard.'],
+          'real-estate': ['Real estate', 'Listings with groups, agents, enquiries; this week’s enquiries on the dashboard.'],
+          saas: ['Multi-tenant SaaS', 'Each customer sees only its own projects; open tasks and projects due soon on the dashboard.'],
+        },
+      },
     },
     copy: 'Copy',
     copied: 'Copied',
   },
   th: {
     meta: {
-      title: 'Easy CMS: ไฟล์ TypeScript เดียว ได้ backend ครบ',
+      title: 'Easy CMS: headless CMS แบบ TypeScript สำหรับ Next.js และ Nuxt',
       description:
-        'กำหนดข้อมูล สิทธิ์ และ logic ใน config TypeScript ไฟล์เดียว Easy CMS ให้ฐานข้อมูล API ที่มี type และ REST การล็อกอิน ไฟล์ งานเบื้องหลัง และหน้า admin ที่ลูกค้าใช้ได้เอง เป็น MIT',
+        'headless CMS และ backend โอเพนซอร์สใน config TypeScript ไฟล์เดียว ได้ฐานข้อมูล API ที่มี type ล็อกอิน ไฟล์ งานเบื้องหลัง และหน้า admin ที่ลูกค้าใช้เองได้',
+      ogAlt: 'Easy CMS: ไฟล์ TypeScript เดียว ได้ backend ครบ headless CMS สำหรับ Next.js และ Nuxt',
     },
     docs: '/th/docs',
     hero: {
       title: 'ไฟล์ TypeScript เดียว',
       accent: 'ได้ backend ครบ',
-      lede: 'กำหนดข้อมูล สิทธิ์ และ logic ใน `easy-cms.config.ts` แล้วได้ฐานข้อมูล API ที่มี type และ REST การล็อกอิน ไฟล์ งานเบื้องหลัง และหน้า admin ที่ `/admin`',
+      lede: 'headless CMS และ backend สำหรับ Next.js, Nuxt หรือรันเป็น server ของตัวเอง กำหนดข้อมูล สิทธิ์ และ logic ใน `easy-cms.config.ts` แล้วได้ฐานข้อมูล API ที่มี type และ REST การล็อกอิน ไฟล์ งานเบื้องหลัง และหน้า admin ที่ `/admin`',
       start: 'เริ่มใช้งาน',
       studio: 'ลองในเบราว์เซอร์',
       star: 'ให้ดาวบน GitHub',
       meta: ['MIT license', 'Next.js · Nuxt · Standalone', 'Admin ภาษาไทยและอังกฤษ', 'เทมเพลต CRM และระบบจอง'],
+      build: {
+        live: 'ไฟล์เดียว',
+        chips: ['ฐานข้อมูล', 'Typed API · REST', 'ล็อกอิน · SSO', 'ไฟล์', 'งานเบื้องหลัง'],
+        chipsLabel: 'ดู config ถึงบรรทัดนั้น',
+        captions: [
+          ['ฐานข้อมูล', 'Postgres หรือ SQLite'],
+          ['Collections', 'API ที่มี type, REST และหน้ารายการ'],
+          ['ล็อกอิน', 'รหัสผ่านและ SSO'],
+          ['ไฟล์', 'S3, R2 หรือดิสก์'],
+          ['งานเบื้องหลัง', 'ทุกกี่นาที หรือตามเวลาของวัน'],
+          ['Admin', 'ทั้งหมดที่ /admin'],
+        ],
+        saved: 'บันทึกแล้ว',
+        line: 'บรรทัด {n}/{total}',
+        pause: 'หยุดการสร้าง config',
+        play: 'สร้าง config อีกครั้ง',
+      },
     },
     stack: {
       label: 'ใช้ได้กับ',
+      groups: ['เฟรมเวิร์ก', 'รันไทม์', 'โฮสต์', 'ฐานข้อมูล', 'ไฟล์และแบ็กอัป'],
+      hosts: 'เลือกที่โฮสต์',
+      pause: 'หยุดโลโก้ที่เลื่อนอยู่',
+      play: 'ให้โลโก้เลื่อนต่อ',
       downloads: 'ดาวน์โหลดจาก npm ทั้งหมด',
       releases: 'release ตั้งแต่ 1.0 เมื่อ 17 ต.ค.',
       tests: 'test ที่รันทุก pull request',
@@ -341,10 +547,30 @@ export const HOME_COPY: Record<Locale, HomeCopy> = {
         ['ติดตั้ง admin และ API', 'route handler สองตัวให้บริการ `/admin` และ `/api/cms`'],
         ['อ่านใน Server Component', '`getEasyCMS()` คืนเอกสารที่มี type ตาม config ของคุณ'],
       ],
+      notes: [
+        [
+          ['ไทยและอังกฤษ', 'title และ body เก็บแยกตามภาษา'],
+          ['ฉบับร่าง ประวัติ ตั้งเวลา', 'บันทึกฉบับร่าง กู้ version เก่า และตั้งเวลาเผยแพร่'],
+          ['การตรวจข้อมูล', 'ต้องกรอก title ทั้งฟอร์มใน admin และ API ตรวจให้'],
+          ['slug จาก title', 'ใช้ใน URL ได้ และไม่ซ้ำกันใน posts'],
+          ['ช่อง SEO', 'title, description และรูปสำหรับแชร์ พร้อมตัวอย่างผลค้นหา'],
+        ],
+        [
+          ['admin ที่ /admin', 'ฟอร์ม รายการ และสิทธิ์ สร้างจาก config ของคุณ'],
+          ['API ที่ /api/cms', 'REST ของทุก collection ใช้กฎสิทธิ์ชุดเดียวกัน'],
+          ['สร้างให้อัตโนมัติ', '`npx create-easy-cms` สร้างไฟล์เหล่านี้และครอบ config ของ Next ให้'],
+        ],
+        [
+          ['ไม่ผ่าน HTTP', 'Local API อ่านข้อมูลในโค้ดฝั่ง server โดยตรง'],
+          ['มี type โดยไม่ต้อง build', 'ชื่อ collection และ field มาจาก `defineConfig`'],
+          ['post.title เป็น string', 'มาจาก field ที่คุณประกาศไว้ ไม่ต้องเดา'],
+        ],
+      ],
+      gets: [['ฟอร์มใน /admin', 'การตรวจข้อมูล', 'type'], ['/admin', '/api/cms'], ['Local API', 'เอกสารที่มี type']],
+      labels: { steps: 'ขั้นตอนการติดตั้ง', notes: 'คำอธิบาย', lines: 'บรรทัด' },
       comments: {
         routes: 'config ของ Next',
         page: 'post.title: string มี type จาก config',
-        hero: 'bookings: ได้ admin, REST, API ที่มี type และงานเบื้องหลังจากตรงนี้',
       },
     },
     admin: {
@@ -360,14 +586,21 @@ export const HOME_COPY: Record<Locale, HomeCopy> = {
         ['audit', 'Audit log', 'ใครแก้อะไรเมื่อไร ลงลายเซ็นไว้ ถ้ามีคนแก้ประวัติจะรู้ทันที', '✓ ตรวจสอบแล้ว'],
         ['backups', 'Backup', 'ตั้งเวลาไป S3 หรือ Google Drive กู้คืนได้ในคลิกเดียว', '✓ Backup เสร็จแล้ว'],
       ],
+      try: 'ลองหน้า admin ในเบราว์เซอร์',
+      tryNote: 'ไม่ต้องสมัคร เลือก template แล้วแก้ config หน้า admin จะเปลี่ยนตาม',
       language: 'ภาษาของหน้า admin',
       larger: 'ดูหน้าจอนี้แบบใหญ่',
       close: 'ปิด',
     },
     runtimes: {
       eyebrow: 'หลาย runtime',
-      title: 'เลือกได้ว่าจะรันที่ไหน',
-      text: 'config เดียวกันรันได้ทั้งบน VPS เครื่องเดียว บน Vercel ที่ edge บน Cloudflare Workers หรือกระจายหลาย container เลือกตามงาน',
+      title: 'config เดียว',
+      accent: 'รันได้ทุก runtime',
+      text: 'ไฟล์เดียวกันรันได้ทั้งบน Node.js, Bun หรือ Deno บน Vercel ที่ edge บน Cloudflare Workers หรือกระจายหลาย container ใน config ต่างกันแค่ฐานข้อมูลกับที่เก็บไฟล์',
+      core: 'config เดียว',
+      count: (n) => `${n} runtime`,
+      pause: 'หยุดสลับ runtime',
+      play: 'สลับ runtime ต่อ',
       options: [
         ['vps', 'เว็บบริษัทบน VPS เครื่องเดียว', 'SQLite และดิสก์ · Node.js หรือ Bun', 'deploy/vps'],
         ['vercel', 'แอป Next.js บน Vercel', 'Neon หรือ Turso · Vercel Blob', 'deploy/vercel'],
@@ -407,6 +640,24 @@ export const HOME_COPY: Record<Locale, HomeCopy> = {
           ['spark', 'AI และ agent', 'Claude, GPT หรือ Gemini เขียน alt text และแปลภาษา พร้อม MCP server สำหรับ agent (preview)', 'ai'],
         ]],
       ],
+      core: {
+        hint: 'เลือกบรรทัด',
+        count: 'เปิด {n} จาก {total}',
+        oneFile: 'ไฟล์เดียว',
+        linesLabel: 'config บรรทัดละฟีเจอร์ เลือกบรรทัดเพื่อดูว่ามันเปิดอะไร',
+        groupsLabel: 'กลุ่มฟีเจอร์',
+        pause: 'หยุดทัวร์',
+        play: 'เล่นทัวร์',
+        demo: {
+          email: 'อีเมล',
+          password: 'รหัสผ่าน',
+          signIn: 'ล็อกอิน',
+          migration: 'migration ให้ review',
+          writeAi: 'เขียนด้วย AI',
+          writtenByAi: 'เขียนโดย AI',
+          undo: 'เลิกทำ',
+        },
+      },
     },
     compare: {
       eyebrow: 'เปรียบเทียบ',
@@ -415,6 +666,7 @@ export const HOME_COPY: Record<Locale, HomeCopy> = {
       text: 'ฟีเจอร์สำหรับทีมโดยไม่ต้องซื้อแพ็กเกจ enterprise schema ที่ review ใน pull request ได้ และไม่ต้องดูแล server ตัวที่สอง สี่เรื่องที่นักพัฒนาถาม ตรวจจากเว็บของแต่ละผลิตภัณฑ์เอง',
       caption: 'Easy CMS เทียบกับ Payload, Strapi, Directus และ WordPress',
       pick: 'ตัวเลือกของเรา',
+      pickLabel: 'เทียบกับ',
       marks: { yes: 'ได้', part: 'ได้บางส่วน', no: 'ไม่ได้', unknown: 'ยังยืนยันไม่ได้' },
       rows: [
         { title: 'SSO บทบาท และ audit log ฟรี', sub: 'สิ่งแรกที่ทีมต้องจ่ายเงิน', cells: [
@@ -441,14 +693,38 @@ export const HOME_COPY: Record<Locale, HomeCopy> = {
     },
     ai: {
       eyebrow: 'พร้อมสำหรับ AI',
-      title: 'ผู้ช่วย AI ของคุณเขียนให้ได้',
-      text: 'config เป็น TypeScript ที่มี type และ docs มีเป็น `llms.txt` Claude Code, Cursor หรือ Copilot จึงเขียน collection กฎสิทธิ์ และ hook ที่ compile ผ่าน ส่วน agent เข้าถึงข้อมูลผ่าน MCP ภายใต้บทบาทเดียวกับคน',
+      title: 'ผู้ช่วย AI เขียนให้ได้',
+      accent: 'และทำงานในระบบได้ด้วย',
+      text: 'config เป็น TypeScript ที่มี type และ docs มีเป็น `llms.txt` Claude Code, Cursor หรือ Copilot จึงเขียน collection กฎสิทธิ์ และ hook ที่ compile ผ่าน และผ่าน MCP ก็ทำงานกับเนื้อหาของคุณได้ด้วย เท่าที่ API key อนุญาตเท่านั้น',
       worksWith: 'ใช้ได้กับ',
       open: 'เปิด llms.txt',
-      you: 'คุณ',
-      prompt: 'เพิ่ม collection bookings มีลูกค้า บริการ เวลาเริ่ม และสถานะ ให้หน้าเคาน์เตอร์สร้างและแก้การจองได้ แต่ลบได้เฉพาะ admin',
-      added: '+ 14 บรรทัด',
-      replay: 'เล่นอีกครั้ง',
+      connect: 'เชื่อมต่อผู้ช่วย AI',
+      duo: {
+        you: 'คุณ',
+        prompt: 'เพิ่ม collection bookings มีลูกค้า บริการ เวลาเริ่ม และสถานะ ให้หน้าเคาน์เตอร์สร้างและแก้การจองได้ แต่ลบได้เฉพาะ admin',
+        tabs: [
+          ['เขียน config', 'มี type · อ่าน llms.txt'],
+          ['ทำงานกับเนื้อหา', 'plugin MCP · ยังทดลอง'],
+        ],
+        tabsLabel: 'สิ่งที่ผู้ช่วย AI ทำ',
+        writing: 'กำลังเขียน',
+        added: '+ 14 บรรทัด',
+        connected: 'เชื่อมต่อแล้ว',
+        context: 'อ่านจาก',
+        work: {
+          ask: 'เลื่อนนัดของคุณแอนจากบ่ายสองเป็นสี่โมงเย็น',
+          name: 'แอน',
+          customer: 'ลูกค้า 1 คน',
+          booking: 'การจอง 1 รายการ วันนี้ 14:00',
+          saved: 'บันทึกแล้ว',
+          same: 'ผ่าน hook และกฎสิทธิ์ชุดเดียวกับหน้า admin',
+          call: 'เรียก tool',
+          notOffered: 'ไม่มีให้เรียก',
+          blocked: 'key นี้ลบไม่ได้ ผู้ช่วย AI จึงไม่เห็น tool นี้เลย',
+        },
+        pause: 'หยุดตัวอย่างผู้ช่วย AI',
+        play: 'เล่นตัวอย่างผู้ช่วย AI',
+      },
     },
     levels: {
       eyebrow: 'Roadmap',
@@ -465,14 +741,37 @@ export const HOME_COPY: Record<Locale, HomeCopy> = {
       eyebrow: 'พิสูจน์แล้วบน production',
       title: 'เร็วแม้มีเอกสารล้านรายการ เสถียรตั้งแต่ 1.0',
       text: 'ทุกคืนมี load test รัน Easy CMS กับโพสต์ 1,000,000 รายการ เวลาที่แสดงเป็น p95 คือ 95% ของ request เสร็จเร็วกว่านี้',
-      stats: [
-        ['1,000,000', '', 'โพสต์ใน collection เดียว'],
-        ['27', 'ms', 'โพสต์หนึ่งรายการจาก id หรือ slug'],
-        ['37', 'ms', 'หน้าถัดไปด้วย cursor ลึกแค่ไหนก็ได้'],
-        ['79', 'ms', 'ค้นข้อความไทยด้วย trigram index'],
+      chart: { title: 'p95 ที่โพสต์ 1,000,000 รายการ', p95: 'p95', p50: 'p50', perSecond: 'req/s' },
+      fast: [
+        ['ตาม id หรือ slug', 990, 23, 27],
+        ['ตาม id ที่ไม่เปลี่ยน (304)', 1165, 19, 25],
+        ['หน้าแรกของรายการ', 610, 32, 36],
+        ['หน้าลึกๆ ด้วย cursor', 583, 34, 37],
+        ['กรองด้วย hasMany เรียงตามตัวเลข', 456, 34, 43],
+        ['ค้นข้อความไทยด้วย trigram index', 347, 58, 79],
+        ['รายการใน admin ที่มี draft', 302, 66, 73],
+        ['บันทึก draft (พร้อม version)', 231, 84, 104],
       ],
-      setup: 'Easy CMS 1.15 · ค่ามัธยฐานจาก 3 รอบ · Postgres 17 · GitHub runner 4 core · 20 request พร้อมกัน · 28 ต.ค. 2026',
-      limits: 'ยังไม่ได้เร็วทุกอย่าง: การเลือกหน้าด้วยเลขหน้าลึกๆ ใช้เวลาหลายวินาที (ใช้ `cursor` แทน) และ query ข้างใน block ก็เช่นกัน ผลทั้งหมดมีรายการไว้',
+      slowTitle: 'ที่ยังไม่เร็วที่ขนาดนี้',
+      more: 'ดูทั้ง {n} แบบ สิ่งที่ยังช้า และการทดสอบทุกคืน',
+      less: 'ย่อกลับ',
+      slow: [
+        ['สุ่มหน้าจาก 100,000 หน้า', '6.8 s'],
+        ['แบบเดียวกัน ไม่นับยอดรวม', '7.3 s'],
+        ['query ข้างใน block', '6.0 s'],
+        ['ค้น like ด้วยตัวเลข 1–3 หลัก', '3.4 s'],
+        ['กรองด้วย relationship เรียงตามวันที่', '1.8 s'],
+      ],
+      slowNote: 'ใช้ `cursor` แทนเลขหน้าลึกๆ และอย่าใช้ query ข้างใน block บนหน้าสาธารณะ',
+      nightly: {
+        title: 'ตรวจทุกคืน',
+        steps: [
+          'seed **โพสต์ 1,000,000 รายการ** แล้วให้ editor 200 คนใช้งานพร้อมกันสองนาที',
+          'จับเวลา **request แต่ละแบบ** แยกกัน แบบละสิบวินาที',
+          'เทียบกับคืนล่าสุดที่ผ่าน: **ช้าลงเกิน 25% ไม่ผ่าน**',
+        ],
+      },
+      setup: 'Easy CMS 1.15 · 28 ต.ค. 2026 · ค่ามัธยฐานจาก 3 รอบ · Postgres 17 · GitHub runner 4 core · 20 request พร้อมกัน',
       link: 'ผลทั้งหมดและวิธีวัด',
       page: 'databases#at-1000000-posts',
     },
@@ -491,10 +790,28 @@ export const HOME_COPY: Record<Locale, HomeCopy> = {
       ],
     },
     final: {
-      title: 'สร้าง backend ครั้งเดียว ใช้กับทุกแอป',
+      title: 'สร้าง backend ครั้งเดียว',
+      accent: 'ใช้กับทุกแอป',
       text: 'สร้างโปรเจกต์พร้อม Easy CMS ได้ในราวหนึ่งนาที เป็น MIT และรันบน infrastructure ของคุณเอง',
       guide: 'เริ่มใช้งาน',
       source: 'ให้ดาวบน GitHub',
+      apps: {
+        label: 'เริ่มจากแอปตัวอย่าง',
+        all: 'ดูทั้ง 10 แบบใน Studio',
+        tryIt: 'ลองใน Studio',
+        apps: {
+          blog: ['Blog', 'draft, หมวดหมู่, plugin SEO'],
+          company: ['Company website', 'หน้าเว็บที่จัดจาก block, global, plugin SEO'],
+          shop: ['Online shop', 'สินค้า ลูกค้า และคำสั่งซื้อพร้อมรายการ ออเดอร์ที่รอส่งและยอดขายเดือนนี้บนแดชบอร์ด'],
+          booking: ['Booking', 'เคาน์เตอร์ต้อนรับ: คิววันนี้และคำขอที่รอยืนยันบนแดชบอร์ด ปฏิทินรายวันสำหรับ role Reception'],
+          crm: ['CRM', 'ดีลตามขั้นตอนการขาย (state machine บนบอร์ด) ตัวเลขของ sales แต่ละคนบนแดชบอร์ด'],
+          jobs: ['Job board', 'ตำแหน่งงานและใบสมัคร พร้อมกฎสิทธิ์ บอร์ดตาม stage ซึ่ง role Recruiter เปิดมาเจอ'],
+          restaurant: ['Restaurant', 'เมนูภาษาไทยและอังกฤษ'],
+          courses: ['Online courses', 'คอร์ส บทเรียน ผู้สอน และผู้เรียน นับผู้เรียนและบทเรียนบนแดชบอร์ด'],
+          'real-estate': ['Real estate', 'ประกาศขายหรือเช่าที่ใช้ group, ตัวแทน, ข้อความสอบถาม ผู้สนใจสัปดาห์นี้บนแดชบอร์ด'],
+          saas: ['Multi-tenant SaaS', 'ลูกค้าแต่ละรายเห็นเฉพาะโปรเจกต์ของตัวเอง งานที่ค้างและโปรเจกต์ใกล้กำหนดบนแดชบอร์ด'],
+        },
+      },
     },
     copy: 'คัดลอก',
     copied: 'คัดลอกแล้ว',

@@ -106,7 +106,7 @@ export function SiteFooter({ lang = 'en' }: { lang?: 'en' | 'th' }) {
           </div>
           {COLUMNS.map((col) => (
             <div key={col.title}>
-              <h4>{col.title}</h4>
+              <h2>{col.title}</h2>
               <ul>
                 {col.links.map(([href, label]) => (
                   <li key={href}>
