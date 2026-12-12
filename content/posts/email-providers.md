@@ -17,6 +17,8 @@ That works for developers. Now picture whoever runs the site a year later, after
 
 Since 1.42.0, they can do it there. An admin connects Resend, Postmark, Brevo or any SMTP server, sends a test email, and the site switches. This post is how that works, the decisions behind it, and what it still doesn't do.
 
+I first wrote this on Easy CMS 1.48.0. Before it went up, I ran it again on 1.64.3, the version on npm now, on a small test site. I can't send real email through Resend, Postmark and Brevo from a test, so a small local stand-in for their APIs answered instead, the way the project's own tests do. Only one error message has changed since 1.48.0, and the outputs below are copied from that run.
+
 ## The code stays the default
 
 The first decision came before any provider: who wins, the code or the admin?
@@ -37,7 +39,7 @@ export default defineConfig({
 
 Whatever `email` says is what the site uses until an admin picks something else, and **Use the code's** always goes back to it. In Settings → Integrations → Email the code's adapter shows as its own card, **From the code**, described as "the default when no provider here sends". With `consoleEmail()`, that card says `console`, which is honest: in development nothing leaves the server.
 
-That honesty was a bug fix. Before 1.0.1, sending a test email from the admin with `consoleEmail()` said it was sent. It wasn't; it was printed to the server log. A live site that had forgotten its `SMTP_HOST` looked as if mail went out, until someone asked why no password links arrived. Now the test answers `{ "ok": true, "logged": true }`, the admin says **Not sent** and how to set up a real adapter, and a warning sits above the settings.
+That honesty was a bug fix. Before 1.0.1, sending a test email from the admin with `consoleEmail()` said it was sent. It wasn't; it was printed to the server log. A live site that had forgotten its `SMTP_HOST` looked as if mail went out, until someone asked why no password links arrived. Now the test answers `{ "ok": true, "logged": true }`, the admin says **Not sent to …: printed to the server log.** and how to set up a real adapter, and a warning sits above the settings.
 
 ## Three providers, three fetches
 
@@ -76,12 +78,20 @@ In the admin, connecting a provider is a short form: the API key (or the SMTP ho
 
 That line is there because of the most common way this goes wrong. You paste a working key, set the sender to `hello@yoursite.com`, and the provider refuses every email because `yoursite.com` was never verified in its dashboard. The key check passes (Resend's checks the key by listing your domains), the form saves, and the site has quietly stopped sending.
 
-So connecting doesn't switch anything. A second button does, **Send email with Resend**, and it sends a test email to the admin who pressed it, with that connection, that key and that sender. Only if the provider accepts it does the site switch. If the domain isn't verified, the provider says so, the admin sees "The test email to … wasn't sent, so nothing changed", and the code's default keeps sending.
+So connecting doesn't switch anything. A second button does, **Send email with Resend**, and it sends a test email to the admin who pressed it, with that connection, that key and that sender. Only if the provider accepts it does the site switch. If the domain isn't verified, the provider says so, the admin sees why, and the code's default keeps sending. In my run, with a sender on a domain my stand-in for Resend didn't know:
+
+```
+The test email to ann@verified.test wasn't sent, so nothing changed: Resend: The yoursite.test domain is not verified. Please, add and verify your domain on https://resend.com/domains
+```
+
+Everything after "Resend:" is what the provider answered, so with the real Resend it is Resend's own words. With the sender on the verified domain, the same button switched the site, and the test email arrived as "Easy CMS now sends email with Resend".
+
+When the provider can't be reached at all, the key check said only `fetch failed` before 1.64.3. Now it says why: `fetch failed → connect ECONNREFUSED 127.0.0.1:4399`. The test email behind **Send email with …** still says only "fetch failed", so the key check is the place to look.
 
 A few rules sit around that:
 
 - **Only admins of the whole site** can choose, and the audit log records who did.
-- **The connection that sends can't be removed or turned off.** Choose another, or the code's, first. Otherwise one click leaves the site with no email at all.
+- **The connection that sends can't be removed or turned off.** Choose another, or the code's, first: "This sends the site's email: choose another first (Integrations → Email), or go back to the code's". Otherwise one click leaves the site with no email at all.
 - **Every server follows.** The choice is stored in the database, and each server reads it again every 30 seconds, so nothing needs redeploying.
 - **Emails already waiting to be retried** go with whichever provider is in use when they are retried.
 
@@ -105,13 +115,19 @@ Each Resend, Postmark and Brevo connection shows a **webhook URL**, `<api>/admin
 | Postmark | Delivery, Bounce, Spam Complaint | URL token |
 | Brevo | Delivered, Hard bounce, Soft bounce, Complaint | URL token |
 
-The token is an HMAC of the app's `secret`, so it names the connection and can't be guessed; tokens made with earlier secrets keep working after a rotation. Resend signs its webhooks (Svix style), and when you paste the signing secret, unsigned requests and ones older than five minutes are refused.
+The token is an HMAC of the app's `secret`, so it names the connection and can't be guessed; tokens made with earlier secrets keep working after a rotation. A wrong token gets a `403`. Resend signs its webhooks (Svix style), and when you paste the signing secret, unsigned requests ("the request is not signed") and ones older than five minutes ("the signature is too old") are refused.
 
 ![How the site's email is chosen and followed: the code's default, a provider connected in the admin with an encrypted key and a verified sender, a test email before switching, then sending, the provider's webhook, the email log and the suppression list](/images/blog/email-providers/diagram-1.png)
 
 Each event marks the email in the log as **delivered**, **bounced** or **reported as spam**. A bounce that may pass, like a full mailbox, isn't kept. An address that bounced for good, or whose owner reported spam, goes on the **suppression list**, shown as **Blocked addresses** in Settings → Email, and gets no more email; the log shows those as not sent. Admins can add addresses and take them off.
 
-One exception took some thought. Someone who reported a newsletter as spam may still forget their password. Emails people ask for themselves (a password reset, an invitation, an email check) still go to an address that reported spam. They don't go to one that bounced, because it can't receive them.
+One exception took some thought. Someone who reported a newsletter as spam may still forget their password. Emails people ask for themselves (a password reset, an invitation, an email check) still go to an address that reported spam. They don't go to one that bounced, because it can't receive them. In my run, after one bounce and one spam report, the next password resets went to the address that complained, and not to the one that bounced:
+
+```
+warning: Email "Reset your password" not sent: carol@verified.test is on the suppression list (bounced)
+```
+
+A newsletter sent with `cms.sendEmail()` to the person who complained and to someone else went only to the someone else.
 
 The other choice I made on purpose: if the suppression list can't be read, the email is sent anyway, and the error is logged. Losing a password-reset email seemed worse than sending one to an address that complained once.
 
@@ -130,7 +146,7 @@ With the providers in, the page became one summary line, **Sends with** Resend, 
 - **Postmark and Brevo webhooks aren't signature-checked.** Only the secret URL token protects them. Anyone who learns that URL can mark emails as bounced and fill the suppression list. Resend's signing secret is optional too.
 - **Three providers over HTTP.** Amazon SES, Mailgun and others go through SMTP, which works but gets no delivery events, or through your own `defineEmailProvider()`.
 - **No content in the log**, by design, so no "resend this email" either.
-- **The test-email limit** (5 in 10 minutes) is counted in memory per server, so on serverless hosts it is loose.
+- **The test-email limit** (5 in 10 minutes, then "Too many test emails: try again in a few minutes") is counted in memory per server, so on serverless hosts it is loose. A restart starts the count again.
 - **File storage can't be switched from the admin yet.** ADR-0066 orders these switches by risk: backups, then email, then sign-in (which followed in 1.43.0), then storage. Storage is last because every file first has to remember which storage it is in, so old files still open after a switch.
 
 ## Try it
