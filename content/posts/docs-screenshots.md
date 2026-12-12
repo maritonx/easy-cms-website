@@ -11,6 +11,8 @@ The Easy CMS docs have an admin screenshot on 22 pages, 35 of them, in English a
 
 That is 120 image files. I have taken none of them by hand. They come from one command, `pnpm docs:screenshots`, which starts a real admin on a throwaway database, fills it with content, and photographs it. This post is how that script works, how it photographs AI features without calling an AI, how the website picks up the images, and what still goes wrong.
 
+I first wrote this on Easy CMS 1.48.0. Before it went up, I ran the script again on the repository at 1.64.3, the version on npm now. It stopped after the fifth picture. That run is near the end, in "Running it again on 1.64.3", and it makes the last section's point better than I did.
+
 ## Why not take them by hand
 
 A Thai-first admin doubles every screenshot, and a dark theme doubles it again. One screen means four pictures, and they have to agree with each other: the same post open, the same menu, the same counts.
@@ -28,7 +30,7 @@ pnpm build
 pnpm docs:screenshots
 ```
 
-![The screenshot pipeline: the script seeds a Nuxt example and a Next.js example with a mock Anthropic API, photographs each screen in English and Thai, light and dark, and writes 120 WebP files to website/public/screenshots; the docs in the repository use them from main, while easycms.dev copies them from the commit of the latest npm release, so a new screenshot is missing there until the next release](/images/blog/docs-screenshots/diagram-1.png)
+![The screenshot pipeline: the script seeds a Nuxt example and a Next.js example with a mock Anthropic API, photographs each screen in English and Thai, light and dark, and writes 120 WebP files to website/public/screenshots; the repository builds its docs from main only to check them, while easycms.dev, where people read the docs, copies the images from the commit of the latest npm release, so a new screenshot is missing there until the next release](/images/blog/docs-screenshots/diagram-1.png)
 
 **1. Start an app nobody else uses.** It starts the Nuxt example blog with `nuxi dev` on port 3210, with a SQLite file in a temporary folder and a random `EASY_CMS_SECRET`. It also starts a mock OpenID Connect provider from the `auth-oauth` package's tests, so the single sign-on screens have a "Company SSO" button that works. When the script ends, it stops every process and deletes the temporary folder.
 
@@ -78,6 +80,8 @@ In the repository, the docs are a VitePress site, and a page asks for a screensh
 
 The component builds the file name from the page's language and the reader's theme, `forms-th-dark.webp` for a Thai reader in dark mode, and sets `width="1440" height="900"` so the page doesn't jump while the image loads.
 
+Until 20 November 2026, the Docs workflow also published that VitePress site on GitHub Pages, built from `main`, so a new screenshot showed there at once. Now the workflow builds it only to catch dead links and broken pages, and GitHub Pages sends each old address to the same page on easycms.dev. The docs are read in one place.
+
 easycms.dev is a separate Next.js project. It doesn't run VitePress; it renders the same Markdown with its own renderer, which turns each `<Screenshot>` into two images, one shown in dark mode and one in light. Its home page also uses a few screenshots directly, in a panel that switches between admin screens.
 
 ## The website takes the commit of the release
@@ -94,18 +98,52 @@ On 13 November 2026 I added two screenshots, `ai` and `integrations`, in all fou
 
 There is an escape hatch for this. A `docs-ref.txt` file in the website repository names a commit to use instead, as long as GitHub says it is ahead of the released commit; once a release includes it, the script ignores it and says to delete the file. It was used once, on 17 October 2026, for a WordPress migration guide merged after 1.0.0, and removed with 1.0.1 the same day. For the screenshots I chose the release instead, because a pinned commit would also have brought every unreleased docs change with it.
 
+## Running it again on 1.64.3
+
+The screenshots were last retaken on 13 November 2026, for the AI pictures. On 12 December I ran the script as it is, on a separate checkout of `main` at 1.64.3. It wrote five files and stopped:
+
+```
+  dashboard-en-light.webp
+  posts-en-light.webp
+  calendar-en-light.webp
+  edit-en-light.webp
+  seo-en-light.webp
+page.waitForLoadState: Timeout 30000ms exceeded.
+```
+
+After the SEO tab, the script waits for the network to go quiet (`networkidle`) before it opens ⌘K. That doesn't happen any more. Since 1.48.0, the edit page of a collection with `realtime: true` keeps a stream open to the server, to show other people's saves, and the same release turned `realtime` on for the posts in both examples. When the wait gave up, the only request still open was that stream:
+
+```
+http://localhost:3210/api/cms/realtime?s=posts%2F1%3Fdraft%3Dtrue%26depth%3D0
+```
+
+So the script hasn't been able to finish since 1.48.0, the version this post was first written on, and nothing told me, because nothing runs it.
+
+For my run only, I replaced that wait with a wait for the ⌘K button. The next stop was the kind the script is there to catch:
+
+```
+locator.click: Timeout 30000ms exceeded.
+  - waiting for getByRole('button', { name: 'การจัดการ แบรนด์' })
+```
+
+In 1.62.0 the Thai admin stopped putting a space before a name filled into a label when both sides are Thai: "การจัดการ {name}" with แบรนด์ is now "การจัดการแบรนด์". An English name keeps its space ("เพิ่ม Post"). The script's Thai dictionary had two labels written the old way. With those two changed as well, the run finished: 120 files in 3 minutes 40 seconds. Two of those minutes were four 30-second waits for the network on the Next.js edit page, which I let run out.
+
+The new pictures show what the docs are missing. The dashboard in the repository still says "Easy CMS 1.25.0": 96 of the 120 files are from the 30 October run. In the new one, the tiles are grouped under their menu groups (1.58.0). And the contact form on the example site now has a cookie banner over its bottom, from the analytics plugin the Nuxt example got on 23 November. The end-to-end tests turn it off with `CONSENT_BANNER=off`; the screenshot script doesn't.
+
+I didn't commit any of this. The three changes were for my run only, so the docs still show the October admin.
+
 ## What isn't automatic yet
 
 The title says "one command", not "automatic", on purpose.
 
-- **No workflow runs it.** CI runs the end-to-end tests on every pull request, but not the screenshot script. `CONTRIBUTING.md` asks for `pnpm docs:screenshots` after admin changes, and I run it on my machine. If I forget, the docs show an older admin until someone notices.
+- **No workflow runs it.** CI runs the end-to-end tests on every pull request, but not the screenshot script. `CONTRIBUTING.md` asks for `pnpm docs:screenshots` after admin changes, and I run it on my machine. If I forget, the docs show an older admin until someone notices. On 1.64.3 that had been a month, and the script itself no longer finished.
 - **There is no ADR for it.** The decisions live in the script's comments, in `CONTRIBUTING.md` and in `fetch-docs.mjs`. That is fine while one person runs it, and not fine once more people do.
 - **The images are reviewed by eye.** A run rewrites all 120 files. Some change because the admin changed, and some because a date moved. The seeded posts are dated relative to today, so the calendar always shows the current month with posts on it, which also means the calendar shot is different every month. There's no pixel diff that says which changes matter.
-- **Not everything is a perfect match.** The example blog's public pages have no dark theme, so the "dark" pictures of the form on a site page look like the light ones. And the content's default language is Thai, so lists in the English screenshots show Thai titles. That is true to how the example is set up, but it surprises English readers.
-- **Waits are partly guesses.** Every shot waits for a real element, and then 400 ms more for transitions. That number came from trying, not from anything the admin reports.
+- **Not everything is a perfect match.** The example blog's public pages have no dark theme, so the "dark" pictures of the form on a site page look like the light ones. And the content's default language is Thai, so lists in the English screenshots show Thai titles. That is true to how the example is set up, but it surprises English readers. And since the Nuxt example got its cookie banner, the form pictures have the banner too.
+- **Waits are partly guesses.** Every shot waits for a real element, and then 400 ms more for transitions. That number came from trying, not from anything the admin reports. Four steps also wait for the network to go quiet, which a page with a live stream never does.
 
 ## What I'd tell anyone doing this
 
-If your docs have screenshots of your own app, a script that seeds it and photographs it pays for itself on the first redesign. Seed through your public API, so the data is shaped like real data. Find elements by role and accessible name, in every language you ship, so the script doubles as a check that those names exist. Mock any outside service that answers differently each time, and share that mock with your end-to-end tests, so it can't drift away from the real one unnoticed. And decide where the website takes its images from before you need to explain a missing one.
+If your docs have screenshots of your own app, a script that seeds it and photographs it pays for itself on the first redesign. Seed through your public API, so the data is shaped like real data. Find elements by role and accessible name, in every language you ship, so the script doubles as a check that those names exist. Mock any outside service that answers differently each time, and share that mock with your end-to-end tests, so it can't drift away from the real one unnoticed. Decide where the website takes its images from before you need to explain a missing one. And run the script somewhere it fails out loud, like CI, or it will stop working without telling you, as mine did.
 
 The screenshots are in the [Forms guide](/docs/forms), [Roles](/docs/roles) and most other pages of the [docs](/docs). The project is heading toward a whole TypeScript backend, which I wrote about in [Easy CMS is not just a CMS](/blog/more-than-a-cms). If you have a better way to review 120 changed images than looking at them, or you'd like the script to run in CI, tell me in [GitHub discussions](https://github.com/maritonx/easy-cms/discussions).
