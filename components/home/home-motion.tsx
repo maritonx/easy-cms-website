@@ -3,7 +3,7 @@
 import { useEffect } from 'react'
 
 /** Groups that rise into view one after another; each item waits a little longer than the last. */
-const GROUPS = ['.features > .feature', '.levels > li', '.faq details', '.pick', '.vs tbody tr', '.perf-stat', '.steps li']
+const GROUPS = ['.levels > li', '.faq details', '.vs tbody tr', '.pf-row']
 
 /**
  * The home page's motion, all of it optional: the page is complete without it, and nothing runs
@@ -14,21 +14,7 @@ export function HomeMotion() {
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
     const cleanups: (() => void)[] = []
 
-    // The hero's code card types in, then a caret stays on its last line.
-    const hero = document.querySelector<HTMLElement>('[data-type-lines]')
-    if (hero) {
-      const lines = Array.from(hero.querySelectorAll<HTMLElement>('.line'))
-      hero.classList.add('typing-ready')
-      const timers = lines.map((l, i) =>
-        window.setTimeout(() => {
-          l.classList.add('on')
-          if (i === lines.length - 1) l.classList.add('caret')
-        }, 500 + (i + 1) * 160),
-      )
-      cleanups.push(() => timers.forEach((t) => window.clearTimeout(t)))
-    }
-
-    // A soft light follows the pointer across the hero and the feature cards.
+    // A soft light follows the pointer across the hero.
     const follow = (el: HTMLElement, x: string, y: string) => {
       const move = (e: PointerEvent) => {
         const r = el.getBoundingClientRect()
@@ -40,7 +26,6 @@ export function HomeMotion() {
     }
     const heroSection = document.querySelector<HTMLElement>('.hero')
     if (heroSection) follow(heroSection, '--hx', '--hy')
-    document.querySelectorAll<HTMLElement>('.feature').forEach((f) => follow(f, '--x', '--y'))
 
     // Reveal what starts below the fold.
     const io = new IntersectionObserver(
@@ -71,12 +56,14 @@ export function HomeMotion() {
           if (!en.isIntersecting) continue
           counts.unobserve(en.target)
           const node = en.target.firstChild
-          const end = Number(node?.textContent?.replace(/,/g, ''))
+          // A number, then anything after it that stays as it is ("1,200+").
+          const [, digits = '', rest = ''] = node?.textContent?.match(/^([\d,]+)(.*)$/) ?? []
+          const end = Number(digits.replace(/,/g, ''))
           if (!node || !end) continue
           const t0 = performance.now()
           const tick = (t: number) => {
             const k = Math.min(1, (t - t0) / 900)
-            node.textContent = Math.round(end * (1 - (1 - k) ** 3)).toLocaleString('en-US')
+            node.textContent = Math.round(end * (1 - (1 - k) ** 3)).toLocaleString('en-US') + rest
             if (k < 1) requestAnimationFrame(tick)
           }
           requestAnimationFrame(tick)
@@ -84,7 +71,7 @@ export function HomeMotion() {
       },
       { threshold: 0.6 },
     )
-    document.querySelectorAll('.perf-stat dd').forEach((dd) => counts.observe(dd))
+    document.querySelectorAll('.proof dd').forEach((dd) => counts.observe(dd))
     cleanups.push(() => counts.disconnect())
 
     return () => cleanups.forEach((c) => c())

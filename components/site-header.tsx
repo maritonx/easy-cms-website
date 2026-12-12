@@ -2,17 +2,26 @@
 
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { useEffect, useState } from 'react'
-import { DEMO_URL, GITHUB_URL, localeOf, NAV, otherLanguagePath, TRY_ONLINE, VERSION } from '@/lib/site'
-import { GitHubIcon, Logo } from './icons'
+import { useEffect, useRef, useState } from 'react'
+import type { NavMenu } from '@/lib/nav-menu'
+import { DEMO_URL, GITHUB_URL, otherLanguagePath, TRY_ONLINE, VERSION } from '@/lib/site'
+import { ArrowIcon, GitHubIcon, GlobeIcon, Logo } from './icons'
+import { MainNav } from './nav/main-nav'
+import { MobileMenu } from './nav/mobile-menu'
+import { useNavPosts } from './nav/use-nav-posts'
 import { SearchDialog } from './search-dialog'
 import { ThemeToggle } from './theme-toggle'
-import { WhyMenu } from './why/why-menu'
 
-export function SiteHeader() {
+/**
+ * The header: the logo, the menu in a track in the middle, and the tools. At the top of a page it
+ * has no background; once the page scrolls it becomes a floating capsule. Below 1200px the menu
+ * folds behind a button; it closes on a new page and on Escape.
+ */
+export function SiteHeader({ menu }: { menu: NavMenu }) {
   const pathname = usePathname()
-  const locale = localeOf(pathname)
-  // Below 1100px the menu folds behind a button; it closes on a new page and on Escape.
+  const { locale } = menu
+  const header = useRef<HTMLElement>(null)
+  const { posts, load } = useNavPosts(locale)
   const [open, setOpen] = useState(false)
   const [shownFor, setShownFor] = useState(pathname)
   if (shownFor !== pathname) {
@@ -25,63 +34,73 @@ export function SiteHeader() {
     document.addEventListener('keydown', onKey)
     return () => document.removeEventListener('keydown', onKey)
   }, [open])
-  const menuLabel = locale === 'th' ? (open ? 'ปิดเมนู' : 'เมนู') : open ? 'Close menu' : 'Menu'
+  // The capsule: an attribute set from the scroll position, without re-rendering the header.
+  useEffect(() => {
+    const onScroll = () => header.current?.toggleAttribute('data-stuck', window.scrollY > 8)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
+
+  const toggle = () => {
+    if (!open) load()
+    setOpen((o) => !o)
+  }
+  const other = locale === 'th' ? 'EN' : 'ไทย'
+  const langLink = (
+    <Link
+      className="hdr-chip hdr-lang"
+      href={otherLanguagePath(pathname)}
+      hrefLang={locale === 'th' ? 'en' : 'th'}
+      aria-label={locale === 'th' ? 'Read in English' : 'อ่านภาษาไทย'}
+    >
+      <GlobeIcon />
+      <span>{other}</span>
+    </Link>
+  )
+  const githubLink = (
+    <a className="hdr-chip hdr-gh" href={GITHUB_URL} aria-label="GitHub">
+      <GitHubIcon />
+      <span>GitHub</span>
+    </a>
+  )
   return (
-    <header className={`site-header${open ? ' open' : ''}`}>
-      <div className="wrap">
+    <header className={`site-header${open ? ' open' : ''}`} ref={header}>
+      <div className="hdr">
         <Link className="brand" href={locale === 'th' ? '/th' : '/'} aria-label="Easy CMS home">
           <Logo />
           Easy CMS <span className="ver">v{VERSION}</span>
         </Link>
-        <nav className="nav" id="main-nav" aria-label={locale === 'th' ? 'เมนูหลัก' : 'Main'}>
-          {/* Below 1100px, where the header has no room for the button, Studio leads the menu. */}
-          {DEMO_URL && (
-            <a className="nav-try" href={DEMO_URL} data-umami-event="open-studio" data-umami-event-from="nav-menu">
-              {TRY_ONLINE[locale]}
-            </a>
-          )}
-          <WhyMenu key={pathname} locale={locale} pathname={pathname} />
-          {NAV[locale].map((item) => (
-            <Link key={item.href} href={item.href} aria-current={pathname.startsWith(item.href) ? 'page' : undefined}>
-              {item.label}
-            </Link>
-          ))}
-        </nav>
+        <MainNav menu={menu} pathname={pathname} posts={posts} loadPosts={load} />
         <div className="header-tools">
           <SearchDialog />
-          <Link
-            className="lang-pill"
-            href={otherLanguagePath(pathname)}
-            hrefLang={locale === 'th' ? 'en' : 'th'}
-            aria-label={locale === 'th' ? 'Read in English' : 'อ่านภาษาไทย'}
-          >
-            {locale === 'th' ? 'EN' : 'ไทย'}
-          </Link>
           <ThemeToggle />
-          <a className="gh-pill" href={GITHUB_URL}>
-            <GitHubIcon />
-            <span>GitHub</span>
-          </a>
+          {langLink}
+          {githubLink}
           {DEMO_URL && (
-            <a className="try-pill" href={DEMO_URL} data-umami-event="open-studio" data-umami-event-from="nav">
-              {TRY_ONLINE[locale]}
+            <a className="hdr-cta" href={DEMO_URL} data-umami-event="open-studio" data-umami-event-from="nav">
+              {TRY_ONLINE[locale]} <ArrowIcon />
             </a>
           )}
           <button
             type="button"
             className="menu-btn"
             aria-expanded={open}
-            aria-controls="main-nav"
-            aria-label={menuLabel}
-            onClick={() => setOpen((o) => !o)}
+            aria-controls="nav-drawer"
+            aria-label={open ? menu.menu.close : menu.menu.open}
+            onClick={toggle}
           >
             <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round">
-              <path className="m1" d="M4 7h16" />
-              <path className="m2" d="M4 12h16" />
-              <path className="m3" d="M4 17h16" />
+              <path className="m1" d="M5 9.5h14" />
+              <path className="m2" d="M5 14.5h14" />
             </svg>
           </button>
         </div>
+        <MobileMenu menu={menu} pathname={pathname} posts={posts} id="nav-drawer">
+          {langLink}
+          <ThemeToggle />
+          {githubLink}
+        </MobileMenu>
       </div>
     </header>
   )

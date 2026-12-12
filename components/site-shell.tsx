@@ -3,6 +3,8 @@ import { EasyAnalytics } from '@easy-cms/next/analytics'
 import { jsonLdScript, siteJsonLd } from '@easy-cms/plugin-seo'
 import { Bricolage_Grotesque, Geist, Geist_Mono, IBM_Plex_Sans_Thai } from 'next/font/google'
 import { SITE_URL } from '@/easy-cms.config'
+import { HOME_COPY, type Locale } from '@/lib/home-copy'
+import { navMenu } from '@/lib/nav-menu'
 import { GITHUB_URL, UMAMI } from '@/lib/site'
 import { ContactWidget } from './contact-widget'
 import { SiteFooter } from './site-footer'
@@ -16,23 +18,38 @@ const geistMono = Geist_Mono({ variable: '--font-geist-mono', subsets: ['latin']
 // Thai glyphs, after the Latin faces in each stack (Geist and Bricolage have none).
 const thai = IBM_Plex_Sans_Thai({ variable: '--font-thai', subsets: ['thai'], weight: ['400', '500', '600', '700'] })
 
+/** The share image for pages without their own, in each language (app/og/site). */
+export const siteImage = (locale: Locale) => ({
+  url: locale === 'th' ? '/og/site/th' : '/og/site',
+  width: 1200,
+  height: 630,
+  alt: HOME_COPY[locale].meta.ogAlt,
+})
+
+/** Open Graph for a page in `locale`; pass `url` on pages that name their own address. */
+export const siteOpenGraph = (locale: Locale, url?: string): NonNullable<Metadata['openGraph']> => ({
+  siteName: 'Easy CMS',
+  type: 'website',
+  locale: locale === 'th' ? 'th_TH' : 'en_US',
+  images: [siteImage(locale)],
+  ...(url ? { url } : {}),
+})
+
 /** Metadata every page starts from; app/(site) and app/th each add their language. */
 export const siteMetadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: 'Easy CMS: one TypeScript file, a whole backend',
+    default: HOME_COPY.en.meta.title,
     template: '%s · Easy CMS',
   },
-  description:
-    'Define data, access and logic in one TypeScript config. Easy CMS gives you a database, a typed API and REST, sign-in, files, jobs and an admin your clients can use. MIT licensed.',
-  icons: { icon: '/logo.svg' },
-  openGraph: {
-    siteName: 'Easy CMS',
-    type: 'website',
-    locale: 'en_US',
-    images: [{ url: '/og/site', width: 1200, height: 630, alt: 'Easy CMS: your Next.js app is already a CMS' }],
+  description: HOME_COPY.en.meta.description,
+  // The SVG for browsers that take one; the .ico for those that ask /favicon.ico; a PNG for iOS.
+  icons: {
+    icon: [{ url: '/logo.svg', type: 'image/svg+xml' }, { url: '/favicon.ico', sizes: '16x16 32x32 48x48' }],
+    apple: '/apple-touch-icon.png',
   },
-  twitter: { card: 'summary_large_image', images: ['/og/site'] },
+  openGraph: siteOpenGraph('en'),
+  twitter: { card: 'summary_large_image', images: [siteImage('en')] },
 }
 
 /**
@@ -63,7 +80,7 @@ export function SiteShell({ lang, children }: { lang: 'en' | 'th'; children: Rea
         <a className="skip-link" href="#content">
           {lang === 'th' ? 'ข้ามไปยังเนื้อหา' : 'Skip to content'}
         </a>
-        <SiteHeader />
+        <SiteHeader menu={navMenu(lang)} />
         <main id="content" tabIndex={-1}>
           {children}
         </main>

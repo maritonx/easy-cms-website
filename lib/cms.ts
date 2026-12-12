@@ -77,6 +77,24 @@ export async function getBlogPage({
   }
 }
 
+/**
+ * The posts published just before and just after this one in its language, for the links at the
+ * end of a post. Either is null at the ends of the blog.
+ */
+export async function getNeighbours(post: Post) {
+  const db = await cms()
+  const at = post.publishedAt
+  if (!at) return { newer: null, older: null }
+  const inLanguage = { language: { equals: postLanguage(post) }, id: { not_equals: post.id } }
+  const one = async (where: Where, sort: string) =>
+    (await db.find('posts', { where, sort, limit: 1, depth: 1, count: false })).docs[0] ?? null
+  const [newer, older] = await Promise.all([
+    one({ ...inLanguage, publishedAt: { gt: at } }, 'publishedAt'),
+    one({ ...inLanguage, publishedAt: { lt: at } }, '-publishedAt'),
+  ])
+  return { newer, older }
+}
+
 /** Where a post is read: /blog/<slug>, or /th/blog/<slug> for a Thai post. */
 export const postHref = (post: Post) => `${postLanguage(post) === 'th' ? '/th' : ''}/blog/${post.slug}`
 

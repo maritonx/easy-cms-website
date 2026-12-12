@@ -36,16 +36,27 @@ export function DeployButtons({ locale, from, compact }: { locale: 'en' | 'th'; 
   })
   return (
     <div className={compact ? 'deploy-row compact' : 'deploy-row'}>
-      {compact && <span className="deploy-lead">{t.lead}</span>}
+      {compact ? (
+        <span className="deploy-lead">{t.lead}</span>
+      ) : (
+        <div className="deploy-head">
+          <span className="deploy-lead">{t.lead}</span>
+          <Link className="deploy-what" href={t.docs}>
+            {t.what}
+          </Link>
+        </div>
+      )}
       <a className="btn deploy-btn" href={DEPLOY_VERCEL_URL} {...event('vercel')}>
         <VercelLogo /> {t.vercel}
       </a>
       <a className="btn deploy-btn" href={DEPLOY_NETLIFY_URL} {...event('netlify')}>
         <NetlifyLogo /> {t.netlify}
       </a>
-      <Link className="deploy-what" href={t.docs}>
-        {t.what}
-      </Link>
+      {compact && (
+        <Link className="deploy-what" href={t.docs}>
+          {t.what}
+        </Link>
+      )}
     </div>
   )
 }

@@ -4,12 +4,13 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound, permanentRedirect, redirect } from 'next/navigation'
 import { PostView } from '@/components/blog/post-view'
-import { PostCard } from '@/components/post-card'
-import { BLOG_COPY } from '@/lib/blog-copy'
+import { PostRow } from '@/components/post-card'
+import { BLOG_COPY, categoryLabel } from '@/lib/blog-copy'
 import { renderPost } from '@/lib/post-render'
 import config from '@/easy-cms.config'
-import { cms, getPost, getPosts, type Locale, type Post, postHref, postLanguage } from '@/lib/cms'
+import { cms, getNeighbours, getPost, getPosts, type Locale, type Post, postHref, postLanguage } from '@/lib/cms'
 import { POST_COVERS } from '@/lib/post-covers'
+import { BackLink } from './back-link'
 
 /** Title, description, share tags, canonical link and BlogPosting JSON-LD from the SEO fields. */
 function seoFor(post: Post) {
@@ -56,9 +57,9 @@ export async function postMetadata(slug: string, locale: Locale, token?: string)
   const meta = seo.next as Metadata
   // A meta title from the SEO fields is complete; the post title gets the site's template.
   const metaTitle = (post as { meta?: { title?: string | null } }).meta?.title
-  // Without a share image of its own, the post uses its imported cover, else the site's.
+  // Without a share image of its own, the post uses its imported cover, else the site's in its language.
   const cover = POST_COVERS[String(post.slug)]
-  const images = seo.image ? meta.openGraph?.images : [cover ?? '/og/site']
+  const images = seo.image ? meta.openGraph?.images : [cover ?? (locale === 'th' ? '/og/site/th' : '/og/site')]
   return {
     ...meta,
     title: metaTitle ? { absolute: metaTitle } : post.title,
@@ -85,37 +86,63 @@ export async function PostPage({ slug, locale, token }: { slug: string; locale: 
       <PostView post={post} locale={locale} preview={preview} rendered={rendered} />
       {/* A view of the post, counted by @easy-cms/plugin-analytics (not in the admin's preview). */}
       {!preview && <EasyView collection="posts" id={post.id} />}
-      {!preview && <MorePosts post={post} locale={locale} />}
+      {!preview && <PostEnd post={post} locale={locale} wide={rendered.toc.length >= 4} />}
     </>
   )
 }
 
 /**
- * After the article: three other posts in its language, those in its category first, so a reader
- * who finished has somewhere to go besides the back link at the top.
+ * After the article, in its column: the posts just newer and older, then up to three more in its
+ * language as rows, those in its category first, and the way back to the list. `wide` when the
+ * article has its table of contents beside it, so this lines up with the text.
  */
-async function MorePosts({ post, locale }: { post: Post; locale: Locale }) {
+async function PostEnd({ post, locale, wide }: { post: Post; locale: Locale; wide: boolean }) {
   const t = BLOG_COPY[locale]
-  const others = (await getPosts(20, locale)).filter((p) => p.id !== post.id)
+  const [{ newer, older }, recent] = await Promise.all([getNeighbours(post), getPosts(20, locale)])
+  const shown = new Set([post.id, newer?.id, older?.id])
+  const others = recent.filter((p) => !shown.has(p.id))
   const picked = [
     ...others.filter((p) => p.category === post.category),
     ...others.filter((p) => p.category !== post.category),
   ].slice(0, 3)
+  const sameCategory = picked.length > 0 && picked.every((p) => p.category === post.category)
   return (
-    <section className="wrap more-posts" aria-labelledby="more-posts">
-      {picked.length > 0 && (
-        <>
-          <h2 id="more-posts">{t.morePosts}</h2>
-          <div className="post-grid">
-            {picked.map((p) => (
-              <PostCard key={p.id} post={p} />
-            ))}
-          </div>
-        </>
-      )}
-      <Link className="back-link" href={locale === 'th' ? '/th/blog' : '/blog'}>
-        {t.back}
-      </Link>
+    <section className={wide ? 'wrap post-end has-toc' : 'wrap post-end'} aria-labelledby={picked.length > 0 ? 'more-posts' : undefined}>
+      <div className="post-end-col">
+        {(newer || older) && (
+          <nav className="post-nav" aria-label={t.postNav}>
+            {newer && (
+              <Link className="newer" href={postHref(newer)} lang={postLanguage(newer)}>
+                <small>
+                  <span aria-hidden="true">← </span>
+                  {t.newerPost}
+                </small>
+                <b>{newer.title}</b>
+              </Link>
+            )}
+            {older && (
+              <Link className="older" href={postHref(older)} lang={postLanguage(older)}>
+                <small>
+                  {t.olderPost}
+                  <span aria-hidden="true"> →</span>
+                </small>
+                <b>{older.title}</b>
+              </Link>
+            )}
+          </nav>
+        )}
+        {picked.length > 0 && (
+          <>
+            <h2 id="more-posts">{sameCategory ? t.moreIn(categoryLabel(post.category, locale)) : t.morePosts}</h2>
+            <div className="post-rows">
+              {picked.map((p) => (
+                <PostRow key={p.id} post={p} />
+              ))}
+            </div>
+          </>
+        )}
+        <BackLink locale={locale} />
+      </div>
     </section>
   )
 }

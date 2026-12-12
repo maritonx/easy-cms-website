@@ -1,9 +1,10 @@
 import type { Metadata } from 'next'
-import { SiteShell, siteMetadata } from '@/components/site-shell'
+import { SiteShell, siteImage, siteMetadata, siteOpenGraph } from '@/components/site-shell'
 
 export const metadata: Metadata = {
   ...siteMetadata,
-  openGraph: { ...siteMetadata.openGraph, locale: 'th_TH' },
+  openGraph: siteOpenGraph('th'),
+  twitter: { ...siteMetadata.twitter, images: [siteImage('th')] },
 }
 
 // The Thai pages (/th/docs), with <html lang="th">.
