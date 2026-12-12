@@ -3,7 +3,7 @@ title: "A contact form that keeps bots out: built-in checks, Turnstile, and mess
 slug: contact-form-bots
 language: en
 category: Guide
-publishedAt: 2027-04-05
+publishedAt: 2027-03-02
 coverText: "Turnstile"
 excerpt: "How the Easy CMS form builder decides whether a submission came from a person (a honeypot, a signed timing token, a rate limit that keeps no IP, optional Cloudflare Turnstile), what it stores, how old messages go, and the contact button on easycms.dev built on it."
 ---

@@ -3,7 +3,7 @@ title: "A CRM from one TypeScript file: a pipeline that can't skip a step, a Kan
 slug: crm-from-one-file
 language: en
 category: Guide
-publishedAt: 2026-12-29
+publishedAt: 2026-12-27
 coverText: "144 lines → a CRM"
 excerpt: "One command starts a CRM from Easy CMS's template, with sample data and a user per role. A walk through the 144-line config, the state machine that guards the pipeline, the board, the dashboards, and what I had to add for salespeople to edit only their own deals."
 ---

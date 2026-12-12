@@ -3,7 +3,7 @@ title: "Webhook ที่รอดการรีสตาร์ต: ลาย�
 slug: webhooks-that-survive-restarts-th
 language: th
 category: Guide
-publishedAt: 2026-12-29
+publishedAt: 2026-12-25
 coverText: "outbox: true"
 excerpt: "webhook ของ Easy CMS เป็นอย่างไรเมื่อปลายทางล่ม, เมื่อปิด CMS ระหว่างรอบ retry, เมื่อ process ถูก kill กลางการส่ง หรือถูก kill ทันทีหลังบันทึก พร้อมตัวรับ 38 บรรทัดที่ตรวจลายเซ็นและข้ามรายการซ้ำ และกรณีที่ webhook หายถ้าไม่เปิด outbox"
 ---

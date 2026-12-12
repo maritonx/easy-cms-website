@@ -3,7 +3,7 @@ title: "Live updates in a CMS admin: telling your own save from someone else's"
 slug: admin-live-updates
 language: en
 category: Engineering
-publishedAt: 2027-03-01
+publishedAt: 2027-03-11
 coverText: "saved elsewhere"
 excerpt: "Easy CMS 1.48 made the admin live. Why updatedAt couldn't recognise the page's own save, how lists change without moving rows under the cursor, one stream per browser tab, and the race that is still open."
 ---

@@ -3,7 +3,7 @@ title: "Realtime in an embedded CMS: Server-Sent Events, an event table, and the
 slug: realtime-sse
 language: en
 category: Engineering
-publishedAt: 2027-02-22
+publishedAt: 2027-03-09
 coverText: "SSE"
 excerpt: "How Easy CMS 1.47 streams collection changes to apps over Server-Sent Events, with an event row written in the save's transaction, polling for many instances, Last-Event-ID resume, and a fix that kept hidden document ids hidden."
 ---

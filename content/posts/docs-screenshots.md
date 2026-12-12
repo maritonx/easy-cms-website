@@ -3,7 +3,7 @@ title: "Docs screenshots from one command: Playwright, two languages, light and 
 slug: docs-screenshots
 language: en
 category: Engineering
-publishedAt: 2027-04-12
+publishedAt: 2027-02-02
 coverText: "120 screenshots"
 excerpt: "Every admin screenshot in the Easy CMS docs exists four times, in English and Thai, light and dark. One Playwright script seeds a real admin and takes all 120, a mock Anthropic API makes the AI screens repeatable, and the website takes them from the commit of the latest release."
 ---

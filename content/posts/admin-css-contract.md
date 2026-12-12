@@ -3,7 +3,7 @@ title: "Theming a generated admin without breaking on upgrade: 28 CSS variables,
 slug: admin-css-contract
 language: en
 category: Guide
-publishedAt: 2027-06-21
+publishedAt: 2026-12-31
 coverText: "28 vars · 12 hooks"
 excerpt: "How Easy CMS lets you restyle its admin with a stylesheet of your own, and why the promise covers 28 CSS variables and 12 data-ecms hooks but not class names. Dark mode in two places, a brand color that keeps its text readable, fonts and the CSP, and the test that keeps it."
 ---
