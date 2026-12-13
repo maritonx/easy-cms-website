@@ -4,13 +4,13 @@ import { highlight } from '@/lib/highlight'
 import { dailyDownloads, totalDownloads, weeklyDownloads } from '@/lib/npm-downloads'
 import { ADAPTER_GROUPS, BUILT_IN, type Plugin, PLUGIN_GROUPS, PLUGINS, PLUGINS_COPY } from '@/lib/plugins'
 import { docHref } from '@/lib/why/copy'
-import { ArrowIcon, FeatureIcon } from '../icons'
+import { ArrowIcon, ChevronDownIcon, FeatureIcon } from '../icons'
 import { PluginGrid } from './plugin-grid'
 
 const base = (locale: Locale) => (locale === 'th' ? '/th/plugins' : '/plugins')
 const npmUrl = (pkg: string) => `https://www.npmjs.com/package/${pkg}`
 
-/** /plugins and /th/plugins: every plugin as a card by group, then the adapters. */
+/** /plugins and /th/plugins: every plugin as a row by group, then what core has built in, then the adapters. */
 export async function PluginsPage({ locale }: { locale: Locale }) {
   const t = PLUGINS_COPY[locale]
   const downloads = await Promise.all(PLUGINS.map((p) => totalDownloads(p.pkg)))
@@ -26,15 +26,61 @@ export async function PluginsPage({ locale }: { locale: Locale }) {
     href: `${base(locale)}/${p.slug}`,
   }))
   const groups = PLUGIN_GROUPS.map((g) => ({ key: g.key, title: g.title[locale], text: g.text[locale] }))
+  const adapters = ADAPTER_GROUPS.reduce((n, g) => n + g.items.length, 0)
+  const stats = [
+    [PLUGINS.length, t.stats.plugins],
+    [PLUGIN_GROUPS.length, t.stats.groups],
+    [BUILT_IN.length, t.stats.core],
+    [adapters, t.stats.adapters],
+  ] as const
   return (
     <>
-      <section className="why-hero">
+      <section className="why-hero pl-index-hero">
         <div className="wrap">
           <span className="eyebrow">{t.eyebrow}</span>
           <h1 className="pl-h1">
             <span>{t.title}</span> <em>{t.accent}</em>
           </h1>
           <p className="lede">{t.lede}</p>
+          <ul className="pl-stats">
+            {stats.map(([n, label]) => (
+              <li key={label}>
+                <b>{n}</b> {label}
+              </li>
+            ))}
+          </ul>
+          <p className="pl-teaser">
+            <span>{t.builtInCount(BUILT_IN.length)}</span>
+            {t.builtInTeaser(BUILT_IN.length)}{' '}
+            <a href="#built-in">
+              {t.builtInLink} <ChevronDownIcon />
+            </a>
+          </p>
+        </div>
+      </section>
+      <section className="section flush-top">
+        <div className="wrap">
+          <PluginGrid
+            cards={cards}
+            groups={groups}
+            locale={locale}
+            labels={{
+              all: t.all,
+              search: t.search,
+              none: t.none,
+              experimental: t.experimental,
+              stable: t.stable,
+              downloads: t.total,
+              groups: t.groups,
+              sort: t.sort,
+              sortGroup: t.sortGroup,
+              sortName: t.sortName,
+              sortDownloads: t.sortDownloads,
+              shown: t.shown,
+              shownOf: t.shownOf,
+            }}
+          />
+          <p className="pl-note">{t.downloadsNote}</p>
         </div>
       </section>
       <section className="section flush-top" id="built-in">
@@ -59,16 +105,6 @@ export async function PluginsPage({ locale }: { locale: Locale }) {
               ))}
             </ul>
           </div>
-        </div>
-      </section>
-      <section className="section flush-top">
-        <div className="wrap">
-          <PluginGrid
-            cards={cards}
-            groups={groups}
-            labels={{ all: t.all, search: t.search, none: t.none, experimental: t.experimental, stable: t.stable, downloads: t.total }}
-          />
-          <p className="pl-note">{t.downloadsNote}</p>
         </div>
       </section>
       <section className="section" id="adapters">

@@ -276,6 +276,17 @@ export const PLUGINS_COPY: Record<
     builtInTitle: string
     builtInText: string
     builtInCount: (n: number) => string
+    builtInTeaser: (n: number) => string
+    builtInLink: string
+    stats: { plugins: string; groups: string; core: string; adapters: string }
+    groups: string
+    sort: string
+    sortGroup: string
+    sortName: string
+    sortDownloads: string
+    /** {n} is how many plugins show, {t} how many there are. */
+    shown: string
+    shownOf: string
     adaptersTitle: string
     adaptersText: string
     back: string
@@ -307,6 +318,16 @@ export const PLUGINS_COPY: Record<
     builtInTitle: 'Built in. No plugin needed.',
     builtInText: 'These come with @easy-cms/core. Other CMSs often sell them as a plugin or a paid plan.',
     builtInCount: (n) => `${n} features in core`,
+    builtInTeaser: (n) => `${n} features come with core, so you need no plugin for them.`,
+    builtInLink: 'See them',
+    stats: { plugins: 'plugins', groups: 'groups', core: 'features in core', adapters: 'adapters' },
+    groups: 'Groups',
+    sort: 'Sort',
+    sortGroup: 'By group',
+    sortName: 'A–Z',
+    sortDownloads: 'Most downloads',
+    shown: '{n} plugins',
+    shownOf: '{n} of {t} plugins',
     adaptersTitle: 'Adapters',
     adaptersText: 'Where it runs, where data and files go, and how people sign in.',
     back: 'All plugins',
@@ -337,6 +358,16 @@ export const PLUGINS_COPY: Record<
     builtInTitle: 'มีในตัว ไม่ต้องลง plugin',
     builtInText: 'ทั้งหมดนี้มากับ @easy-cms/core ที่อื่นมักขายเป็น plugin หรือแพ็กเกจเสียเงิน',
     builtInCount: (n) => `${n} ฟีเจอร์ใน core`,
+    builtInTeaser: (n) => `มี ${n} ฟีเจอร์มากับ core อยู่แล้ว ไม่ต้องลง plugin`,
+    builtInLink: 'ดูรายการ',
+    stats: { plugins: 'plugin', groups: 'กลุ่ม', core: 'ฟีเจอร์ใน core', adapters: 'adapter' },
+    groups: 'กลุ่ม',
+    sort: 'เรียง',
+    sortGroup: 'ตามกลุ่ม',
+    sortName: 'A–Z',
+    sortDownloads: 'ดาวน์โหลดมากสุด',
+    shown: '{n} plugin',
+    shownOf: '{n} จาก {t} plugin',
     adaptersTitle: 'Adapter',
     adaptersText: 'รันที่ไหน ข้อมูลและไฟล์ไปเก็บที่ไหน และผู้ใช้ล็อกอินอย่างไร',
     back: 'plugin ทั้งหมด',
