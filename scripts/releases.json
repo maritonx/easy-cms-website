@@ -1,5 +1,29 @@
 [
   {
+    "version": "1.65.0",
+    "title": "A CRM that logs its calls, and bookings that can't overlap",
+    "date": "2026-12-14",
+    "kind": "minor",
+    "summary": "A `join` field lists the documents that point back at a document, the CRM and Booking templates become working apps, and admin components can use Tailwind CSS v4.",
+    "changes": [
+      "`join` field: a deal's page lists its activities, an order's its lines. It stores nothing: `findById` and `GET <api>/<collection>/<id>` at depth ≥ 1 fill it with `{ docs, hasNextPage, totalDocs }`, read with the other collection's `read` access. The admin shows it as a list with **Create** and **See all** (ADR-0082).",
+      "Lists read `?where[<field>][<op>]=` from the URL as filters, as the REST API does.",
+      "CRM template (`--template crm`): calls, meetings, notes and emails on each deal and contact. **Send quote** on a deal in proposal emails the contact and logs it. The template sets `email: consoleEmail()`, and the guide shows SMTP.",
+      "Booking template (`--template booking`): bookings move from requested to confirmed to done, or cancelled, and a staff member's time can't be booked twice. Of two overlapping confirms, one wins.",
+      "Admin components built with `easy-cms build:admin` can use Tailwind CSS v4. `@import \"@easy-cms/admin/tailwind.css\"` turns the admin's 28 CSS variables into theme values such as `bg-surface` and `rounded-ecms` (#549).",
+      "Fixes: a state machine on `status` in a collection without drafts now changes state; `admin.calendar.color` may name a state machine's field; a `join` list reloads after an action adds to it."
+    ],
+    "packages": [
+      "@easy-cms/core",
+      "@easy-cms/admin",
+      "@easy-cms/admin-build",
+      "easy-cms",
+      "create-easy-cms",
+      "@easy-cms/plugin-mcp"
+    ],
+    "needsMigration": false
+  },
+  {
     "version": "1.56.2",
     "title": "Ready for the Nuxt modules list",
     "date": "2026-11-27",

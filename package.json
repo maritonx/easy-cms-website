@@ -14,7 +14,8 @@
     "umami:export": "node --env-file-if-exists=.env.local --import tsx scripts/umami-export.mts",
     "typecheck": "node --env-file-if-exists=.env.local scripts/fetch-docs.mjs --if-missing && next typegen && tsc --noEmit",
     "migrate:turso": "NODE_ENV=production node --env-file-if-exists=.env --env-file=.env.turso node_modules/easy-cms/bin/easy-cms.js migrate",
-    "seed:turso": "NODE_ENV=production node --env-file-if-exists=.env --env-file=.env.turso --import tsx scripts/seed.mts"
+    "seed:turso": "NODE_ENV=production node --env-file-if-exists=.env --env-file=.env.turso --import tsx scripts/seed.mts",
+    "release:add": "node --env-file-if-exists=.env --import tsx scripts/add-release.mts"
   },
   "dependencies": {
     "@easy-cms/auth-oauth": "1.65.0",
