@@ -30,6 +30,8 @@ export type HomeCopy = {
     studio: string
     star: string
     meta: readonly string[]
+    /** Under the install command: the two app templates, each linked to its guide. */
+    templates: { lead: string; crm: string; booking: string }
     /** The picture: the config built line by line beside the admin it makes. */
     build: HeroBuildLabels
   }
@@ -182,7 +184,8 @@ export const HOME_COPY: Record<Locale, HomeCopy> = {
       start: 'Get started',
       studio: 'Try in your browser',
       star: 'Star on GitHub',
-      meta: ['MIT licensed', 'Next.js · Nuxt · Standalone', 'Admin in English & ไทย', 'CRM & booking templates'],
+      meta: ['MIT licensed', 'Next.js · Nuxt · Standalone', 'Admin in English & ไทย'],
+      templates: { lead: 'Or start from an app:', crm: 'CRM', booking: 'Booking' },
       build: {
         live: 'one file',
         chips: ['Database', 'Typed API · REST', 'Sign-in · SSO', 'Files', 'Jobs'],
@@ -479,8 +482,8 @@ export const HOME_COPY: Record<Locale, HomeCopy> = {
           blog: ['Blog', 'Drafts, categories, the SEO plugin.'],
           company: ['Company website', 'Pages laid out from blocks, a global, the SEO plugin.'],
           shop: ['Online shop', 'Products, customers, orders with their lines; orders to ship and the month’s sales on the dashboard.'],
-          booking: ['Booking', 'A front desk: today’s queue and requests to confirm on the dashboard, the day’s calendar for the Reception role.'],
-          crm: ['CRM', 'Deals through a pipeline (a state machine on a board), each salesperson’s numbers on the dashboard.'],
+          booking: ['Booking', 'A front desk: bookings go from requested to confirmed to done, and a staff member can’t be booked twice. Today’s queue on the dashboard.'],
+          crm: ['CRM', 'Deals through a pipeline on a board, with the calls, meetings and emails on each deal and contact. A deal in proposal emails its quote.'],
           jobs: ['Job board', 'Positions and applications with access rules, a board by stage where the Recruiter role starts.'],
           restaurant: ['Restaurant', 'A menu in Thai and English.'],
           courses: ['Online courses', 'Courses, lessons, instructors, students; students and lessons counted on the dashboard.'],
@@ -507,7 +510,8 @@ export const HOME_COPY: Record<Locale, HomeCopy> = {
       start: 'เริ่มใช้งาน',
       studio: 'ลองในเบราว์เซอร์',
       star: 'ให้ดาวบน GitHub',
-      meta: ['MIT license', 'Next.js · Nuxt · Standalone', 'Admin ภาษาไทยและอังกฤษ', 'เทมเพลต CRM และระบบจอง'],
+      meta: ['MIT license', 'Next.js · Nuxt · Standalone', 'Admin ภาษาไทยและอังกฤษ'],
+      templates: { lead: 'หรือเริ่มจากแอปที่ทำไว้แล้ว:', crm: 'CRM', booking: 'ระบบจอง' },
       build: {
         live: 'ไฟล์เดียว',
         chips: ['ฐานข้อมูล', 'Typed API · REST', 'ล็อกอิน · SSO', 'ไฟล์', 'งานเบื้องหลัง'],
@@ -803,8 +807,8 @@ export const HOME_COPY: Record<Locale, HomeCopy> = {
           blog: ['Blog', 'draft, หมวดหมู่, plugin SEO'],
           company: ['Company website', 'หน้าเว็บที่จัดจาก block, global, plugin SEO'],
           shop: ['Online shop', 'สินค้า ลูกค้า และคำสั่งซื้อพร้อมรายการ ออเดอร์ที่รอส่งและยอดขายเดือนนี้บนแดชบอร์ด'],
-          booking: ['Booking', 'เคาน์เตอร์ต้อนรับ: คิววันนี้และคำขอที่รอยืนยันบนแดชบอร์ด ปฏิทินรายวันสำหรับ role Reception'],
-          crm: ['CRM', 'ดีลตามขั้นตอนการขาย (state machine บนบอร์ด) ตัวเลขของ sales แต่ละคนบนแดชบอร์ด'],
+          booking: ['Booking', 'เคาน์เตอร์ต้อนรับ: การจองเดินจากขอ ยืนยัน จนเสร็จ และจองพนักงานคนเดียวซ้อนเวลากันไม่ได้ คิววันนี้บนแดชบอร์ด'],
+          crm: ['CRM', 'ดีลตามขั้นตอนการขายบนบอร์ด เก็บการโทร ประชุม และอีเมลไว้ที่ดีลและผู้ติดต่อ ดีลที่ถึงขั้น proposal ส่งใบเสนอราคาทางอีเมลได้'],
           jobs: ['Job board', 'ตำแหน่งงานและใบสมัคร พร้อมกฎสิทธิ์ บอร์ดตาม stage ซึ่ง role Recruiter เปิดมาเจอ'],
           restaurant: ['Restaurant', 'เมนูภาษาไทยและอังกฤษ'],
           courses: ['Online courses', 'คอร์ส บทเรียน ผู้สอน และผู้เรียน นับผู้เรียนและบทเรียนบนแดชบอร์ด'],
