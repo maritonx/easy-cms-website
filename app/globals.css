@@ -381,6 +381,16 @@ button.nav-trigger { padding-right: 10px; }
 .hero h1 em { font-style: normal; color: var(--accent); white-space: nowrap; }
 .hero .lede { font-size: 19px; color: var(--muted); max-width: 52ch; }
 .hero .lede code { font-size: 0.9em; color: var(--fg); background: var(--surface-2); padding: 1px 6px; border-radius: 5px; }
+.hero-start { display: grid; gap: 12px; min-width: 0; }
+.hero-templates { display: grid; gap: 8px; font-size: 14.5px; color: var(--muted); }
+.hero-templates .pills { display: flex; flex-wrap: wrap; gap: 8px; }
+.hero-templates .pill { display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 4px 12px 4px 10px; border: 1px solid var(--line-strong); border-radius: 99px; background: rgba(255, 255, 255, 0.04); color: var(--fg); font-weight: 500; font-size: 14px; transition: border-color 0.15s, background-color 0.15s; }
+.hero-templates .pill:hover { border-color: var(--accent-deep); background: color-mix(in srgb, var(--accent) 8%, transparent); }
+.hero-templates .pill:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.hero-templates .pill .ic { width: 16px; height: 16px; color: var(--accent); }
+.hero-templates .pill .go { width: 14px; height: 14px; color: var(--faint); transition: transform 0.15s, color 0.15s; }
+.hero-templates .pill:hover .go { transform: translateX(2px); color: var(--fg); }
+@media (prefers-reduced-motion: reduce) { .hero-templates .pill, .hero-templates .pill .go { transition: none; } }
 .hero-meta { display: flex; flex-wrap: wrap; gap: 8px 20px; font: 400 13px var(--font-mono); color: var(--faint); }
 .hero-meta span { display: inline-flex; align-items: center; gap: 7px; }
 .hero-meta span::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--accent-deep); }

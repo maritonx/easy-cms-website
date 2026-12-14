@@ -10,7 +10,7 @@ import { DEMO_URL, GITHUB_URL, NPM_URL, SITE_REPO_URL, VERSION } from '@/lib/sit
 import { type Brand, BrandLogo } from '../brand-logo'
 import { CompareMatrix } from '../compare-matrix'
 import { DeployButtons } from '../deploy-buttons'
-import { ArrowIcon, GitHubIcon, PlayIcon } from '../icons'
+import { ArrowIcon, CalendarCheckIcon, GitHubIcon, PlayIcon, UsersIcon } from '../icons'
 import { StabilityNote } from '../stability-note'
 import { AdminSpotlight } from './admin-spotlight'
 import { AiDuo } from './ai-duo'
@@ -384,7 +384,24 @@ export async function HomePage({ locale }: { locale: Locale }) {
             <p className="lede">
               <Rich text={t.hero.lede} />
             </p>
-            <InstallCommand copyLabel={t.copy} copiedLabel={t.copied} from={`home-${locale}`} />
+            <div className="hero-start">
+              <InstallCommand copyLabel={t.copy} copiedLabel={t.copied} from={`home-${locale}`} />
+              <div className="hero-templates">
+                <p>{t.hero.templates.lead}</p>
+                <div className="pills">
+                  <Link className="pill" href={docs('build-a-crm')} data-umami-event="hero-template" data-umami-event-template="crm">
+                    <UsersIcon className="ic" />
+                    {t.hero.templates.crm}
+                    <ArrowIcon className="go" />
+                  </Link>
+                  <Link className="pill" href={docs('build-a-booking-system')} data-umami-event="hero-template" data-umami-event-template="booking">
+                    <CalendarCheckIcon className="ic" />
+                    {t.hero.templates.booking}
+                    <ArrowIcon className="go" />
+                  </Link>
+                </div>
+              </div>
+            </div>
             <div className="cta-row">
               <Link className="btn primary" href={docs('getting-started')}>
                 {t.hero.start} <ArrowIcon />
