@@ -126,6 +126,9 @@ Day to day, from the server (`ssh deploy@<host>`, `cd /srv/easycms`):
 
 - Logs: `docker compose logs -f web`
 - Starting content (new releases, posts): `docker compose exec web node --import tsx scripts/seed.mts`
+- A new Easy CMS release on the changelog and the home page badge: add it to the top of
+  `scripts/releases.json`, deploy, then `docker compose exec web node --import tsx scripts/add-release.mts`
+  (`--dry-run` first to see what changes)
 - Roll back: `WEB_IMAGE=ghcr.io/maritonx/easy-cms-website:<commit> docker compose up -d web`
 - Back up: Settings → Backups in the admin, or copy `data/cms.db` and `uploads/`
 
@@ -145,6 +148,7 @@ Until November 2026 the site ran on Vercel with a Turso database; `pnpm migrate:
 | `pnpm build` / `pnpm start` | Production build and server |
 | `pnpm docs:fetch` | Fetch the docs again |
 | `pnpm seed` | Starting content for an empty database |
+| `pnpm release:add` | The newest release in `scripts/releases.json` on the changelog and the home page badge (`--dry-run`, `--version=`, `--no-announcement`) |
 | `pnpm migrate:turso` / `pnpm seed:turso` | The same against the Turso database in `.env.turso` |
 | `pnpm typecheck` | Route types and `tsc` |
 | `pnpm lint` | ESLint |
