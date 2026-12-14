@@ -11,11 +11,29 @@ export const metadata: Metadata = {
 }
 
 /** `code` spans in changelog text, written with backticks in the CMS. */
-function Inline({ text }: { text: string }) {
+function Code({ text }: { text: string }) {
   return (
     <>
       {text.split(/(`[^`]+`)/).map((part, i) =>
         part.startsWith('`') && part.endsWith('`') ? <code key={i}>{part.slice(1, -1)}</code> : part,
+      )}
+    </>
+  )
+}
+
+/**
+ * Changelog text from the CMS: `code` in backticks, and **bold** for what the admin shows
+ * (a button, a menu), which may hold code itself. Bold isn't looked for inside code.
+ */
+function Inline({ text }: { text: string }) {
+  return (
+    <>
+      {text.split(/(`[^`]+`|\*\*[^*]+\*\*)/).map((part, i) =>
+        part.startsWith('**') && part.endsWith('**') && part.length > 4 ? (
+          <strong key={i}><Code text={part.slice(2, -2)} /></strong>
+        ) : (
+          <Code key={i} text={part} />
+        ),
       )}
     </>
   )
