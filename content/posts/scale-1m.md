@@ -110,7 +110,7 @@ Under 200 editors, reads went from about 30 s to 18 s at p95. That is better, an
 - **Filter by a relationship, sort by date:** p95 1.8 s.
 - **Queries inside blocks** (`layout.blockType`): p95 6.0 s. Blocks are stored as JSON; there is no index for that path yet.
 - **Deep pages by number:** 6.8 s. Use cursors.
-- **Saves under the mixed load:** p95 31 s, because they wait for connections the slow reads hold.
+- **Saves under the mixed load:** p95 31 s, because they wait for connections the slow reads hold. *Update, December 2026:* fixed in 1.61.6. With `writeConnections`, a save now looks up its session on the write connections too, and under 200 editors saves have a p95 of about 130 ms.
 
 The [Databases guide](/docs/databases#at-1000000-posts) lists all of it, and every number in this post comes from there or from the workflow. Measuring first changed what I built. I had expected the database to be the limit. Instead it was a handful of query shapes holding connections, and each fix only counted once the nightly number moved.
 
