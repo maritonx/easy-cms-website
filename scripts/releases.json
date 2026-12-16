@@ -1,5 +1,22 @@
 [
   {
+    "version": "1.66.0",
+    "title": "Deep pages read only the rows they show",
+    "date": "2026-12-16",
+    "kind": "minor",
+    "summary": "`find` with `page` picks the page's ids first and then reads only those rows whole (a deferred join), so a page deep in a big collection no longer reads every row before it.",
+    "changes": [
+      "`find` with `page` picks the page's ids first, then reads only those rows whole. In the default order (`-createdAt`) the rows before the page are skipped in the index alone; other orders read as before.",
+      "At 1,000,000 posts on the Perf runner, a random page among 80,000 went from p95 4.7–5.0 s to 1.2–1.3 s, and under 200 editors, going to a page in the admin went from 1.4–1.8 s to 350–400 ms.",
+      "The index on `created_at` now holds `id` too, and `status` in a collection with drafts. The schema changes: run `easy-cms migrate:create` after upgrading.",
+      "On Postgres the new index is only read alone while VACUUM keeps up with the table's changes; under many saves it reads more of the table again."
+    ],
+    "packages": [
+      "@easy-cms/drizzle"
+    ],
+    "needsMigration": true
+  },
+  {
     "version": "1.65.0",
     "title": "A CRM that logs its calls, and bookings that can't overlap",
     "date": "2026-12-14",
