@@ -154,6 +154,8 @@ An existing user has a different first two minutes: the upgrade. `upgrade/run.ts
 - No macOS in the smoke matrix.
 - Commands written inline in the docs (not in a command block) are still npm-only.
 
+*Update, December 2026:* one gap a reader pointed out is closed ([#633](https://github.com/maritonx/easy-cms/pull/633)). The smoke test used to inherit the runner's whole environment, so a `~/.npmrc` or `~/.yarnrc` on the runner could make it pass where a new machine wouldn't. Each run now gets an empty home of its own (`HOME`, and `USERPROFILE` on Windows) and fails unless npm reads its user config from there. The tools still come from the runner, and `COREPACK_HOME` stays where it was: with a fresh home, Corepack forgets the Yarn version the job activated and quietly runs its default.
+
 ## A checklist for your own CLI or template
 
 None of this is specific to Easy CMS. If your project has an `npm create` or `npx` entry point:

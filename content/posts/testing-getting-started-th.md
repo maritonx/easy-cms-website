@@ -156,6 +156,8 @@ container ใหม่เอี่ยมทำให้เห็นของท�
 - ยังไม่มี macOS ใน smoke matrix
 - คำสั่งที่เขียนแทรกอยู่ในเนื้อความของเอกสาร (ไม่ได้อยู่ใน command block) ยังเป็นแบบ npm อย่างเดียว
 
+*อัปเดต ธันวาคม 2026:* ช่องโหว่หนึ่งที่ผู้อ่านทักมาปิดแล้ว ([#633](https://github.com/maritonx/easy-cms/pull/633)) เดิม smoke test รับ environment ของ runner มาทั้งหมด ถ้า runner มี `~/.npmrc` หรือ `~/.yarnrc` อยู่ เทสต์ก็อาจผ่านทั้งที่บนเครื่องใหม่จะไม่ผ่าน ตอนนี้แต่ละรอบมี home ว่างของตัวเอง (`HOME` และ `USERPROFILE` บน Windows) และจะล้มถ้า npm ไม่ได้อ่าน user config จาก home นั้น เครื่องมือยังมาจาก runner และ `COREPACK_HOME` ยังชี้ที่เดิม เพราะถ้าเปลี่ยน home แล้ว Corepack จะลืมเวอร์ชัน Yarn ที่ job activate ไว้ แล้วไปใช้เวอร์ชัน default ของมันเงียบๆ
+
 ## Checklist สำหรับ CLI หรือ template ของคุณเอง
 
 ไม่มีข้อไหนผูกกับ Easy CMS ถ้าโปรเจกต์ของคุณมีทางเข้าเป็น `npm create` หรือ `npx`:
