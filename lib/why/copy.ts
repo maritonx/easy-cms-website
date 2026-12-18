@@ -20,16 +20,25 @@ export type PersonaCopy = {
   notFit: readonly string[]
 }
 
+/** A code sample on a persona page, from lib/why/persona-code.ts. */
+export type TourCode = 'config' | 'auth' | 'query' | 'jobs' | 'databases' | 'serve' | 'tenant'
+
+/**
+ * What a point shows in the hero tour: an admin screenshot (public/screenshots/<key>-<locale>-<theme>.webp),
+ * a code sample from its docs page, or the deploy buttons.
+ */
+export type TourVisual = { shot: string } | { code: TourCode } | { deploy: true }
+
 export type Persona = {
   slug: 'developers' | 'teams' | 'agencies'
-  /** One admin screenshot (public/screenshots/<key>-<locale>-<theme>.webp), or the code sample. */
-  show: { screenshot: string; path: string } | { code: true }
+  /** One visual per point, in the order of `points`. */
+  tour: readonly [TourVisual, TourVisual, TourVisual, TourVisual, TourVisual, TourVisual]
 } & Record<Locale, PersonaCopy>
 
 export const PERSONAS: readonly Persona[] = [
   {
     slug: 'developers',
-    show: { code: true },
+    tour: [{ code: 'config' }, { code: 'auth' }, { code: 'query' }, { code: 'jobs' }, { code: 'databases' }, { code: 'serve' }],
     en: {
       menu: { label: 'Developers', hint: 'One config, the whole backend, typed' },
       meta: {
@@ -101,9 +110,9 @@ export const PERSONAS: readonly Persona[] = [
   },
   {
     slug: 'teams',
-    show: { screenshot: 'preview', path: '/admin/collections/posts' },
+    tour: [{ shot: 'posts' }, { shot: 'roles' }, { shot: 'preview' }, { shot: 'ai' }, { shot: 'integrations' }, { shot: 'forms' }],
     en: {
-      menu: { label: 'Startups & product teams', hint: 'An app with its backend and admin from day one' },
+      menu: { label: 'Startups & product teams', hint: 'Drafts, live preview and AI, without a release' },
       meta: {
         title: 'Easy CMS for startups and product teams',
         description:
@@ -137,7 +146,7 @@ export const PERSONAS: readonly Persona[] = [
       ],
     },
     th: {
-      menu: { label: 'Startup และทีม product', hint: 'แอปพร้อม backend และ admin ตั้งแต่วันแรก' },
+      menu: { label: 'Startup และทีม product', hint: 'ฉบับร่าง live preview และ AI โดยไม่ต้องรอ release' },
       meta: {
         title: 'Easy CMS สำหรับ startup และทีม product',
         description:
@@ -173,7 +182,7 @@ export const PERSONAS: readonly Persona[] = [
   },
   {
     slug: 'agencies',
-    show: { screenshot: 'roles', path: '/admin/roles' },
+    tour: [{ shot: 'roles' }, { shot: 'sso' }, { shot: 'audit' }, { code: 'tenant' }, { shot: 'backups' }, { deploy: true }],
     en: {
       menu: { label: 'Agencies', hint: 'Many client sites, no per-seat fees' },
       meta: {
@@ -257,10 +266,24 @@ export const WHY_UI = {
     compareTitle: 'Compare',
     overview: 'Why Easy CMS: the overview',
     allCompared: 'All side by side',
+    pickLabel: 'Compare with',
+    readCompare: 'Read the comparison',
+    fullTable: { lead: 'Everything in one table:', text: (questions: number, products: number) => `${questions} questions, from license to maturity, across ${products} products.`, link: 'See the full comparison' },
     vs: (name: string) => `Easy CMS vs ${name}`,
+    vsWord: 'vs',
+    questionCount: (n: number) => `${n} questions`,
+    checkedOn: (date: string) => `checked ${date}`,
+    sideTitle: 'Side by side',
+    sideLede: 'Grouped by what you decide first.',
+    compareCol: 'compare',
+    topics: (n: number) => `${n} topics`,
+    same: 'same',
+    tally: (total: number, differ: number, same: number, date: string) => `${total} topics · ${differ} differ · ${same} same · checked ${date}`,
     readDocs: 'Read the docs',
     notFitTitle: 'When it isn’t a fit',
     getStarted: 'Get started',
+    showIt: 'See it',
+    tourLabel: 'How Easy CMS helps, shown',
     seeComparisons: 'Compare with other CMSs',
     chooseUs: 'Choose Easy CMS when',
     chooseThem: (name: string) => `Choose ${name} when`,
@@ -287,10 +310,24 @@ export const WHY_UI = {
     compareTitle: 'เปรียบเทียบ',
     overview: 'ทำไมต้อง Easy CMS: ภาพรวม',
     allCompared: 'เทียบทั้งหมดในตารางเดียว',
+    pickLabel: 'เทียบกับ',
+    readCompare: 'อ่านการเปรียบเทียบ',
+    fullTable: { lead: 'เทียบทั้งหมดในตารางเดียว:', text: (questions: number, products: number) => `${questions} หัวข้อ ตั้งแต่สัญญาอนุญาตถึงระดับความพร้อม จาก ${products} ผลิตภัณฑ์`, link: 'ดูการเปรียบเทียบทั้งหมด' },
     vs: (name: string) => `Easy CMS กับ ${name}`,
+    vsWord: 'กับ',
+    questionCount: (n: number) => `${n} หัวข้อ`,
+    checkedOn: (date: string) => `ตรวจเมื่อ ${date}`,
+    sideTitle: 'เทียบทีละหัวข้อ',
+    sideLede: 'จัดกลุ่มตามสิ่งที่ต้องตัดสินใจก่อน',
+    compareCol: 'หัวข้อ',
+    topics: (n: number) => `${n} หัวข้อ`,
+    same: 'เหมือนกัน',
+    tally: (total: number, differ: number, same: number, date: string) => `${total} หัวข้อ · ต่างกัน ${differ} · เหมือนกัน ${same} · ตรวจเมื่อ ${date}`,
     readDocs: 'อ่านเอกสาร',
     notFitTitle: 'เมื่อไรที่ไม่เหมาะ',
     getStarted: 'เริ่มใช้งาน',
+    showIt: 'ดูตัวอย่าง',
+    tourLabel: 'ตัวอย่างว่า Easy CMS ช่วยอย่างไร',
     seeComparisons: 'เทียบกับ CMS อื่น',
     chooseUs: 'เลือก Easy CMS เมื่อ',
     chooseThem: (name: string) => `เลือก ${name} เมื่อ`,
@@ -326,24 +363,26 @@ export const WHY_OVERVIEW = {
     start: 'Get started',
     compare: 'See how it compares',
     stack: {
-      title: 'What a backend usually takes.',
-      text: 'Six pieces, often six vendors: each with its own dashboard, keys, bill and way of failing. With Easy CMS they are parts of one package, configured in one file.',
-      usual: 'Stitched together',
-      usualNote: 'separate services and SDKs',
-      ours: 'Easy CMS',
-      oursNote: 'one package, one database',
       parts: [
-        ['Headless CMS', 'content, drafts, versions', 'collections'],
-        ['Auth service', 'sign-in, SSO, roles', 'auth · access'],
-        ['Job queue', 'background work, schedules', 'jobs'],
-        ['File storage', 'uploads, image sizes', 'upload'],
-        ['Admin panel', 'for the people you build for', 'admin'],
-        ['API layer', 'REST, GraphQL, types', 'Local API · REST'],
+        ['Headless CMS', 'content, drafts, versions', 'collections', 'bill'],
+        ['Auth service', 'sign-in, SSO, roles', 'auth · access', 'bill'],
+        ['Job queue', 'background work, schedules', 'jobs', 'bill'],
+        ['File storage', 'uploads, image sizes', 'upload', 'bill'],
+        ['Admin panel', 'for the people you build for', 'admin', 'build'],
+        ['API layer', 'REST, GraphQL, types', 'Local API · REST', 'build'],
       ],
       bill: '+1 bill',
-      totalUsual: '6 services to wire up',
-      totalOurs: '1 config file',
+      build: '+1 to build',
     },
+    editor: {
+      label: 'What the config gives you',
+      tabs: [
+        { key: 'admin', label: 'Admin', lead: 'From these lines:', strong: 'a posts screen with drafts, a slug from the title and a rich-text editor', tail: ', with live preview beside the form.' },
+        { key: 'types', label: 'Types', lead: 'From the same lines:', strong: 'typed queries', tail: '. Your editor knows title is a string before anything runs.' },
+        { key: 'db', label: 'Database', lead: 'From line 2:', strong: 'your own database', tail: '. SQLite in a file to start, and one line to change for Postgres. No hosted content backend in between.' },
+      ],
+    },
+    reasonsEyebrow: 'Six reasons',
     pillarsTitle: 'Six reasons developers switch.',
     pillars: [
       { icon: 'layout', title: 'One file, the whole backend', body: 'Data, access rules, hooks, jobs and the admin come from easy-cms.config.ts, with types for every query.', proof: 'easy-cms.config.ts', doc: 'configuration' },
@@ -354,8 +393,19 @@ export const WHY_OVERVIEW = {
       { icon: 'language', title: 'Thai throughout', body: 'Every admin string and every docs page in Thai as well as English, for Thai teams and the people they build for.', proof: 'Admin and docs, 100%', doc: 'localization' },
     ],
     compareTitle: 'Head to head.',
-    compareLede: 'Four questions developers ask, answered from each product’s own site. Every comparison page also says when another product is the better choice.',
+    compareLede: 'Each comparison is checked against the other product’s own site, and says when that product is the better choice.',
     forTitle: 'Who it’s for',
+    forHeading: 'Read it for your team.',
+    previewAlt: 'Editing a post with live preview beside the form',
+    notFit: {
+      lead: 'Better to know now than after a week of setup.',
+      items: [
+        ['Editors change the data model themselves.', 'Here the model is code, so new types and fields need a developer.'],
+        ['You need MongoDB or MySQL.', 'Easy CMS runs on SQLite and Postgres.'],
+        ['You want a hosted service to sign up for.', 'Easy CMS is installed into your app by a developer.'],
+        ['You need a large marketplace of integrations today.', 'The plugins are official ones, and there are still few.'],
+      ],
+    },
   },
   th: {
     meta: {
@@ -370,24 +420,26 @@ export const WHY_OVERVIEW = {
     start: 'เริ่มใช้งาน',
     compare: 'ดูการเปรียบเทียบ',
     stack: {
-      title: 'backend ปกติต้องมีอะไรบ้าง',
-      text: 'หกชิ้น บ่อยครั้งก็หกเจ้า แต่ละเจ้ามี dashboard, key, บิล และวิธีล่มของตัวเอง ใน Easy CMS ทั้งหมดเป็นส่วนหนึ่งของ package เดียว ตั้งค่าในไฟล์เดียว',
-      usual: 'ต่อกันเอง',
-      usualNote: 'บริการและ SDK แยกกัน',
-      ours: 'Easy CMS',
-      oursNote: 'package เดียว ฐานข้อมูลเดียว',
       parts: [
-        ['Headless CMS', 'เนื้อหา ฉบับร่าง เวอร์ชัน', 'collections'],
-        ['บริการล็อกอิน', 'ล็อกอิน SSO บทบาท', 'auth · access'],
-        ['คิวงาน', 'งานเบื้องหลัง ตั้งเวลา', 'jobs'],
-        ['ที่เก็บไฟล์', 'อัปโหลด ขนาดรูป', 'upload'],
-        ['หน้า admin', 'สำหรับคนที่คุณทำระบบให้', 'admin'],
-        ['ชั้น API', 'REST, GraphQL, type', 'Local API · REST'],
+        ['Headless CMS', 'เนื้อหา ฉบับร่าง เวอร์ชัน', 'collections', 'bill'],
+        ['บริการล็อกอิน', 'ล็อกอิน SSO บทบาท', 'auth · access', 'bill'],
+        ['คิวงาน', 'งานเบื้องหลัง ตั้งเวลา', 'jobs', 'bill'],
+        ['ที่เก็บไฟล์', 'อัปโหลด ขนาดรูป', 'upload', 'bill'],
+        ['หน้า admin', 'สำหรับคนที่คุณทำระบบให้', 'admin', 'build'],
+        ['ชั้น API', 'REST, GraphQL, type', 'Local API · REST', 'build'],
       ],
       bill: '+1 บิล',
-      totalUsual: '6 บริการที่ต้องต่อกัน',
-      totalOurs: 'config ไฟล์เดียว',
+      build: '+1 ต้องสร้างเอง',
     },
+    editor: {
+      label: 'สิ่งที่ได้จาก config',
+      tabs: [
+        { key: 'admin', label: 'Admin', lead: 'จากบรรทัดเหล่านี้:', strong: 'หน้าจัดการบทความที่มีฉบับร่าง slug จากชื่อเรื่อง และตัวแก้ไข rich text', tail: ' พร้อม live preview ข้างฟอร์ม' },
+        { key: 'types', label: 'Types', lead: 'จากบรรทัดเดียวกัน:', strong: 'query ที่มี type', tail: ' editor รู้ว่า title เป็น string ก่อนจะรันอะไรเลย' },
+        { key: 'db', label: 'ฐานข้อมูล', lead: 'จากบรรทัดที่ 2:', strong: 'ฐานข้อมูลของคุณเอง', tail: ' เริ่มด้วย SQLite ในไฟล์ และแก้บรรทัดเดียวเมื่อจะใช้ Postgres ไม่มี backend เนื้อหาแบบ hosted คั่นกลาง' },
+      ],
+    },
+    reasonsEyebrow: 'หกเหตุผล',
     pillarsTitle: 'หกเหตุผลที่นักพัฒนาย้ายมา',
     pillars: [
       { icon: 'layout', title: 'ไฟล์เดียว ได้ backend ครบ', body: 'ข้อมูล กฎสิทธิ์ hook งานเบื้องหลัง และหน้า admin มาจาก easy-cms.config.ts พร้อม type ทุก query', proof: 'easy-cms.config.ts', doc: 'configuration' },
@@ -398,8 +450,19 @@ export const WHY_OVERVIEW = {
       { icon: 'language', title: 'ภาษาไทยครบ', body: 'ทุกข้อความใน admin และ docs ทุกหน้ามีภาษาไทยคู่กับอังกฤษ สำหรับทีมคนไทยและลูกค้าของคุณ', proof: 'admin และ docs ครบ 100%', doc: 'localization' },
     ],
     compareTitle: 'เทียบกันตัวต่อตัว',
-    compareLede: 'สี่คำถามที่นักพัฒนาถาม ตอบจากเว็บของแต่ละผลิตภัณฑ์เอง ทุกหน้าเปรียบเทียบบอกด้วยว่าเมื่อไรควรเลือกเจ้าอื่น',
+    compareLede: 'ทุกหน้าเปรียบเทียบตรวจจากเว็บของอีกผลิตภัณฑ์เอง และบอกด้วยว่าเมื่อไรควรเลือกเจ้านั้น',
     forTitle: 'เหมาะกับใคร',
+    forHeading: 'อ่านในมุมของทีมคุณ',
+    previewAlt: 'แก้บทความโดยมี live preview ข้างฟอร์ม',
+    notFit: {
+      lead: 'รู้ตอนนี้ดีกว่ารู้หลังตั้งระบบไปแล้วหนึ่งสัปดาห์',
+      items: [
+        ['editor แก้โครงสร้างข้อมูลเอง', 'ที่นี่โครงสร้างเป็นโค้ด ชนิดข้อมูลหรือ field ใหม่ต้องให้นักพัฒนาเพิ่ม'],
+        ['ต้องใช้ MongoDB หรือ MySQL', 'Easy CMS รันบน SQLite และ Postgres'],
+        ['ต้องการบริการ hosted ที่สมัครใช้ได้ทันที', 'Easy CMS ต้องให้นักพัฒนาติดตั้งในแอป'],
+        ['ต้องการ marketplace ของ integration จำนวนมากตอนนี้', 'plugin เป็นของทางการ และยังมีไม่มาก'],
+      ],
+    },
   },
 } as const
 

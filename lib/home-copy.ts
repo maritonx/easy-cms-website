@@ -408,7 +408,7 @@ export const HOME_COPY: Record<Locale, HomeCopy> = {
       eyebrow: 'Roadmap',
       title: 'Six levels from CMS to AI-native backend.',
       text: (complete, total) =>
-        `${complete === 1 ? 'One level is' : `${complete} levels are`} complete and ${total - complete} have parts shipped. Each one says what works today and what is still to build.`,
+        `${complete === 1 ? 'One level is' : `${complete} levels are`} complete and ${total - complete} ${total - complete === 1 ? 'has' : 'have'} parts shipped. Each one says what works today and what is still to build.`,
       level: 'Level',
       complete: 'Complete',
       next: 'Building next',
