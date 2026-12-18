@@ -25,6 +25,14 @@ export const ROWS = [
 
 export type RowKey = (typeof ROWS)[number]['key']
 
+/** ROWS in groups for one product against Easy CMS, in the order a reader decides. Every key once. */
+export const ROW_GROUPS: readonly { label: T; keys: readonly RowKey[] }[] = [
+  { label: { en: 'Getting it', th: 'การได้มาใช้งาน' }, keys: ['license', 'cloud'] },
+  { label: { en: 'Fitting your stack', th: 'เข้ากับ stack ของคุณ' }, keys: ['runs', 'model', 'databases', 'runtime', 'apis'] },
+  { label: { en: 'Your team', th: 'ทีมของคุณ' }, keys: ['thai', 'team'] },
+  { label: { en: 'Track record', th: 'ประวัติและชุมชน' }, keys: ['ecosystem', 'maturity'] },
+]
+
 export type Product = {
   name: string
   url: string

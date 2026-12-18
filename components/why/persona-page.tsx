@@ -1,101 +1,134 @@
 import Link from 'next/link'
-import { highlight } from '@/lib/highlight'
-import { docHref, type Locale, type Persona, WHY_UI, whyHref } from '@/lib/why/copy'
+import { DEMO_URL } from '@/lib/site'
+import { docHref, type Locale, type Persona, type TourVisual, WHY_UI, whyHref } from '@/lib/why/copy'
+import { personaCode } from '@/lib/why/persona-code'
+import { tourHash } from '@/lib/why/tour'
+import { DeployButtons } from '../deploy-buttons'
 import { ArrowIcon } from '../icons'
 import { StabilityNote } from '../stability-note'
 import { WhyJsonLd } from './json-ld'
 import { PersonaCards, WhyCta } from './parts'
+import { PersonaTour } from './persona-tour'
 
-/** The developer page's sample: the content model, and a page reading it with types. */
-const CODE = `
-// easy-cms.config.ts
-export default defineConfig({
-  db: sqlite({ url: 'file:./data/cms.db' }),
-  collections: [
-    {
-      slug: 'posts',
-      drafts: true,
-      fields: [
-        { name: 'title', type: 'text', required: true },
-        { name: 'slug', type: 'slug', from: 'title' },
-        { name: 'body', type: 'richText' },
-      ],
-    },
-  ],
-})
+const pad = (i: number) => String(i + 1).padStart(2, '0')
 
-// app/posts/page.tsx
-const cms = await getEasyCMS(config)
-const { docs } = await cms.find('posts', { limit: 10 })
-docs[0].title // string`
+/** One point's picture in the tour: an admin screenshot in a browser window, a code sample, or the deploy buttons. */
+async function TourVisualView({ visual, alt, locale, from }: { visual: TourVisual; alt: string; locale: Locale; from: string }) {
+  if ('code' in visual) {
+    const { file, html } = await personaCode(visual.code)
+    return (
+      <div className="editor pt-code">
+        <div className="editor-tabs">
+          <span className="why-file">{file}</span>
+        </div>
+        <div className="panel" dangerouslySetInnerHTML={{ __html: html }} />
+      </div>
+    )
+  }
+  if ('deploy' in visual) {
+    return (
+      <div className="window pt-deploy">
+        <div className="window-bar">
+          <div className="dots"><i /><i /><i /></div>
+          <div className="url">{alt}</div>
+        </div>
+        <div className="pt-deploy-body">
+          <DeployButtons locale={locale} from={from} />
+        </div>
+      </div>
+    )
+  }
+  return (
+    <div className="window">
+      <div className="window-bar">
+        <div className="dots"><i /><i /><i /></div>
+        <div className="url">your-site.com<b>/admin</b></div>
+      </div>
+      {/* eslint-disable @next/next/no-img-element -- static screenshots, one per theme */}
+      <img className="shot only-dark" src={`/screenshots/${visual.shot}-${locale}-dark.webp`} alt={alt} width={1440} height={900} loading="lazy" decoding="async" />
+      <img className="shot only-light" src={`/screenshots/${visual.shot}-${locale}-light.webp`} alt={alt} width={1440} height={900} loading="lazy" decoding="async" />
+      {/* eslint-enable @next/next/no-img-element */}
+    </div>
+  )
+}
 
 /** /why/developers, /why/teams, /why/agencies, and their Thai pages. */
 export async function PersonaPage({ persona, locale }: { persona: Persona; locale: Locale }) {
   const t = persona[locale]
   const ui = WHY_UI[locale]
-  const codeHtml = 'code' in persona.show ? await highlight(CODE, 'ts') : null
+  const from = `why-${persona.slug}-${locale}`
+  const stops = t.points.map((p, i) => ({
+    id: p.doc,
+    n: pad(i),
+    title: p.title,
+    visual: <TourVisualView visual={persona.tour[i]} alt={p.title} locale={locale} from={from} />,
+    caption: (
+      <>
+        <p>{p.body}</p>
+        <Link className="why-more" href={docHref(p.doc, locale)}>
+          {ui.readDocs} <ArrowIcon />
+        </Link>
+      </>
+    ),
+  }))
   return (
     <>
       <WhyJsonLd rest={persona.slug} locale={locale} />
-      <section className="why-hero">
+      <section className="why-hero pt-hero">
         <div className="wrap">
-          <Link className="why-crumb" href={whyHref('', locale)}>
-            {ui.menu}
-          </Link>
-          <span className="eyebrow">{t.eyebrow}</span>
-          <h1>{t.title}</h1>
-          <p className="lede">{t.lede}</p>
+          <div className="pt-head">
+            <Link className="why-crumb" href={whyHref('', locale)}>
+              {ui.menu}
+            </Link>
+            <span className="eyebrow">{t.eyebrow}</span>
+            <h1>{t.title}</h1>
+            <p className="lede">{t.lede}</p>
+            <div className="cta-row">
+              <Link className="btn primary" href={locale === 'th' ? '/th/docs/getting-started' : '/docs/getting-started'}>
+                {ui.getStarted} <ArrowIcon />
+              </Link>
+              {DEMO_URL && (
+                <a className="btn" href={DEMO_URL} data-umami-event="open-studio" data-umami-event-from={from}>
+                  {ui.demo}
+                </a>
+              )}
+            </div>
+          </div>
+          <PersonaTour label={ui.tourLabel} stops={stops} />
         </div>
       </section>
 
-      <section className="section flush-top">
-        <div className="wrap why-split">
-          <div className="why-problem">
+      <section className="section flush-top pt-sec">
+        <div className="wrap">
+          <div className="section-head">
             <h2>{t.problem.title}</h2>
-            <ul>
-              {t.problem.items.map((item) => (
-                <li key={item}>{item}</li>
-              ))}
-            </ul>
           </div>
-          <div className="why-visual">
-            {codeHtml ? (
-              <div className="editor">
-                <div className="editor-tabs">
-                  <span className="why-file">easy-cms.config.ts · app/posts/page.tsx</span>
-                </div>
-                <div className="panel" dangerouslySetInnerHTML={{ __html: codeHtml }} />
-              </div>
-            ) : 'screenshot' in persona.show ? (
-              <div className="window">
-                <div className="window-bar">
-                  <div className="dots"><i /><i /><i /></div>
-                  <div className="url">your-site.com<b>{persona.show.path}</b></div>
-                </div>
-                {/* eslint-disable @next/next/no-img-element -- static screenshots, one per theme */}
-                <img className="shot only-dark" src={`/screenshots/${persona.show.screenshot}-${locale}-dark.webp`} alt={t.points[0].title} />
-                <img className="shot only-light" src={`/screenshots/${persona.show.screenshot}-${locale}-light.webp`} alt={t.points[0].title} />
-                {/* eslint-enable @next/next/no-img-element */}
-              </div>
-            ) : null}
-          </div>
+          <ol className="pt-cost">
+            {t.problem.items.map((item, i) => (
+              <li key={item}>
+                <span aria-hidden="true">{pad(i)}</span>
+                {item}
+              </li>
+            ))}
+          </ol>
         </div>
       </section>
 
-      <section className="section flush-top">
+      <section className="section flush-top pt-sec">
         <div className="wrap">
           <div className="section-head">
             <h2>{t.pointsTitle}</h2>
           </div>
-          <div className="why-points">
-            {t.points.map((p) => (
-              <Link key={p.title} className="why-point" href={docHref(p.doc, locale)}>
+          <div className="why-points pt-points">
+            {t.points.map((p, i) => (
+              <a key={p.doc} className="why-point" href={`#${tourHash(p.doc)}`}>
+                <span className="pt-n" aria-hidden="true">{pad(i)}</span>
                 <h3>{p.title}</h3>
                 <p>{p.body}</p>
                 <span className="why-more">
-                  {ui.readDocs} <ArrowIcon />
+                  {ui.showIt} <ArrowIcon />
                 </span>
-              </Link>
+              </a>
             ))}
           </div>
           {persona.slug === 'agencies' && <StabilityNote locale={locale} />}
@@ -103,7 +136,7 @@ export async function PersonaPage({ persona, locale }: { persona: Persona; local
       </section>
 
       <section className="section flush-top">
-        <div className="wrap">
+        <div className="wrap pt-bottom">
           <div className="why-notfit">
             <h2>{ui.notFitTitle}</h2>
             <ul>
@@ -112,24 +145,17 @@ export async function PersonaPage({ persona, locale }: { persona: Persona; local
               ))}
             </ul>
           </div>
-        </div>
-      </section>
-
-      <section className="section flush-top">
-        <div className="wrap">
-          <div className="row-head">
-            <div className="section-head">
-              <h2>{ui.forPages}</h2>
-            </div>
+          <div className="pt-others">
+            <h2>{ui.forPages}</h2>
+            <PersonaCards locale={locale} except={persona.slug} />
             <Link className="btn" href={whyHref('compare', locale)}>
               {ui.seeComparisons} <ArrowIcon />
             </Link>
           </div>
-          <PersonaCards locale={locale} except={persona.slug} />
         </div>
       </section>
 
-      <WhyCta locale={locale} from={`why-${persona.slug}-${locale}`} />
+      <WhyCta locale={locale} from={from} />
     </>
   )
 }
