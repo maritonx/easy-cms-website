@@ -135,22 +135,25 @@ It missed IPv6 addresses that carry an IPv4 address in their last 32 bits. One i
 The fix pulls the embedded IPv4 address out and checks it as IPv4:
 
 ```ts
-// packages/core/src/remote-file.ts (excerpt)
+// packages/core/src/runtime/node/remote-file.ts (excerpt)
 const EMBEDS_IPV4 = new BlockList()
 EMBEDS_IPV4.addSubnet('64:ff9b::', 96, 'ipv6')
 EMBEDS_IPV4.addSubnet('::', 96, 'ipv6')
 
 // in isPrivateAddress(), for an IPv6 address:
+if (address === '::' || address === '::1') return PRIVATE.check(address, 'ipv6') // these sit in ::/96 too
 const embedded = embeddedIPv4(address) // the last 4 bytes as a.b.c.d
 if (embedded) return PRIVATE.check(embedded, 'ipv4')
 return PRIVATE.check(address, 'ipv6')
 ```
 
+Two tunnel formats put the IPv4 address somewhere else: 6to4 (`2002::/16`) right after the prefix, Teredo (`2001::/32`) obfuscated in the last 32 bits. A later pass blocks both ranges whole rather than decoding them.
+
 Test both directions, so the fix doesn't simply block every IPv6 address:
 
 ```ts
 // adapted from packages/core/test/remote-file.test.ts
-for (const ip of ['::ffff:192.168.0.1', '64:ff9b::a9fe:a9fe', '64:ff9b::127.0.0.1', '::127.0.0.1'])
+for (const ip of ['::1', '::ffff:192.168.0.1', '64:ff9b::a9fe:a9fe', '64:ff9b::127.0.0.1', '::127.0.0.1', '2002:a9fe:a9fe::'])
   expect(isPrivateAddress(ip), ip).toBe(true)
 for (const ip of ['8.8.8.8', '2606:4700:4700::1111', '64:ff9b::808:808'])
   expect(isPrivateAddress(ip), ip).toBe(false)
