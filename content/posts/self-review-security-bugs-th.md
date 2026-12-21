@@ -135,22 +135,25 @@ Easy CMS ดาวน์โหลดไฟล์มาเป็น upload จา
 วิธีแก้คือดึง IPv4 ที่ฝังอยู่ออกมาแล้วเช็คแบบ IPv4
 
 ```ts
-// packages/core/src/remote-file.ts (บางส่วน)
+// packages/core/src/runtime/node/remote-file.ts (บางส่วน)
 const EMBEDS_IPV4 = new BlockList()
 EMBEDS_IPV4.addSubnet('64:ff9b::', 96, 'ipv6')
 EMBEDS_IPV4.addSubnet('::', 96, 'ipv6')
 
 // ใน isPrivateAddress() เมื่อเป็นที่อยู่ IPv6:
+if (address === '::' || address === '::1') return PRIVATE.check(address, 'ipv6') // สองตัวนี้อยู่ใน ::/96 ด้วย
 const embedded = embeddedIPv4(address) // 4 byte สุดท้ายในรูป a.b.c.d
 if (embedded) return PRIVATE.check(embedded, 'ipv4')
 return PRIVATE.check(address, 'ipv6')
 ```
 
+มี tunnel สองแบบที่เก็บ IPv4 ไว้ตำแหน่งอื่น 6to4 (`2002::/16`) เก็บไว้ต่อจาก prefix ทันที ส่วน Teredo (`2001::/32`) เก็บไว้ใน 32 bit สุดท้ายแบบกลับ bit ภายหลังผมจึงบล็อกทั้งสองช่วงไปเลย แทนที่จะถอดที่อยู่ออกมาเช็ค
+
 test ให้ครบทั้งสองทาง จะได้แน่ใจว่า fix ไม่ได้แค่บล็อก IPv6 ทุกตัว
 
 ```ts
 // ดัดแปลงจาก packages/core/test/remote-file.test.ts
-for (const ip of ['::ffff:192.168.0.1', '64:ff9b::a9fe:a9fe', '64:ff9b::127.0.0.1', '::127.0.0.1'])
+for (const ip of ['::1', '::ffff:192.168.0.1', '64:ff9b::a9fe:a9fe', '64:ff9b::127.0.0.1', '::127.0.0.1', '2002:a9fe:a9fe::'])
   expect(isPrivateAddress(ip), ip).toBe(true)
 for (const ip of ['8.8.8.8', '2606:4700:4700::1111', '64:ff9b::808:808'])
   expect(isPrivateAddress(ip), ip).toBe(false)
