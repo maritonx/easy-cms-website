@@ -7,7 +7,7 @@
  *   … --dry-run                          say what would change, write nothing
  *   … --no-announcement                  leave the home page badge as it is
  *
- * On easycms.dev, from the server once this file is deployed (README, "Day to day"):
+ * On easycms.dev, from the server once this file is deployed (deploy/README.md, "Day to day"):
  *
  *   docker compose exec web node --import tsx scripts/add-release.mts --dry-run
  *

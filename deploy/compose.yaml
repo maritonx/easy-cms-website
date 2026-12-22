@@ -1,4 +1,4 @@
-# easycms.dev on the server, in /srv/easycms (README.md, Deploying):
+# easycms.dev on the server, in /srv/easycms (deploy/README.md):
 #   compose.yaml, Caddyfile   this folder, copied by the deploy workflow
 #   .env                      the production variables; written by hand, never committed
 #   data/, uploads/           the SQLite database and uploaded files
