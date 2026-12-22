@@ -147,12 +147,13 @@ if (embedded) return PRIVATE.check(embedded, 'ipv4')
 return PRIVATE.check(address, 'ipv6')
 ```
 
-มี tunnel สองแบบที่เก็บ IPv4 ไว้ตำแหน่งอื่น 6to4 (`2002::/16`) เก็บไว้ต่อจาก prefix ทันที ส่วน Teredo (`2001::/32`) เก็บไว้ใน 32 bit สุดท้ายแบบกลับ bit ภายหลังผมจึงบล็อกทั้งสองช่วงไปเลย แทนที่จะถอดที่อยู่ออกมาเช็ค
+มีอีกสาม prefix ที่เก็บ IPv4 ไว้ในตำแหน่งที่โค้ดนี้ไม่ได้ดู คือ NAT64 แบบ local-use `64:ff9b:1::/48` (RFC 8215), 6to4 (`2002::/16`) ที่เก็บไว้ต่อจาก prefix ทันที และ Teredo (`2001::/32`) ที่เก็บไว้ใน 32 bit สุดท้ายแบบกลับ bit ทั้งสามช่วงถูกบล็อกทั้งช่วง ไม่ได้ถอดที่อยู่ออกมาเช็ค
 
 test ให้ครบทั้งสองทาง จะได้แน่ใจว่า fix ไม่ได้แค่บล็อก IPv6 ทุกตัว
 
 ```ts
 // ดัดแปลงจาก packages/core/test/remote-file.test.ts
+// '::ffff:…' เป็น private ได้แม้ไม่มี fix เพราะ BlockList แปลงเป็น IPv4 ให้
 for (const ip of ['::1', '::ffff:192.168.0.1', '64:ff9b::a9fe:a9fe', '64:ff9b::127.0.0.1', '::127.0.0.1', '2002:a9fe:a9fe::'])
   expect(isPrivateAddress(ip), ip).toBe(true)
 for (const ip of ['8.8.8.8', '2606:4700:4700::1111', '64:ff9b::808:808'])
