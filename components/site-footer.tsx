@@ -1,6 +1,6 @@
 import Link from 'next/link'
 import { GITHUB_URL, NPM_URL } from '@/lib/site'
-import { Logo } from './icons'
+import { ArrowUpIcon, Logo } from './icons'
 
 const COLUMNS_EN = [
   {
@@ -117,8 +117,19 @@ export function SiteFooter({ lang = 'en' }: { lang?: 'en' | 'th' }) {
             </div>
           ))}
         </div>
+        <div className="foot-mark">
+          {/* The name again, as decoration: the link at the top of the footer already says it. */}
+          <div className="foot-word" aria-hidden="true">
+            <span>
+              Easy<b>CMS</b>
+            </span>
+          </div>
+          <span className="foot-built">
+            {lang === 'th' ? 'สร้างด้วย Next.js และ Easy CMS' : 'Built with Next.js and Easy CMS'}
+          </span>
+        </div>
         <div className="foot-bottom">
-          <span>
+          <div>
             © 2026 Kanawut K. · MIT License ·{' '}
             <Link href={lang === 'th' ? '/th/privacy' : '/privacy'}>
               {lang === 'th' ? 'นโยบายความเป็นส่วนตัว' : 'Privacy'}
@@ -128,14 +139,17 @@ export function SiteFooter({ lang = 'en' }: { lang?: 'en' | 'th' }) {
             <a href="#cookie-settings" data-easy-consent>
               {lang === 'th' ? 'ตั้งค่าคุกกี้' : 'Cookie settings'}
             </a>
-          </span>
-          <span>{lang === 'th' ? 'สร้างด้วย Next.js และ Easy CMS' : 'Built with Next.js and Easy CMS'}</span>
+            <p className="foot-note">
+              {lang === 'th'
+                ? 'ชื่อและโลโก้ของผลิตภัณฑ์เป็นเครื่องหมายการค้าของเจ้าของ'
+                : 'Product names and logos are trademarks of their owners.'}
+            </p>
+          </div>
+          <a className="foot-top" href="#top">
+            {lang === 'th' ? 'กลับขึ้นด้านบน' : 'Back to top'}
+            <ArrowUpIcon />
+          </a>
         </div>
-        <p className="foot-note">
-          {lang === 'th'
-            ? 'ชื่อและโลโก้ของผลิตภัณฑ์เป็นเครื่องหมายการค้าของเจ้าของ'
-            : 'Product names and logos are trademarks of their owners.'}
-        </p>
       </div>
     </footer>
   )
