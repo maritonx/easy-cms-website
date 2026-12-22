@@ -1,4 +1,4 @@
-# easycms.dev on a server of its own (README.md, Deploying). Build on the server's architecture
+# easycms.dev on a server of its own (deploy/README.md). Build on the server's architecture
 # (arm64 for the Hetzner CAX server): the SQLite and image libraries are native.
 #
 #   docker build -t easy-cms-website .

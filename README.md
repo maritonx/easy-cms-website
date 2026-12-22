@@ -1,36 +1,69 @@
-# easy-cms.io
+# easycms.dev
 
-The website for [Easy CMS](https://github.com/maritonx/easy-cms): home page, docs, blog, changelog
-and showcase. It is a Next.js 16 app that runs Easy CMS itself.
-
-| Part | Where the content lives |
-|---|---|
-| Home | `app/page.tsx`; the announcement badge and latest posts come from the CMS |
-| Docs | Markdown from the Easy CMS repo, English at `/docs` and Thai at `/th/docs`, built into static pages |
-| Blog, Changelog, Showcase | Easy CMS collections `posts`, `releases`, `showcase`, edited at `/admin` |
+The website of [Easy CMS](https://github.com/maritonx/easy-cms), a CMS that runs inside your Next.js
+or Nuxt app: [easycms.dev](https://easycms.dev). The site runs on Easy CMS itself, so this repo is
+also a full example of a Next.js 16 site built with it: a blog in two languages, a changelog, a
+contact form, SEO, analytics and backups, with content in SQLite.
 
 ## Run it
 
+You need Node.js 22.12 or later and pnpm.
+
 ```bash
 pnpm install
+echo "EASY_CMS_SECRET=$(openssl rand -hex 32)" >> .env
 pnpm seed
 pnpm dev
 ```
 
-`pnpm seed` creates the SQLite database (`cms.db`) and fills empty collections with the starting
-posts, releases and showcase entries. `pnpm seed --reset` replaces them. Open `/admin` to create the
-first admin user.
+Easy CMS doesn't start without `EASY_CMS_SECRET`; skip that line if your `.env` already has one.
+
+`pnpm seed` creates the SQLite database (`cms.db`) and fills it with the site's starting content;
+most posts are added as drafts.
+Open http://localhost:3000 for the site and http://localhost:3000/admin to create the first admin
+user. The first `pnpm dev` also downloads the docs from the Easy CMS repo.
+
+## Where things are
+
+| Page | Where the content lives |
+|---|---|
+| Home (`/`) | `components/home` and `lib/home-copy.ts`; the announcement badge, latest posts and roadmap levels come from the CMS |
+| Docs (`/docs`) | Markdown from the Easy CMS repo ([Docs](#docs)) |
+| Blog (`/blog`), Changelog, Showcase, Roadmap | the CMS: collections `posts`, `releases`, `showcase` and `roadmap-levels`, edited at `/admin` |
+| Why (`/why`, with comparisons and a page per role) | `lib/why` |
+| Plugins (`/plugins`) | `lib/plugins.ts` |
+
+All but Changelog and Showcase are also in Thai, under `/th`. The docs, Why pages and posts are
+served as Markdown too, for AI assistants: add `.md` to the address (`/docs/next.md`), or start
+from `/llms.txt`.
+
+To see how Easy CMS is used, start with:
+
+- [`easy-cms.config.ts`](easy-cms.config.ts): the collections, access rules and plugins.
+- [`lib/cms.ts`](lib/cms.ts): reading content with the Local API.
+- [`app/admin`](app/admin) and [`app/api/cms`](app/api/cms): the admin and the REST API, as routes
+  of the app.
+- [`scripts/seed.mts`](scripts/seed.mts): writing content from a script.
+
+### Changing the content model
+
+In development the database follows `easy-cms.config.ts` by itself. Production uses migrations: after
+changing the config, run `pnpm exec easy-cms migrate:create <name>` and commit
+`easy-cms/migrations`. A database made in development (your local `cms.db`) can't take migrations;
+production databases start empty and are migrated.
 
 ## Docs
 
 The docs are written in the Easy CMS repo, next to the code: `website/guide`, `website/reference`,
 `website/th` and `website/sidebar.json` (the navigation, shared with the VitePress site).
 `scripts/fetch-docs.mjs` copies them into `content/docs`, and the admin screenshots into
-`public/screenshots`. Neither is committed here.
+`public/screenshots`. Neither is committed here, so fix a docs page in
+[maritonx/easy-cms](https://github.com/maritonx/easy-cms/tree/main/website).
 
 | | Docs come from |
 |---|---|
 | `pnpm build` (always fetches) | the commit `@easy-cms/core@latest` was published from, read from its npm provenance |
+| the same, with a commit in `docs-ref.txt` | that commit, while it is newer than the release: for docs that changed without one |
 | `DOCS_REF=main pnpm build` | a branch, tag or commit of `maritonx/easy-cms` |
 | `DOCS_SOURCE=../EasyCMS` | a local checkout; put it in `.env.local` to write docs and see them here |
 
@@ -48,107 +81,26 @@ Rendering:
 - `lib/docs/commands.ts` is copied from `create-easy-cms`, so the docs translate npm commands the
   same way the scaffolder does.
 
-## Deploying
-
-Schema changes ship as migrations: after changing `easy-cms.config.ts`, run
-`pnpm exec easy-cms migrate:create <name>` and commit `easy-cms/migrations`. Production runs
-`easy-cms migrate` before the new version starts. A database made by development push (your local
-`cms.db`) can't take migrations; production databases start empty and are migrated.
-
-### Server (production)
-
-easycms.dev runs on a Hetzner Cloud server (CAX11, arm64, Ubuntu) with Docker: the `web`
-container (this app, `Dockerfile`) and Caddy for HTTPS, defined in `deploy/compose.yaml`. The
-SQLite database and uploads are files on the server's disk; no Turso, Blob store or S3.
-
-On the server, `/srv/easycms` holds:
-
-| | |
-|---|---|
-| `compose.yaml`, `Caddyfile` | copied from `deploy/` on every deploy |
-| `studio/`, `studio.caddy` | Studio's files and site blocks, from the Easy CMS repo's releases |
-| `.env` | the production variables, written by hand (mode 600, never committed) |
-| `data/cms.db` | the database |
-| `uploads/` | uploaded files |
-
-`.github/workflows/deploy.yml` deploys every push to `main`: it builds the image on an arm64
-runner, pushes it to `ghcr.io/maritonx/easy-cms-website` (tagged `latest` and the commit), and
-the server pulls it and restarts `web`, which runs `easy-cms migrate` before it serves. Once `web`
-is healthy it removes images no container uses (old deploys filled the 38 GB disk on 2026-11-28,
-and SQLite stopped with `SQLITE_IOERR`), and warns in the run when the disk is 80% used. It needs
-the repository secrets `DEPLOY_HOST`, `DEPLOY_SSH_KEY` (the `deploy` user's key) and
-`DEPLOY_KNOWN_HOSTS` (`ssh-keyscan <host>`).
-
-The server's `.env`:
-
-| Variable | Value |
-|---|---|
-| `EASY_CMS_SECRET` | the production secret: settings such as the Resend key are encrypted with it |
-| `SITE_ADDRESS` | `easycms.dev, www.easycms.dev` (Caddy gets the certificates); `:80` to test on the IP |
-| `CRON_SECRET` | what cron-job.org sends to `/api/cms/jobs/run` every minute |
-| `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | Google sign-in for the admin and Drive backups |
-| `TURNSTILE_SITE_KEY`, `TURNSTILE_SECRET_KEY` | Cloudflare Turnstile on the contact form |
-| `EASY_CMS_BACKUP_KEY` | optional: encrypts backups |
-
-### Cloudflare
-
-DNS is on Cloudflare. The site works with the records `easycms.dev` and `www` either "DNS only"
-or "Proxied"; Proxied gives the Audience page readers' countries (`CF-IPCountry`). The
-Caddyfile trusts Cloudflare's addresses for the visitor's IP (`CF-Connecting-IP`), sends the app
-only that address in `X-Forwarded-For` (Easy CMS takes the last one), and drops `CF-IPCountry`
-from anyone else. Keep its lists in step with https://www.cloudflare.com/ips.
-
-Proxied needs, in Cloudflare:
-
-- SSL/TLS: **Full (strict)**; Caddy's certificates are valid ones.
-- **Always Use HTTPS off**: Caddy redirects to HTTPS itself, but not Let's Encrypt's HTTP-01
-  checks on port 80, which renew the certificates.
-- Network → **IP Geolocation** on.
-- `studio` and `sandbox` stay DNS only; `DEPLOY_HOST` is the server's IP, as SSH doesn't go
-  through the proxy.
-
-Behind it, requests are at most 100 MB and answered within 125 seconds, and `robots.txt`
-(`s-maxage` of a year) stays in Cloudflare's cache until purged. To go back, set the records to
-DNS only.
-
-### Studio
-
-Studio (`studio.easycms.dev`, its sandbox at `sandbox.easycms.dev`) is built in the Easy CMS
-repo: its release workflow copies the files to `/srv/easycms/studio/` and its site blocks, with
-their headers, to `/srv/easycms/studio.caddy`, which the Caddyfile imports, then reloads Caddy.
-Here it needs only DNS records for `studio` and `sandbox` pointing at this server.
-
-The sandbox runs code from shared links on a subdomain of this site. Its session cookies are
-`__Host-` cookies, which subdomains never get; keep it that way: no cookie with
-`Domain=easycms.dev` on this site.
-
-Day to day, from the server (`ssh deploy@<host>`, `cd /srv/easycms`):
-
-- Logs: `docker compose logs -f web`
-- Starting content (new releases, posts): `docker compose exec web node --import tsx scripts/seed.mts`
-- A new Easy CMS release on the changelog and the home page badge: add it to the top of
-  `scripts/releases.json`, deploy, then `docker compose exec web node --import tsx scripts/add-release.mts`
-  (`--dry-run` first to see what changes)
-- Roll back: `WEB_IMAGE=ghcr.io/maritonx/easy-cms-website:<commit> docker compose up -d web`
-- Back up: Settings → Backups in the admin, or copy `data/cms.db` and `uploads/`
-
-Without Docker, the same app runs as one Node process: Node 22.12 or later, `.env` with
-`EASY_CMS_SECRET` and `SITE_URL`, then `pnpm install --frozen-lockfile && pnpm exec easy-cms
-migrate && pnpm build` and `NODE_ENV=production pnpm start`, behind Caddy or nginx. Build on
-the server's OS and architecture, since SQLite uses a native driver.
-
-Until November 2026 the site ran on Vercel with a Turso database; `pnpm migrate:turso` and
-`pnpm seed:turso` still reach that database while it exists.
-
 ## Scripts
 
 | Script | |
 |---|---|
 | `pnpm dev` | Development server |
 | `pnpm build` / `pnpm start` | Production build and server |
+| `pnpm typecheck` / `pnpm lint` | Route types and `tsc` / ESLint |
 | `pnpm docs:fetch` | Fetch the docs again |
-| `pnpm seed` | Starting content for an empty database |
+| `pnpm seed` | Starting content; run again, it adds only what is missing. `--reset` replaces posts, releases and showcase entries |
 | `pnpm release:add` | The newest release in `scripts/releases.json` on the changelog and the home page badge (`--dry-run`, `--version=`, `--no-announcement`) |
-| `pnpm migrate:turso` / `pnpm seed:turso` | The same against the Turso database in `.env.turso` |
-| `pnpm typecheck` | Route types and `tsc` |
-| `pnpm lint` | ESLint |
+| `pnpm umami:export` | Post views from Umami as a CSV for `easy-cms analytics:import` |
+
+## Deploying
+
+Every push to `main` deploys to easycms.dev, a Hetzner server running Docker.
+[`deploy/README.md`](deploy/README.md) covers the server, its variables, Cloudflare and day-to-day
+tasks.
+
+## License
+
+The code is [MIT](LICENSE). The license doesn't cover the blog posts (`content/posts`, and the post
+texts in `scripts/seed.mts` and `scripts/posts-th.mts`), which are © Kanawut K., all rights
+reserved, or the logos: the Easy CMS logo, and those in `public/logos`, which belong to their owners.

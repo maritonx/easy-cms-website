@@ -1,7 +1,7 @@
 name: Deploy
 
 # Builds the image on an arm64 runner (the server is a Hetzner CAX, arm64), pushes it to
-# ghcr.io/maritonx/easy-cms-website and restarts the site on the server (README.md, Deploying).
+# ghcr.io/maritonx/easy-cms-website and restarts the site on the server (deploy/README.md).
 #
 # Repository secrets:
 #   DEPLOY_HOST          the server's IP address
