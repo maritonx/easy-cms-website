@@ -9,7 +9,7 @@ excerpt: "X-Forwarded-For, Content-Length, IPv6, presigned uploads and email lin
 ---
 A login rate limit, a request size limit, an SSRF guard, a file type check and a one-time link. Many web apps have most of these. All five can exist in the code, pass their tests, and still not do their job.
 
-I found a broken version of each in my own project, Easy CMS, when I reviewed it against OWASP ASVS 5.0 Level 1 on 2026-10-09. To be precise about what that was: I read the monorepo (version 0.47.2) chapter by chapter, re-read the code for anything serious, and wrote a test that fails on the old code for each fix. It was a self-review, not a pentest or an external audit. It led to 17 fixes, released in 0.47.3, 0.47.4 and 0.48.0, and one of them needed a second part in 1.4.2. Twenty low-severity items went to a later milestone.
+I found a broken version of each in my own project, Easy CMS, when I reviewed it against OWASP ASVS 5.0 Level 1 on 2026-10-09. To be precise about what that was: I read the monorepo (version 0.47.2) chapter by chapter, re-read the code for anything serious, and wrote a test that fails on the old code for each fix. It was a self-review, not a pentest or an external audit. It led to 17 fixes, released in 0.47.3, 0.47.4 and 0.48.0, one of them needed a second part in 1.4.2, and another needed one in 1.68.0, after a reader's comment. Twenty low-severity items went to a later milestone.
 
 The worst finding, a multi-tenant permissions bug, is in [the first post in this series](/blog/payload-style-cms-nuxt). These five are less dramatic, but none of them is specific to a CMS. Each one is a pattern I'd expect to find in ordinary Node, Next.js or Nuxt code.
 
@@ -230,13 +230,39 @@ expect((await call('/auth/verify-email', { method: 'POST', body: { token } })).s
 expect((await call('/auth/verify-email', { method: 'POST', body: { token } })).status).toBe(400)
 ```
 
+**Update, 23 December 2026:** I missed something here. Those two calls run one after the other. [Unicorn Bharat pointed out on dev.to](https://dev.to/unicornbharat/comment/4110h) that code which checks and then acts still races when a link is used twice at the same moment, and that mail scanners opening links make this more likely than it sounds. I tested it: two requests with one confirmation link both got 200 and both were signed in. Password reset links had the same race. Both requests were told their new password was saved, but only one was.
+
+[The second part of the fix](https://github.com/maritonx/easy-cms/pull/646), in 1.68.0, puts the check in the write itself, so the database decides which request is first:
+
+```ts
+// packages/core/src/auth/auth.ts, verifyEmail() in 1.68.0 (excerpt)
+const saved = await this.db.update({
+  collection: USERS,
+  id: user.id,
+  data: { ...rest, emailVerified: true },
+  where: { and: [{ emailVerified: { equals: false } }, sameAccount(user)] },
+})
+if (!saved) return refuse() // the other request was first
+```
+
+`sameAccount()` matches only while the email and password hash are the ones the link was checked against. Password reset links use the same condition. The test now sends both requests at once:
+
+```ts
+// packages/integration/test/members.test.ts
+const verify = () => call('/auth/verify-email', { method: 'POST', body: { token } })
+const answers = await Promise.all([verify(), verify()])
+expect(answers.map((a) => a.status).sort()).toEqual([200, 400])
+```
+
+Scanners are also a reason not to confirm as soon as the page opens. Send the token when the visitor presses a button, or the scanner may use the link before the visitor does.
+
 ## What I'd check in your app
 
 - **Headers your proxy writes:** which entry you trust, and whether your app is ever reachable without the proxy.
 - **Every `request.json()` and `request.text()`:** what stops a body with no length.
 - **SSRF blocklists:** run the address table above against yours.
 - **Presigned URLs:** which headers are actually in the signature, and what happens to an upload nobody completes.
-- **One-time links:** what state makes the second use fail.
+- **One-time links:** what state makes the second use fail, and whether two uses at the same moment can both pass.
 
 The same review also found that a starter template fell back to a fixed secret in production. The core now refuses secrets that look like examples or repeated patterns in production. Every fix listed in the review has a test, and the full list is in [docs/security/asvs-l1.md](https://github.com/maritonx/easy-cms/blob/main/docs/security/asvs-l1.md) (in Thai). The review document plans an external pentest for after 1.0, once there are production users. If you find something before then, please use GitHub's private vulnerability reporting, as described in `SECURITY.md`, rather than a public issue.
 
