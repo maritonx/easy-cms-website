@@ -1,5 +1,62 @@
 [
   {
+    "version": "1.69.0",
+    "title": "Accounts that are harder to take over, and safer connections",
+    "date": "2026-12-23",
+    "kind": "minor",
+    "summary": "Staff sessions end after a day without use, people see where they are signed in, and changing how an account is signed in to needs a fresh confirmation. Easy CMS also checks more about the servers it connects to.",
+    "changes": [
+      "Sessions of staff end after 24 hours without use (`auth.idleTimeout`). Account lists where you are signed in, to end one session or all others.",
+      "Linking or unlinking a provider, setting a first password and ending sessions need a sign-in of the last 10 minutes. Changing your own password or email needs the authenticator app's code too, and the owner gets an email.",
+      "`auth.breachedPasswords` refuses new passwords known from data breaches: only 5 characters of the password's hash leave the server. New projects turn it on, keep an audit log, and ask admins for an authenticator app in production.",
+      "The first admin always needs a setup code in production. Without `EASY_CMS_SETUP_CODE` the server makes one and writes it to its log.",
+      "`integrationHosts` lists the private network hosts that addresses typed on the Integrations page may use. Sign-in with OpenID Connect checks the ID token's signature.",
+      "**`smtp()` now needs STARTTLS on any port for a mail server elsewhere.** If yours has no TLS, set `requireTLS: false`. `postgres({ ssl })` is new, with a warning in production when the connection isn't encrypted or its certificate isn't checked.",
+      "The shop limits guests' checkouts per IP and unpaid orders per customer. The sitemap and `llms.txt` are kept for a minute, and read again after a change.",
+      "Easy CMS was reviewed against every requirement of OWASP ASVS 5.0 levels 1 and 2. It is a self-review: `docs/security/asvs-l2.md` in the repository has the results, with what isn't met yet.",
+      "The schema changes: run `easy-cms migrate:create` after upgrading. It adds three columns to `sessions`."
+    ],
+    "packages": [
+      "@easy-cms/core",
+      "@easy-cms/admin",
+      "@easy-cms/auth-oauth",
+      "@easy-cms/db-postgres",
+      "@easy-cms/drizzle",
+      "@easy-cms/email-smtp",
+      "@easy-cms/plugin-ai",
+      "@easy-cms/plugin-analytics",
+      "@easy-cms/plugin-ecommerce",
+      "@easy-cms/plugin-multi-tenant",
+      "@easy-cms/plugin-seo",
+      "@easy-cms/plugin-social",
+      "create-easy-cms",
+      "easy-cms"
+    ],
+    "needsMigration": true
+  },
+  {
+    "version": "1.68.0",
+    "title": "Security hardening",
+    "date": "2026-12-23",
+    "kind": "minor",
+    "summary": "Hardening from a review against OWASP ASVS 5.0: update when you can. It covers uploads, sign-in limits, state machines, API keys and stored connections.",
+    "changes": [
+      "An API key needs **update** on a collection to run its state transitions and actions, also those with an `access` of their own.",
+      "A transition with its own `access` works only on documents its user may read, and `transitionHistory` tells visitors and site members no names or form values.",
+      "`create` access of media fields applies to uploads too.",
+      "Failed sign-ins are also counted per network and per account, and an IPv6 /64 counts as one client.",
+      "A connection in Integrations asks for its secrets again when its address changes.",
+      "Password links stop working when the account's email changes, and work once even when two requests use one at the same time. If your site confirms emails on its own page, send the token when the visitor presses a button, not when the page opens.",
+      "Fixed: with more than one copy of `@easy-cms/core` in the server's bundle, the REST API answered 500 instead of the error's own status, and `ui` and `join` fields were missing from the admin."
+    ],
+    "packages": [
+      "@easy-cms/core",
+      "@easy-cms/email-smtp",
+      "@easy-cms/plugin-graphql"
+    ],
+    "needsMigration": false
+  },
+  {
     "version": "1.67.0",
     "title": "Security fixes, and authenticator app codes",
     "date": "2026-12-23",
