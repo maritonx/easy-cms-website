@@ -1,5 +1,30 @@
 [
   {
+    "version": "1.67.0",
+    "title": "Security fixes, and authenticator app codes",
+    "date": "2026-12-23",
+    "kind": "minor",
+    "summary": "Security fixes: update as soon as you can. Also new: codes from an authenticator app at sign-in, roles from your identity provider's groups, and two ways to isolate Easy CMS in Postgres.",
+    "changes": [
+      "**Security fixes.** A security advisory with the details follows. Only staff can read form submissions, not site members; GraphQL queries of more than 10,000 tokens are refused; bulk operations still running during the update have to be started again; and the first time single sign-on matches a site member by email, the password the account had is removed.",
+      "Codes from an authenticator app (TOTP) when signing in with a password, with ten recovery codes. `auth.totp.requiredRoles`, or Settings → Single sign-on, says which roles must use one.",
+      "Roles from identity-provider groups: `auth.providerRoles` says which group gives which role, each time people sign in. Not yet tested with a real Microsoft Entra ID organization.",
+      "On Postgres, `postgres({ schema: 'easy_cms' })` keeps every table in a schema of its own, and the app can run as a role that only reads and writes data.",
+      "The schema changes: run `easy-cms migrate:create` after upgrading. It adds the `user-totp` table."
+    ],
+    "packages": [
+      "@easy-cms/core",
+      "@easy-cms/admin",
+      "@easy-cms/auth-oauth",
+      "@easy-cms/db-postgres",
+      "@easy-cms/drizzle",
+      "@easy-cms/plugin-form-builder",
+      "@easy-cms/plugin-graphql",
+      "easy-cms"
+    ],
+    "needsMigration": true
+  },
+  {
     "version": "1.66.0",
     "title": "Deep pages read only the rows they show",
     "date": "2026-12-16",
