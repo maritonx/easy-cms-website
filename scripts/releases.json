@@ -1,5 +1,40 @@
 [
   {
+    "version": "1.70.0",
+    "title": "Sites say they run Easy CMS",
+    "date": "2026-12-25",
+    "kind": "minor",
+    "summary": "Tools that detect a site's software can now recognize Easy CMS. It is on by default, for existing sites too, and never says the version.",
+    "changes": [
+      "Next.js sites wrapped in `withEasyCMS()` send `X-Generator: Easy CMS` with their pages.",
+      "Nuxt sites have `<meta name=\"generator\" content=\"Easy CMS\">`.",
+      "**To turn it off:** `withEasyCMS(nextConfig, { generator: false })` in Next.js, or `easyCms: { generator: false }` in `nuxt.config.ts`. A header or tag of your own wins."
+    ],
+    "packages": [
+      "@easy-cms/next",
+      "@easy-cms/nuxt"
+    ],
+    "needsMigration": false
+  },
+  {
+    "version": "1.69.1",
+    "title": "Fixes for Cloudflare Workers and sign-in",
+    "date": "2026-12-24",
+    "kind": "patch",
+    "summary": "Fixes writes that hung or were lost on Cloudflare Workers, and accounts locked by many right sign-ins at once.",
+    "changes": [
+      "Fixed: on Cloudflare Workers with `rateLimit` and SQLite over HTTP (Turso), a request could end while its counts were still being saved, and later writes hung or an audit log entry was lost.",
+      "On any host with `waitUntil` (Workers, Vercel, Netlify), the function is also kept for webhooks, the outbox, tasks, bulk actions and search indexing started by an API request.",
+      "Fixed: signing in to one account many times at once with the right password no longer locks it for that network. Wrong passwords still count."
+    ],
+    "packages": [
+      "@easy-cms/core",
+      "@easy-cms/drizzle",
+      "@easy-cms/db-sqlite"
+    ],
+    "needsMigration": false
+  },
+  {
     "version": "1.69.0",
     "title": "Accounts that are harder to take over, and safer connections",
     "date": "2026-12-23",

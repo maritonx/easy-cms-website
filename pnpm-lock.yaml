@@ -9,47 +9,47 @@ importers:
   .:
     dependencies:
       '@easy-cms/auth-oauth':
-        specifier: 1.69.0
-        version: 1.69.0(@easy-cms/core@1.69.0(sharp@0.35.5(@types/node@20.19.43)))
+        specifier: 1.70.0
+        version: 1.70.0(@easy-cms/core@1.70.0(sharp@0.35.5(@types/node@20.19.43)))
       '@easy-cms/core':
-        specifier: 1.69.0
-        version: 1.69.0(sharp@0.35.5(@types/node@20.19.43))
+        specifier: 1.70.0
+        version: 1.70.0(sharp@0.35.5(@types/node@20.19.43))
       '@easy-cms/db-sqlite':
-        specifier: 1.69.0
-        version: 1.69.0(@easy-cms/core@1.69.0(sharp@0.35.5(@types/node@20.19.43)))
+        specifier: 1.70.0
+        version: 1.70.0(@easy-cms/core@1.70.0(sharp@0.35.5(@types/node@20.19.43)))
       '@easy-cms/next':
-        specifier: 1.69.0
-        version: 1.69.0(@easy-cms/core@1.69.0(sharp@0.35.5(@types/node@20.19.43)))(@tiptap/core@3.32.0(@tiptap/pm@3.32.0))(@tiptap/pm@3.32.0)(next@16.4.6(@babel/core@7.29.7)(@types/node@20.19.43)(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(react@19.2.8)
+        specifier: 1.70.0
+        version: 1.70.0(@easy-cms/core@1.70.0(sharp@0.35.5(@types/node@20.19.43)))(@tiptap/core@3.32.0(@tiptap/pm@3.32.0))(@tiptap/pm@3.32.0)(next@16.4.6(@babel/core@7.29.7)(@types/node@20.19.43)(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(react@19.2.8)
       '@easy-cms/plugin-ai':
-        specifier: 1.69.0
-        version: 1.69.0(@easy-cms/core@1.69.0(sharp@0.35.5(@types/node@20.19.43)))
+        specifier: 1.70.0
+        version: 1.70.0(@easy-cms/core@1.70.0(sharp@0.35.5(@types/node@20.19.43)))
       '@easy-cms/plugin-analytics':
-        specifier: 1.69.0
-        version: 1.69.0(@easy-cms/core@1.69.0(sharp@0.35.5(@types/node@20.19.43)))
+        specifier: 1.70.0
+        version: 1.70.0(@easy-cms/core@1.70.0(sharp@0.35.5(@types/node@20.19.43)))
       '@easy-cms/plugin-backups':
-        specifier: 1.69.0
-        version: 1.69.0(@easy-cms/core@1.69.0(sharp@0.35.5(@types/node@20.19.43)))
+        specifier: 1.70.0
+        version: 1.70.0(@easy-cms/core@1.70.0(sharp@0.35.5(@types/node@20.19.43)))
       '@easy-cms/plugin-email':
-        specifier: 1.69.0
-        version: 1.69.0(@easy-cms/core@1.69.0(sharp@0.35.5(@types/node@20.19.43)))
+        specifier: 1.70.0
+        version: 1.70.0(@easy-cms/core@1.70.0(sharp@0.35.5(@types/node@20.19.43)))
       '@easy-cms/plugin-form-builder':
-        specifier: 1.69.0
-        version: 1.69.0(@easy-cms/core@1.69.0(sharp@0.35.5(@types/node@20.19.43)))
+        specifier: 1.70.0
+        version: 1.70.0(@easy-cms/core@1.70.0(sharp@0.35.5(@types/node@20.19.43)))
       '@easy-cms/plugin-notify':
-        specifier: 1.69.0
-        version: 1.69.0(@easy-cms/core@1.69.0(sharp@0.35.5(@types/node@20.19.43)))
+        specifier: 1.70.0
+        version: 1.70.0(@easy-cms/core@1.70.0(sharp@0.35.5(@types/node@20.19.43)))
       '@easy-cms/plugin-seo':
-        specifier: 1.69.0
-        version: 1.69.0(@easy-cms/core@1.69.0(sharp@0.35.5(@types/node@20.19.43)))
+        specifier: 1.70.0
+        version: 1.70.0(@easy-cms/core@1.70.0(sharp@0.35.5(@types/node@20.19.43)))
       '@easy-cms/plugin-social':
-        specifier: 1.69.0
-        version: 1.69.0(@easy-cms/core@1.69.0(sharp@0.35.5(@types/node@20.19.43)))
+        specifier: 1.70.0
+        version: 1.70.0(@easy-cms/core@1.70.0(sharp@0.35.5(@types/node@20.19.43)))
       '@easy-cms/richtext':
-        specifier: 1.69.0
-        version: 1.69.0
+        specifier: 1.70.0
+        version: 1.70.0
       '@easy-cms/storage-vercel-blob':
-        specifier: 1.69.0
-        version: 1.69.0(@easy-cms/core@1.69.0(sharp@0.35.5(@types/node@20.19.43)))
+        specifier: 1.70.0
+        version: 1.70.0(@easy-cms/core@1.70.0(sharp@0.35.5(@types/node@20.19.43)))
       '@fontsource/ibm-plex-sans-thai':
         specifier: ^5.3.0
         version: 5.3.0
@@ -112,8 +112,8 @@ importers:
         specifier: ^19
         version: 19.3.0(@types/react@19.3.0)
       easy-cms:
-        specifier: 1.69.0
-        version: 1.69.0(@tiptap/core@3.32.0(@tiptap/pm@3.32.0))(@tiptap/pm@3.32.0)(sharp@0.35.5(@types/node@20.19.43))
+        specifier: 1.70.0
+        version: 1.70.0(@tiptap/core@3.32.0(@tiptap/pm@3.32.0))(@tiptap/pm@3.32.0)(sharp@0.35.5(@types/node@20.19.43))
       eslint:
         specifier: ^9
         version: 9.39.5(jiti@2.7.0)
@@ -202,18 +202,18 @@ packages:
   '@drizzle-team/brocli@0.10.2':
     resolution: {integrity: sha512-z33Il7l5dKjUgGULTqBsQBQwckHh5AbIuxhdsIxDDiZAzBOrZO6q9ogcWC65kU382AfynTfgNumVcNIjuIua6w==}
 
-  '@easy-cms/admin@1.69.0':
-    resolution: {integrity: sha512-v4QRrYjSzB3/SOP4xT0xHk8rmcaFpDrMh5TiYAJwdsiDjzqPV5CtGR5uqAFl/m7/CtF9nXcH9RKgv4FPCLiYUg==}
+  '@easy-cms/admin@1.70.0':
+    resolution: {integrity: sha512-c0Jz5RMe77bzZEDX+XMIzunIP/sk1sPYbCNrQoStV4ihTpSMUJt/Ncz9h/+wpVTH4es/GJ35HdG22bIyy1SBdQ==}
     engines: {node: '>=22.12'}
 
-  '@easy-cms/auth-oauth@1.69.0':
-    resolution: {integrity: sha512-KJgcoVlpOsKy0g3dHcs/XLPScS97ggo+NUUir26Li/bXBRMIPHLrJFx1RRzB5LhRNlDHARH3oG0TyKYMD9LFkA==}
+  '@easy-cms/auth-oauth@1.70.0':
+    resolution: {integrity: sha512-rcIA2WEPNB/4O0zrqBeItu+Glx2E2f4W7eQYXKoKvHdf3IGa7kPsmew6TdDUl7h7lB4Fk3zas+Vi3+bZAXFqGA==}
     engines: {node: '>=22.12'}
     peerDependencies:
-      '@easy-cms/core': ^1.69.0
+      '@easy-cms/core': ^1.70.0
 
-  '@easy-cms/core@1.69.0':
-    resolution: {integrity: sha512-UdG0/BP6NBbubqvU0mvXRVajIROEDKwB8aSfjT2SAwrjRaeihn5kz0reJajcaqg4Yslg46L1Zau2dCkl+MuFlA==}
+  '@easy-cms/core@1.70.0':
+    resolution: {integrity: sha512-ql1U3+4dWCqSWLH+0WVEGOsKp6D6giiyXkrs5FU/tNjc9LTZJIHXR6yPaB/eIoBNr4aCMRUmCHQimi/haOghmA==}
     engines: {node: '>=22.12'}
     peerDependencies:
       '@opentelemetry/api': '>=1.9.0 <2'
@@ -224,88 +224,88 @@ packages:
       sharp:
         optional: true
 
-  '@easy-cms/db-sqlite@1.69.0':
-    resolution: {integrity: sha512-E2lGv8LBXe3aif4KHGZG39d4oUw5qqLNNbwqbHtd/k2yEEXIInhfZP0qVDp4ufc9StfEvU7ktsAnW8jWbTnGXw==}
+  '@easy-cms/db-sqlite@1.70.0':
+    resolution: {integrity: sha512-vRuGYGPaJ6xqHmH6KQtcJ8c1VmR8FQF+AiUxCjen6SDzSDQ9Uw3mK2AKrkTwaHgysQlReLEgtc86yphMSgfo5Q==}
     engines: {node: '>=22.12'}
     peerDependencies:
-      '@easy-cms/core': ^1.69.0
+      '@easy-cms/core': ^1.70.0
 
-  '@easy-cms/drizzle@1.69.0':
-    resolution: {integrity: sha512-gZl6XVx7rvl9KPXE+Wz2sdtR3tihL0Eo7zfp8K1Y2Bl9ohFwyGZVij9srtWB+ZDgzHBJjnzBVpe+DVPW3gh5bA==}
+  '@easy-cms/drizzle@1.70.0':
+    resolution: {integrity: sha512-BU+s55J003Hi/Cl94MLoTxyCpvn6cjV6RfL+kfj9DYmFb1uwk49TamJ5bV4t+yV+V7X6hLH++D71CsyAZh0Ovw==}
     engines: {node: '>=22.12'}
     peerDependencies:
-      '@easy-cms/core': ^1.69.0
+      '@easy-cms/core': ^1.70.0
 
-  '@easy-cms/next@1.69.0':
-    resolution: {integrity: sha512-A9VNFQPnGMh/WJxqYrdAlnxaz19oERjIlYvuDfTuCwt132rdLEqqvd3G1C+X1Fr9OtwvaonfS6NQs+n1rXyDEg==}
+  '@easy-cms/next@1.70.0':
+    resolution: {integrity: sha512-D2T/pS9k6wmOC6GtzpVLTsZyClM91GTXX3V0DAJ7DF3eDXSeLVa1u+yZBy9SehBElkbtJxolm3jO3nofdLG8bA==}
     engines: {node: '>=22.12'}
     peerDependencies:
-      '@easy-cms/core': ^1.69.0
+      '@easy-cms/core': ^1.70.0
       next: '>=15.0.0'
       react: '>=19.0.0'
 
-  '@easy-cms/plugin-ai@1.69.0':
-    resolution: {integrity: sha512-iTHteGkWjLbIXHqVJJp7t7sV8IH9AadKqm6bSTUBQiHOaQmy8BbBOtMOrY7/xvC3QcTEnRoKBAbe0O+VBekEtw==}
+  '@easy-cms/plugin-ai@1.70.0':
+    resolution: {integrity: sha512-bFfuQ4SE9QT/qCRZHM6W+TgeWpSVwWk7Q5do8EEyq8UjHSUpUZWnN4i8/1AnMPdhAorcEiyw1UNrml4GPYDR9w==}
     engines: {node: '>=22.12'}
     peerDependencies:
-      '@easy-cms/core': ^1.69.0
+      '@easy-cms/core': ^1.70.0
 
-  '@easy-cms/plugin-analytics@1.69.0':
-    resolution: {integrity: sha512-k2acw5HX6glP0dD8RE0VzK/GR1g/tqWj3YlVVIqJvVjkD303OEw1InLo9BxeQxNlWD7Sjra9pJPR9DC8ZAYCNA==}
+  '@easy-cms/plugin-analytics@1.70.0':
+    resolution: {integrity: sha512-fqzbdEN4j2bG00IIT2WdatgkQaRDt2/frWVbgeaiSHYHv2FoQ40KlsM5PPvzCoVoYWDdE18FKb3z5fIRA96pow==}
     engines: {node: '>=22.12'}
     peerDependencies:
-      '@easy-cms/core': ^1.69.0
+      '@easy-cms/core': ^1.70.0
 
-  '@easy-cms/plugin-backups@1.69.0':
-    resolution: {integrity: sha512-+J7fmsVcp8sV4MbTO81rksGw0Kj/IpRd+vqGpou0xpnqplnJQxIamFktjefc/tu1m7Ld3/ZE9muC4FR1L8rwbA==}
+  '@easy-cms/plugin-backups@1.70.0':
+    resolution: {integrity: sha512-lLZo9/uq+Q86hMuA3g7tthfqdSeBS1HZt0bRB/0oalmMab5aYQxkIEgzlVPwhMNC96k8yZHGRlBjZmIv4F8ojg==}
     engines: {node: '>=22.12'}
     peerDependencies:
-      '@easy-cms/core': ^1.69.0
+      '@easy-cms/core': ^1.70.0
 
-  '@easy-cms/plugin-email@1.69.0':
-    resolution: {integrity: sha512-GZ3wNLRx+05Q212lMYuaZsn+tY9x0TFCWNMf0P6+HENbszjXY4tibL8dFKkHNv2cKegkKzE3bXoDHycrNG3XQA==}
+  '@easy-cms/plugin-email@1.70.0':
+    resolution: {integrity: sha512-BnimTusWe5/LvSWSabSVb5CCTk8LeYATxjuW2Nr7DdCxCYKkgFCWcyu+c+2Q/wcz3JLFGwYfJvptkK+Lbw0bIA==}
     engines: {node: '>=22.12'}
     peerDependencies:
-      '@easy-cms/core': ^1.69.0
+      '@easy-cms/core': ^1.70.0
 
-  '@easy-cms/plugin-form-builder@1.69.0':
-    resolution: {integrity: sha512-iEVwVsGOKCveLTGTNZfnzIGiOeLDHIaL6eG0yaXksoeRKxpB7WLonwX6S4vldQFqqphnwTBqnLGgQup1Ygr9Zg==}
+  '@easy-cms/plugin-form-builder@1.70.0':
+    resolution: {integrity: sha512-c0cdkBleqBqGLfykOKOdLdUVnUPxJXASnwcquNZb1+aTg71Hp7av2SiwcNv+yCJmks8CbpI7+0QiDP4Yr9SNuQ==}
     engines: {node: '>=22.12'}
     peerDependencies:
-      '@easy-cms/core': ^1.69.0
+      '@easy-cms/core': ^1.70.0
 
-  '@easy-cms/plugin-notify@1.69.0':
-    resolution: {integrity: sha512-O5LImLX+WeIILPJoockWcRIMGo1D3Y0KLE3NKSOPr5UhBCiHyJprm+b5NLNKsw6oSCQxFXhIwaNb72b3U8xs4Q==}
+  '@easy-cms/plugin-notify@1.70.0':
+    resolution: {integrity: sha512-1y/qybHxb9dER8vzdLS0CJi0DV5ozOh4jmkfzV+9MloLxrDgUgyON7QLp8208hF5LW+3w7ODpAushTewFq7R8g==}
     engines: {node: '>=22.12'}
     peerDependencies:
-      '@easy-cms/core': ^1.69.0
+      '@easy-cms/core': ^1.70.0
 
-  '@easy-cms/plugin-seo@1.69.0':
-    resolution: {integrity: sha512-Ctuq25U1FMRR6SFMg3weZvi5tAXOB8/g77trr6wy24xYksDFo2D6W/XpXTUVteqR75PM6yZI2suFcd4HlMzBhg==}
+  '@easy-cms/plugin-seo@1.70.0':
+    resolution: {integrity: sha512-WKyJU38CVPXRTQ24tvNAuUvzLUq2LXOYvLBX3U/F0yAH3jR++uzt3Yu6AleLJimR1oXBakowkv/4FJbKXhryJg==}
     engines: {node: '>=22.12'}
     peerDependencies:
-      '@easy-cms/core': ^1.69.0
+      '@easy-cms/core': ^1.70.0
 
-  '@easy-cms/plugin-social@1.69.0':
-    resolution: {integrity: sha512-ByGkVa5UXvFJYXBxdN5M6gCpXOqDdH5yVXBWHdf/WjF37epSIDZoPtVPyRZKW0z2YNpMvfTyTTsJquYk/sEbVg==}
+  '@easy-cms/plugin-social@1.70.0':
+    resolution: {integrity: sha512-qvuZNCkD3ytbpDxJR6YnfLqnwP9FsLXU9Zn9D3tJwzuiLBYvFuAJqUt2ahDxkITiUPB5wttJ+sI3ye/d1W+oiQ==}
     engines: {node: '>=22.12'}
     peerDependencies:
-      '@easy-cms/core': ^1.69.0
+      '@easy-cms/core': ^1.70.0
 
-  '@easy-cms/richtext@1.69.0':
-    resolution: {integrity: sha512-MT9yIkP/R43LqgEzA3O7vENb5Yi3bMUgzVjGt1v2Z3iR7qTb1Ijc5RAmEqAPJJ6d0mSB4Y85R3oCXw53lEPt5Q==}
+  '@easy-cms/richtext@1.70.0':
+    resolution: {integrity: sha512-V8BsyKCslglOy2cJHE4RNNwdPkSrhP/LZds2vmj1WXzZxlAESqrQLKSwXRpT5lX9UT+NFRf9un3r7J3N20HRbQ==}
 
-  '@easy-cms/storage-s3@1.69.0':
-    resolution: {integrity: sha512-kDGA0Q3HZfiT058kpVfXn0mu8obj5yzEMCRb+98SyrGpKUcaztGE6K9aEKytT48VBBh9LcY7rOE2seNjzfB0OQ==}
+  '@easy-cms/storage-s3@1.70.0':
+    resolution: {integrity: sha512-BqkfXtg+cLGcKuyMp1gMkIFRKyAdbaN9bxXsubtPyhHtUQK6vGx/EhFys7Xdo/AQgr2aPQev5ML25lhN6KW8Iw==}
     engines: {node: '>=22.12'}
     peerDependencies:
-      '@easy-cms/core': ^1.69.0
+      '@easy-cms/core': ^1.70.0
 
-  '@easy-cms/storage-vercel-blob@1.69.0':
-    resolution: {integrity: sha512-ZV9ib07KxIeiEknsXGYn35r1W4X3++D3ha35IAabTr7mBn+yRCeDfE0Yr82j33tP6v4U2o5bvwmC4B/llid46g==}
+  '@easy-cms/storage-vercel-blob@1.70.0':
+    resolution: {integrity: sha512-dCKzBgAGfaBJyL8Zo69a2nRMIj1ulfSfPkaImvVd2mOuHwrbPgG3fysEIjU0gsX8p/N8w30gBdCsl14dsu7L/g==}
     engines: {node: '>=22.12'}
     peerDependencies:
-      '@easy-cms/core': ^1.69.0
+      '@easy-cms/core': ^1.70.0
 
   '@emnapi/core@1.10.0':
     resolution: {integrity: sha512-yq6OkJ4p82CAfPl0u9mQebQHKPJkY7WrIuk205cTYnYe+k2Z8YBh11FrbRG/H6ihirqcacOgl2BIO8oyMQLeXw==}
@@ -1800,8 +1800,8 @@ packages:
     resolution: {integrity: sha512-KIN/nDJBQRcXw0MLVhZE9iQHmG68qAVIBg9CqmUYjmQIhgij9U5MFvrqkUL5FbtyyzZuOeOt0zdeRe4UY7ct+A==}
     engines: {node: '>= 0.4'}
 
-  easy-cms@1.69.0:
-    resolution: {integrity: sha512-DyV7HitOcHOiOL3Gssf3iXvqCsOH8ihy1+iX//2ldNrlZ/xYqYVNI02AItfVRUN/5l7jfCru6a7GKM3iJ3J7gA==}
+  easy-cms@1.70.0:
+    resolution: {integrity: sha512-YIpnGiEJ7h5c//4+nS0cv5hRD7guZ1SCof8nmKxi/2CrxomW0EJibOSEP3mT0LUpzHK/2xPSW6OYU4BJ3UhZDw==}
     engines: {node: '>=22.12'}
     hasBin: true
 
@@ -3316,19 +3316,19 @@ snapshots:
 
   '@drizzle-team/brocli@0.10.2': {}
 
-  '@easy-cms/admin@1.69.0(@tiptap/core@3.32.0(@tiptap/pm@3.32.0))(@tiptap/pm@3.32.0)':
+  '@easy-cms/admin@1.70.0(@tiptap/core@3.32.0(@tiptap/pm@3.32.0))(@tiptap/pm@3.32.0)':
     dependencies:
       '@tiptap/extension-table': 3.32.0(@tiptap/core@3.32.0(@tiptap/pm@3.32.0))(@tiptap/pm@3.32.0)
     transitivePeerDependencies:
       - '@tiptap/core'
       - '@tiptap/pm'
 
-  '@easy-cms/auth-oauth@1.69.0(@easy-cms/core@1.69.0(sharp@0.35.5(@types/node@20.19.43)))':
+  '@easy-cms/auth-oauth@1.70.0(@easy-cms/core@1.70.0(sharp@0.35.5(@types/node@20.19.43)))':
     dependencies:
-      '@easy-cms/core': 1.69.0(sharp@0.35.5(@types/node@20.19.43))
+      '@easy-cms/core': 1.70.0(sharp@0.35.5(@types/node@20.19.43))
       oauth4webapi: 3.8.8
 
-  '@easy-cms/core@1.69.0(sharp@0.35.5(@types/node@20.19.43))':
+  '@easy-cms/core@1.70.0(sharp@0.35.5(@types/node@20.19.43))':
     dependencies:
       '@noble/ciphers': 2.4.0
       '@noble/hashes': 2.4.0
@@ -3336,10 +3336,10 @@ snapshots:
     optionalDependencies:
       sharp: 0.35.5(@types/node@20.19.43)
 
-  '@easy-cms/db-sqlite@1.69.0(@easy-cms/core@1.69.0(sharp@0.35.5(@types/node@20.19.43)))':
+  '@easy-cms/db-sqlite@1.70.0(@easy-cms/core@1.70.0(sharp@0.35.5(@types/node@20.19.43)))':
     dependencies:
-      '@easy-cms/core': 1.69.0(sharp@0.35.5(@types/node@20.19.43))
-      '@easy-cms/drizzle': 1.69.0(@easy-cms/core@1.69.0(sharp@0.35.5(@types/node@20.19.43)))(@libsql/client@0.18.0)
+      '@easy-cms/core': 1.70.0(sharp@0.35.5(@types/node@20.19.43))
+      '@easy-cms/drizzle': 1.70.0(@easy-cms/core@1.70.0(sharp@0.35.5(@types/node@20.19.43)))(@libsql/client@0.18.0)
       '@libsql/client': 0.18.0
       drizzle-kit: 0.31.11
       drizzle-orm: 0.45.4(@libsql/client@0.18.0)
@@ -3376,9 +3376,9 @@ snapshots:
       - sqlite3
       - utf-8-validate
 
-  '@easy-cms/drizzle@1.69.0(@easy-cms/core@1.69.0(sharp@0.35.5(@types/node@20.19.43)))(@libsql/client@0.18.0)':
+  '@easy-cms/drizzle@1.70.0(@easy-cms/core@1.70.0(sharp@0.35.5(@types/node@20.19.43)))(@libsql/client@0.18.0)':
     dependencies:
-      '@easy-cms/core': 1.69.0(sharp@0.35.5(@types/node@20.19.43))
+      '@easy-cms/core': 1.70.0(sharp@0.35.5(@types/node@20.19.43))
       drizzle-kit: 0.31.11
       drizzle-orm: 0.45.4(@libsql/client@0.18.0)
     transitivePeerDependencies:
@@ -3413,61 +3413,61 @@ snapshots:
       - sql.js
       - sqlite3
 
-  '@easy-cms/next@1.69.0(@easy-cms/core@1.69.0(sharp@0.35.5(@types/node@20.19.43)))(@tiptap/core@3.32.0(@tiptap/pm@3.32.0))(@tiptap/pm@3.32.0)(next@16.4.6(@babel/core@7.29.7)(@types/node@20.19.43)(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(react@19.2.8)':
+  '@easy-cms/next@1.70.0(@easy-cms/core@1.70.0(sharp@0.35.5(@types/node@20.19.43)))(@tiptap/core@3.32.0(@tiptap/pm@3.32.0))(@tiptap/pm@3.32.0)(next@16.4.6(@babel/core@7.29.7)(@types/node@20.19.43)(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(react@19.2.8)':
     dependencies:
-      '@easy-cms/admin': 1.69.0(@tiptap/core@3.32.0(@tiptap/pm@3.32.0))(@tiptap/pm@3.32.0)
-      '@easy-cms/core': 1.69.0(sharp@0.35.5(@types/node@20.19.43))
+      '@easy-cms/admin': 1.70.0(@tiptap/core@3.32.0(@tiptap/pm@3.32.0))(@tiptap/pm@3.32.0)
+      '@easy-cms/core': 1.70.0(sharp@0.35.5(@types/node@20.19.43))
       next: 16.4.6(@babel/core@7.29.7)(@types/node@20.19.43)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
       react: 19.2.8
     transitivePeerDependencies:
       - '@tiptap/core'
       - '@tiptap/pm'
 
-  '@easy-cms/plugin-ai@1.69.0(@easy-cms/core@1.69.0(sharp@0.35.5(@types/node@20.19.43)))':
+  '@easy-cms/plugin-ai@1.70.0(@easy-cms/core@1.70.0(sharp@0.35.5(@types/node@20.19.43)))':
     dependencies:
-      '@easy-cms/core': 1.69.0(sharp@0.35.5(@types/node@20.19.43))
+      '@easy-cms/core': 1.70.0(sharp@0.35.5(@types/node@20.19.43))
 
-  '@easy-cms/plugin-analytics@1.69.0(@easy-cms/core@1.69.0(sharp@0.35.5(@types/node@20.19.43)))':
+  '@easy-cms/plugin-analytics@1.70.0(@easy-cms/core@1.70.0(sharp@0.35.5(@types/node@20.19.43)))':
     dependencies:
-      '@easy-cms/core': 1.69.0(sharp@0.35.5(@types/node@20.19.43))
+      '@easy-cms/core': 1.70.0(sharp@0.35.5(@types/node@20.19.43))
 
-  '@easy-cms/plugin-backups@1.69.0(@easy-cms/core@1.69.0(sharp@0.35.5(@types/node@20.19.43)))':
+  '@easy-cms/plugin-backups@1.70.0(@easy-cms/core@1.70.0(sharp@0.35.5(@types/node@20.19.43)))':
     dependencies:
-      '@easy-cms/core': 1.69.0(sharp@0.35.5(@types/node@20.19.43))
-      '@easy-cms/storage-s3': 1.69.0(@easy-cms/core@1.69.0(sharp@0.35.5(@types/node@20.19.43)))
+      '@easy-cms/core': 1.70.0(sharp@0.35.5(@types/node@20.19.43))
+      '@easy-cms/storage-s3': 1.70.0(@easy-cms/core@1.70.0(sharp@0.35.5(@types/node@20.19.43)))
 
-  '@easy-cms/plugin-email@1.69.0(@easy-cms/core@1.69.0(sharp@0.35.5(@types/node@20.19.43)))':
+  '@easy-cms/plugin-email@1.70.0(@easy-cms/core@1.70.0(sharp@0.35.5(@types/node@20.19.43)))':
     dependencies:
-      '@easy-cms/core': 1.69.0(sharp@0.35.5(@types/node@20.19.43))
+      '@easy-cms/core': 1.70.0(sharp@0.35.5(@types/node@20.19.43))
 
-  '@easy-cms/plugin-form-builder@1.69.0(@easy-cms/core@1.69.0(sharp@0.35.5(@types/node@20.19.43)))':
+  '@easy-cms/plugin-form-builder@1.70.0(@easy-cms/core@1.70.0(sharp@0.35.5(@types/node@20.19.43)))':
     dependencies:
-      '@easy-cms/core': 1.69.0(sharp@0.35.5(@types/node@20.19.43))
-      '@easy-cms/richtext': 1.69.0
+      '@easy-cms/core': 1.70.0(sharp@0.35.5(@types/node@20.19.43))
+      '@easy-cms/richtext': 1.70.0
 
-  '@easy-cms/plugin-notify@1.69.0(@easy-cms/core@1.69.0(sharp@0.35.5(@types/node@20.19.43)))':
+  '@easy-cms/plugin-notify@1.70.0(@easy-cms/core@1.70.0(sharp@0.35.5(@types/node@20.19.43)))':
     dependencies:
-      '@easy-cms/core': 1.69.0(sharp@0.35.5(@types/node@20.19.43))
+      '@easy-cms/core': 1.70.0(sharp@0.35.5(@types/node@20.19.43))
 
-  '@easy-cms/plugin-seo@1.69.0(@easy-cms/core@1.69.0(sharp@0.35.5(@types/node@20.19.43)))':
+  '@easy-cms/plugin-seo@1.70.0(@easy-cms/core@1.70.0(sharp@0.35.5(@types/node@20.19.43)))':
     dependencies:
-      '@easy-cms/core': 1.69.0(sharp@0.35.5(@types/node@20.19.43))
-      '@easy-cms/richtext': 1.69.0
+      '@easy-cms/core': 1.70.0(sharp@0.35.5(@types/node@20.19.43))
+      '@easy-cms/richtext': 1.70.0
 
-  '@easy-cms/plugin-social@1.69.0(@easy-cms/core@1.69.0(sharp@0.35.5(@types/node@20.19.43)))':
+  '@easy-cms/plugin-social@1.70.0(@easy-cms/core@1.70.0(sharp@0.35.5(@types/node@20.19.43)))':
     dependencies:
-      '@easy-cms/core': 1.69.0(sharp@0.35.5(@types/node@20.19.43))
+      '@easy-cms/core': 1.70.0(sharp@0.35.5(@types/node@20.19.43))
 
-  '@easy-cms/richtext@1.69.0': {}
+  '@easy-cms/richtext@1.70.0': {}
 
-  '@easy-cms/storage-s3@1.69.0(@easy-cms/core@1.69.0(sharp@0.35.5(@types/node@20.19.43)))':
+  '@easy-cms/storage-s3@1.70.0(@easy-cms/core@1.70.0(sharp@0.35.5(@types/node@20.19.43)))':
     dependencies:
-      '@easy-cms/core': 1.69.0(sharp@0.35.5(@types/node@20.19.43))
+      '@easy-cms/core': 1.70.0(sharp@0.35.5(@types/node@20.19.43))
       aws4fetch: 1.0.20
 
-  '@easy-cms/storage-vercel-blob@1.69.0(@easy-cms/core@1.69.0(sharp@0.35.5(@types/node@20.19.43)))':
+  '@easy-cms/storage-vercel-blob@1.70.0(@easy-cms/core@1.70.0(sharp@0.35.5(@types/node@20.19.43)))':
     dependencies:
-      '@easy-cms/core': 1.69.0(sharp@0.35.5(@types/node@20.19.43))
+      '@easy-cms/core': 1.70.0(sharp@0.35.5(@types/node@20.19.43))
       '@vercel/blob': 3.0.1
 
   '@emnapi/core@1.10.0':
@@ -4619,10 +4619,10 @@ snapshots:
       es-errors: 1.3.0
       gopd: 1.2.0
 
-  easy-cms@1.69.0(@tiptap/core@3.32.0(@tiptap/pm@3.32.0))(@tiptap/pm@3.32.0)(sharp@0.35.5(@types/node@20.19.43)):
+  easy-cms@1.70.0(@tiptap/core@3.32.0(@tiptap/pm@3.32.0))(@tiptap/pm@3.32.0)(sharp@0.35.5(@types/node@20.19.43)):
     dependencies:
-      '@easy-cms/admin': 1.69.0(@tiptap/core@3.32.0(@tiptap/pm@3.32.0))(@tiptap/pm@3.32.0)
-      '@easy-cms/core': 1.69.0(sharp@0.35.5(@types/node@20.19.43))
+      '@easy-cms/admin': 1.70.0(@tiptap/core@3.32.0(@tiptap/pm@3.32.0))(@tiptap/pm@3.32.0)
+      '@easy-cms/core': 1.70.0(sharp@0.35.5(@types/node@20.19.43))
     transitivePeerDependencies:
       - '@opentelemetry/api'
       - '@tiptap/core'
