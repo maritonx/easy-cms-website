@@ -11,7 +11,7 @@ On the server, `/srv/easycms` holds:
 
 | | |
 |---|---|
-| `compose.yaml`, `Caddyfile` | copied from `deploy/` on every deploy |
+| `compose.yaml`, `Caddyfile`, `add-release.sh` | copied from `deploy/` on every deploy |
 | `studio/`, `studio.caddy` | Studio's files and site blocks, from the Easy CMS repo's releases |
 | `.env` | the production variables, written by hand (mode 600, never committed) |
 | `data/cms.db` | the database |
@@ -80,8 +80,9 @@ From the server (`ssh deploy@<host>`, `cd /srv/easycms`):
   in the database keeps its text: changing `content/posts` doesn't update it, so edit it in the
   admin too
 - A new Easy CMS release on the changelog and the home page badge: add it to the top of
-  `scripts/releases.json`, deploy, then `docker compose exec web node --import tsx scripts/add-release.mts`
-  (`--dry-run` first to see what changes)
+  `scripts/releases.json`, deploy, then `./add-release.sh` (from your own machine:
+  `ssh -t deploy@<host> /srv/easycms/add-release.sh`). It shows what would change, asks, writes it
+  and looks for it on the site
 - Roll back: `WEB_IMAGE=ghcr.io/maritonx/easy-cms-website:<commit> docker compose up -d web`
 - Back up: Settings → Backups in the admin, or copy `data/cms.db` and `uploads/`
 

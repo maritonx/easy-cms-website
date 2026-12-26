@@ -9,7 +9,7 @@
  *
  * On easycms.dev, from the server once this file is deployed (deploy/README.md, "Day to day"):
  *
- *   docker compose exec web node --import tsx scripts/add-release.mts --dry-run
+ *   ./add-release.sh                     asks before it writes
  *
  * The release is added only when its version isn't on the changelog yet, so running it twice
  * is safe. The badge shows the minor version (1.65) for a minor or major release and the full

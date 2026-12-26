@@ -59,9 +59,9 @@ jobs:
           printf '%s\n' "${{ secrets.DEPLOY_SSH_KEY }}" > ~/.ssh/id_ed25519
           chmod 600 ~/.ssh/id_ed25519
           printf '%s\n' "${{ secrets.DEPLOY_KNOWN_HOSTS }}" > ~/.ssh/known_hosts
-      - name: Copy compose.yaml and Caddyfile
+      - name: Copy compose.yaml, Caddyfile and add-release.sh
         run: |
-          scp deploy/compose.yaml deploy/Caddyfile deploy@${{ secrets.DEPLOY_HOST }}:/srv/easycms/
+          scp -p deploy/compose.yaml deploy/Caddyfile deploy/add-release.sh deploy@${{ secrets.DEPLOY_HOST }}:/srv/easycms/
           # Studio's files and site blocks come from the Easy CMS repo; until its first release,
           # an empty studio.caddy (Caddy imports it) and an empty folder.
           ssh deploy@${{ secrets.DEPLOY_HOST }} "cd /srv/easycms && touch studio.caddy && mkdir -p studio"
