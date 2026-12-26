@@ -234,7 +234,8 @@ export default defineConfig({
       generateURL: ({ doc }) => (postPath(doc) ? `${SITE_URL}${postPath(doc)}` : null),
       // app/llms.txt builds its own file with the docs; this keeps the plugin's routes quiet.
       llms: false,
-      indexNow: { key: INDEXNOW_KEY },
+      // What IndexNow doesn't take is sent again later: Settings → Jobs → Tasks.
+      indexNow: { key: INDEXNOW_KEY, retry: true },
     }),
     // The contact form behind the button in the corner (components/contact-widget.tsx), seeded
     // as the "contact" form. Cloudflare Turnstile joins the built-in bot checks once
