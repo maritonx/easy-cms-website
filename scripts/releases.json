@@ -1,5 +1,30 @@
 [
   {
+    "version": "1.71.0",
+    "title": "Getting ready for 2.0",
+    "date": "2026-12-26",
+    "kind": "minor",
+    "summary": "Five warnings tell you what Easy CMS 2.0 will change in your project, each with an option to choose now. Scheduling also says what a document still lacks.",
+    "changes": [
+      "**`access.checkAfterUpdate`** on a collection: a change may no longer take a document out of what the user may edit, such as moving an order to another branch. Such a change is rolled back and answers `403` with `OUTSIDE_ACCESS`.",
+      "**`requiredLocales`**: the languages in which a `required` field must be filled in before publishing: the default one, every one, or the one being saved.",
+      "**Scheduling an incomplete document** lists the required fields still empty at once, each a link to it. It can still be scheduled, and filled in before the time comes.",
+      "**`legacySignature: false`** on a webhook stops the old `x-easy-cms-signature` header, once the receiver checks `x-easy-cms-signature-v2`.",
+      "**New warnings**, `EASY_CMS_DEP007` to `EASY_CMS_DEP011`, in the server's log: the outbox, Node.js older than 24.11, webhook signatures, required fields empty in the default language, and changes that leave a user's access. Setting the option ends each one. Your project works as before until you do. The Versioning page of the docs lists them.",
+      "Fixed: background work on a published document, such as the social and nested docs plugins', no longer fails because a required field was empty already."
+    ],
+    "packages": [
+      "@easy-cms/core",
+      "@easy-cms/admin",
+      "@easy-cms/drizzle",
+      "@easy-cms/db-sqlite",
+      "@easy-cms/db-postgres",
+      "@easy-cms/plugin-multi-tenant",
+      "create-easy-cms"
+    ],
+    "needsMigration": false
+  },
+  {
     "version": "1.70.0",
     "title": "Sites say they run Easy CMS",
     "date": "2026-12-25",
