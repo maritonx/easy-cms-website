@@ -1,5 +1,21 @@
 [
   {
+    "version": "1.72.0",
+    "title": "IndexNow tries again",
+    "date": "2026-12-26",
+    "kind": "minor",
+    "summary": "The SEO plugin can send changed pages to search engines again when IndexNow is down, instead of only logging it.",
+    "changes": [
+      "**`indexNow: { key, retry: true }`** in `seoPlugin()` sends again what IndexNow didn't take, because it was unreachable, got too many requests or had a server error: after 1 and 5 minutes, half an hour, 2 and 12 hours.",
+      "What waits, and what was given up on, is listed in Settings → Jobs → Tasks.",
+      "**To turn it on** in a project without `tasks` or `workflows`, also create a migration: `easy-cms migrate:create`. Without `retry`, a failure is only logged, as before."
+    ],
+    "packages": [
+      "@easy-cms/plugin-seo"
+    ],
+    "needsMigration": false
+  },
+  {
     "version": "1.71.0",
     "title": "Getting ready for 2.0",
     "date": "2026-12-26",
