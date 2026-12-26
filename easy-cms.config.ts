@@ -76,6 +76,9 @@ export default defineConfig({
   ...(process.env.EASY_CMS_BACKUP_KEY
     ? { backups: { encryptionKey: process.env.EASY_CMS_BACKUP_KEY } }
     : {}),
+  // What follows a save (the SEO plugin's IndexNow hook on posts) is kept in the database with it
+  // and runs after the response; Settings → Jobs → Outbox lists what failed. The default in 2.0.
+  outbox: true,
   admin: { locale: 'en', siteURL: SITE_URL },
   auth: { providers: [googleProvider], ...(googleConfigured ? { password: false } : {}) },
   collections: [
