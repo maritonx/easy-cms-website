@@ -1,5 +1,40 @@
 [
   {
+    "version": "1.73.1",
+    "title": "The MCP server asks before it guesses",
+    "date": "2026-12-28",
+    "kind": "patch",
+    "summary": "The MCP server's notes tell assistants not to make up facts.",
+    "changes": [
+      "When a tool needs something the assistant wasn't told, such as the reason for closing a ticket, the MCP server's built-in notes now say to ask for it first. Notes guide an assistant; they can't force it."
+    ],
+    "packages": [
+      "@easy-cms/plugin-mcp"
+    ],
+    "needsMigration": false
+  },
+  {
+    "version": "1.73.0",
+    "title": "Clearer tools for AI assistants",
+    "date": "2026-12-28",
+    "kind": "minor",
+    "summary": "The MCP plugin's tools refuse what they don't understand, say what stays live on the site, and can list and cancel schedules. It has breaking changes, for apps with this experimental plugin only.",
+    "changes": [
+      "New tools: `list_schedule_<collection>` and `cancel_schedule_<collection>` show and cancel the times set for a document.",
+      "Updating a published document tells the assistant that visitors still see the published version, and a transition says what it saved in the history. Each tool also tells the client whether it only reads or may change what visitors see.",
+      "**Breaking:** a tool refuses arguments and fields it doesn't have, and `status`, by name. They were ignored.",
+      "**Breaking:** `upload_media` takes the file as `base64` and the media fields in `data`. `schedule_` needs a time with its time zone, and answers with the document's id as `id` and the job's as `job`.",
+      "**Breaking:** the app doesn't start when `collections` or `globals` of `mcpPlugin()` names one that doesn't exist, or when two tools would share a name. The upgrade guide lists every change. After upgrading, quit your assistant's app and open it again.",
+      "Fixed: `upload_media` refused files over about 3 MB, and a server error could show its details to the assistant in production.",
+      "The error for an SVG upload says why `image/*` doesn't cover it."
+    ],
+    "packages": [
+      "@easy-cms/plugin-mcp",
+      "@easy-cms/core"
+    ],
+    "needsMigration": false
+  },
+  {
     "version": "1.72.0",
     "title": "IndexNow tries again",
     "date": "2026-12-26",
