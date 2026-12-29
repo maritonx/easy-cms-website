@@ -1,5 +1,26 @@
 [
   {
+    "version": "1.74.0",
+    "title": "A GraphQL schema that keeps its names",
+    "date": "2026-12-29",
+    "kind": "minor",
+    "summary": "The GraphQL plugin gives relationships and transitions real types, keeps its names when you add a collection, and explains mistakes in a request. It has breaking changes, for apps with this experimental plugin only.",
+    "changes": [
+      "**Breaking:** a list the reader may not see is null and leaves the rest of the answer, where it failed the whole request. Generate your client's types again after upgrading.",
+      "**Breaking:** a relationship to several collections has a type, `{ relationTo id value }`, where `value` can select the document's fields. It was `JSON`. `transition<Type>` takes the transition's name as an enum.",
+      "**Breaking:** adding a collection never renames a type. The app doesn't start when two would share a name, when an option or slug doesn't exist, or with a mistake in `extend`. The upgrade guide lists every change.",
+      "A mistake in a request has the code `BAD_USER_INPUT` and says what is wrong. Wrong variables were hidden as a server error in production.",
+      "People can change their own password and email: `updateUser` takes `currentPassword` and `currentCode`.",
+      "Fixed: with graphql 17, a type made in `easy-cms.config.ts` for `extend` broke the whole API, and so did a group whose fields are all hidden.",
+      "A null in `where` is refused by name. The guide shows how to use the plugin with your own server, and every option is tested."
+    ],
+    "packages": [
+      "@easy-cms/plugin-graphql",
+      "@easy-cms/core"
+    ],
+    "needsMigration": false
+  },
+  {
     "version": "1.73.1",
     "title": "The MCP server asks before it guesses",
     "date": "2026-12-28",
