@@ -1,5 +1,23 @@
 [
   {
+    "version": "1.74.1",
+    "title": "Drafts of globals stay hidden",
+    "date": "2026-12-30",
+    "kind": "patch",
+    "summary": "A security fix: a global with drafts could be read by visitors before it was published. Publish the globals your site shows before you upgrade.",
+    "changes": [
+      "**Security:** a global with `drafts: true` that was never published, or was unpublished, could be read by visitors over the REST API, GraphQL and `findGlobal`. It now reads as empty until it is published. Collections, and globals without drafts, were not affected. The advisory is GHSA-m7r8-g49f-p2j5.",
+      "**Before you upgrade,** publish the globals with drafts that your site shows. One that was only ever saved as a draft, for example by a script, is empty on the site until you do. The log names each one that is hidden.",
+      "With `httpCache` or a CDN, purge the globals' responses after upgrading: a copy made earlier may hold a draft.",
+      "Fixed: `tenants:assign` of the multi-tenant plugin keeps a tenant's own draft of a global."
+    ],
+    "packages": [
+      "@easy-cms/core",
+      "@easy-cms/plugin-multi-tenant"
+    ],
+    "needsMigration": false
+  },
+  {
     "version": "1.74.0",
     "title": "A GraphQL schema that keeps its names",
     "date": "2026-12-29",
